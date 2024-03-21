@@ -10,38 +10,7 @@ class Partie
 
 class Joueur
 {
-public:
-    Joueur();
-    ~Joueur();
-    void jouerCarte(Carte carte);
-    void construireMerveille(Merveille merveille);
-    void gagnerPoints(int points);
-    void perdrePoints(int points);
-    void gagnerRessource(Ressource ressource);
-    void perdreRessource(Ressource ressource);
-    void ajouterCarteMain(Carte carte);
-    void retirerCarteMain(Carte carte);
-    void ajouterCartePlateau(Carte carte);
-    void retirerCartePlateau(Carte carte);
-    void ajouterCarteDefausse(Carte carte);
-    void retirerCarteDefausse(Carte carte);
-    void ajouterCarteAge(Carte carte);
-    void retirerCarteAge(Carte carte);
-    void passerTour();
-    void afficherMain();
-    void afficherPlateau();
-    void afficherDefausse();
-    void afficherCartesAge();
-    void afficherPoints();
-    void afficherRessources();
-private:
-    std::string nom;
-    int points;
-    std::vector<Carte> main;
-    std::vector<Carte> plateau;
-    std::vector<Carte> defausse;
-    std::vector<Carte> cartesAge;
-    std::map<Ressource, int> ressources;
+    
 };
 
 class Carte
