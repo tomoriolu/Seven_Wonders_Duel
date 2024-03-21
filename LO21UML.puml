@@ -2,20 +2,31 @@
 
 class Partie
 {
-    id_partie : int;
-    age : int;
+    private :
+        id_partie : int;
+        age : int;
+
     
 };
 
 
 class Joueur
 {
-    
+    private :
+        id_joueur : int;
+        nom : string;
+        pointsVictoire : int;
+        ressource : Ressource;
+        
 };
 
 class Carte
 {
-
+    virtual ~Forme() {}
+    private :
+        nom : string;
+        age : int;
+        
 };
 
 class Merveille
@@ -25,7 +36,7 @@ class Merveille
 
 class Age
 {
-
+    virtual ~Forme() {}
 };
 
 class Plateau
@@ -33,14 +44,19 @@ class Plateau
 
 };
 
-class Ressource
+class Ressource extends Joueur
 {
+    bois : int;
+    fer : int;
+    argile : int;
+    eau : int;
+    papyrus : int;
 
 };
 
-class jeton
+class Jeton
 {
-
+    virtual ~Forme() {}
 };
 
 
