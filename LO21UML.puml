@@ -1,14 +1,11 @@
 @startuml
-
 class Partie
 {
     private :
         id_partie : int;
         age : int;
-
     
-};
-
+}
 
 class Joueur
 {
@@ -18,53 +15,138 @@ class Joueur
         pointsVictoire : int;
         ressource : Ressource;
         
-};
+}
 
 class Carte
 {
+	Mélange()
     virtual ~Forme() {}
     private :
-        nom : string;
-        age : int;
-        
-};
+    nom : string;
+    age : int;
+    cout_constrution : ressource?
+    Couleur : enum {marron, verte, bleu, jaune, rouge, grise, violette}
+    Fonctionnalité : type ?    
+}
 
 class Merveille
 {
-
-};
+    cout_construction : Ressource
+}
 
 class Age
 {
+    temporalite : enum {age I, age II, age III}
+    type de cartes
     virtual ~Forme() {}
-};
+}
+
+
+class Age_I extends Age
+{
+
+}
+
+class Age_II extends Age
+{
+
+}
+
+class Age_III extends Age
+{
+
+}
 
 class Plateau
 {
+    age
+    plateau miitaire
+    listes des cartes en jeu + position
+    plateau progres
+}
 
-};
-
-class Ressource extends Joueur
+class Ressource
 {
     bois : int;
     fer : int;
     argile : int;
     eau : int;
     papyrus : int;
-
-};
+}
 
 class Jeton
 {
-    virtual ~Forme() {}
-};
+   
+}
 
+class Jeton_Militaire extends Jeton
+{
+malus()
+}
 
-
-
-
-@enduml
-    
-
+class Jeton_Pièce extends Jeton
+{
 
 }
+
+class Jeton_Progrès extends Jeton
+{
+nom : string
+bonus()
+}
+
+class Carte_Scientifique extends Carte
+{
+
+}
+
+class Carte_Matières_premières extends Carte
+{
+ressource : Ressource
+}
+
+class Carte_Guildes extends Carte
+{
+bonus_fin()
+}
+
+class Carte_Militaire extends Carte
+{
+point_militaire : int
+}
+
+class Carte_Points_Victoire extends Carte
+{
+
+}
+
+class Carte_Commerciales extends Carte
+{
+discount : Ressource
+donne : Ressource
+une_ressource_parmis()
+}
+
+class Carte_Civil extends Carte
+{
+
+}
+
+
+Plateau "1..1" o-- "0..*" Carte
+Carte <|-- Jeton
+Carte <|-- Merveille
+Partie "1..1" -- "2..2" Joueur
+Partie "1..1" *-- "1..1" Plateau
+Carte_Civil *-- Ressource
+Carte_Matière_Premières *-- Ressource
+Carte_Commerciales *-- Ressource
+Joueur *-- Ressource
+
+
+note top of Age : La classe est elle vraiment nécessaire?
+note top of Jeton_Pièce : Un attribut dans la classe joueurs plutôt?
+note top of Plateau : plateau militaire = int de l'avancé? 
+note top of Carte : Un peu trop fleible, soit la rendre plus génerale soit la split?\n surtout que age par eemple à pas d'intérêt pour les merveilles et jetons
+
+@enduml
