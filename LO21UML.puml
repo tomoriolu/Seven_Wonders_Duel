@@ -14,6 +14,7 @@ class Joueur
         nom : string;
         pointsVictoire : int;
         ressource : Ressource;
+        point_militaire : int;
         
 }
 
@@ -41,21 +42,6 @@ class Age
     virtual ~Forme() {}
 }
 
-
-class Age_I extends Age
-{
-
-}
-
-class Age_II extends Age
-{
-
-}
-
-class Age_III extends Age
-{
-
-}
 
 class Plateau
 {
@@ -136,17 +122,26 @@ class Carte_Civil extends Carte
 Plateau "1..1" o-- "0..*" Carte
 Carte <|-- Jeton
 Carte <|-- Merveille
-Partie "1..1" -- "2..2" Joueur
+Partie "1..*" -- "1..1" Joueur
+Partie "1..*" -- "1..1" Joueur
 Partie "1..1" *-- "1..1" Plateau
 Carte_Civil *-- Ressource
 Carte_Matière_Premières *-- Ressource
 Carte_Commerciales *-- Ressource
 Joueur *-- Ressource
+Joueur "0..4" -- "1..1" Merveille
+Age "1..1" -- "1..*" Carte
+Joueur "1..1" *-- "1..*" Carte
+Joueur "1..1" *-- "1..3" Jeton
+Plateau "1..1" --* "1..5" Jeton
+
 
 
 note top of Age : La classe est elle vraiment nécessaire?
 note top of Jeton_Pièce : Un attribut dans la classe joueurs plutôt?
 note top of Plateau : plateau militaire = int de l'avancé? 
 note top of Carte : Un peu trop fleible, soit la rendre plus génerale soit la split?\n surtout que age par eemple à pas d'intérêt pour les merveilles et jetons
-
+note top of Joueur : Possession de ressources, jetons, merveilles, avancée sur le plateau militaire ? Comment montrer ? 
+note top of Jeton : Avantage, méthode type de jetons
+note top of Ressource : avantage des ressources (cartes commerce)
 @enduml
