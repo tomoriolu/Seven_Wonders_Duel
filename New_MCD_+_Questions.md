@@ -1,4 +1,3 @@
-
 # Idée de conception
 ## Classes
 
