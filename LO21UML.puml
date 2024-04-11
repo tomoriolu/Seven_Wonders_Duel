@@ -4,51 +4,139 @@ class Partie
     private :
         id_partie : int;
         age : int;
-    
+        nouvelle_partie()
+	        distribuer_merveille()
+        fin_de_partie()
+	    calcule_de_point()
 }
 
 class Joueur
 {
-    private :
-        id_joueur : int;
-        nom : string;
-        pointsVictoire : int;
-        ressource : Ressource;
-        point_militaire : int;
-        
+	id_joueur : int;
+	nom : string;
+	pointsVictoire : int;
+	ressource : Ressource;
+	jeton_progres_aquis : Jeton_Progres*
+	merveilles : Merveille*
+	merveilles_construite : Merveille*
+	piece : int
+	carte_matière_première : Carte_Matière_Première*
+	carte_civil : Carte_civil*
+	carte_etc...
+	symbole_scientifique : enum(...)
+	jouer_tour()
+		construire_merveille()
+		construire_bâtiment()
+		defausser_carte()
+		fin_de_tour()
 }
 
 class Carte
 {
-	Mélange()
-    virtual ~Forme() {}
-    private :
     nom : string;
-    age : int;
-    cout_constrution : ressource?
-    Couleur : enum {marron, verte, bleu, jaune, rouge, grise, violette}
-    Fonctionnalité : type ?    
+    cout_constrution_ressource : ressource
+    cout_construiction_pièce : int
 }
+
+class Carte_Ressource extends Carte
+{
+	ressource : Ressource
+	ajouter_les_ressources()
+}
+
+class Carte_Scientifique extends Carte
+{
+	symbole_scientifique : enum(...)
+	points_victoire : int
+	ajouter_le_symbole()
+	symbole_chainage_offert : enum(...)
+    symbole_chainage_cout : enum(...)
+}
+
+class Carte_Matières_premières extends Carte_Ressource
+{
+	symbole_chainage_offert : enum(...)
+    symbole_chainage_cout : enum(...)
+}
+
+class Carte_Guildes extends Carte
+{
+	bonus_pièce()
+	bonus_fin_de_partie()
+		bonus_couleur_carte(type_carte)
+}
+
+class Carte_Militaire extends Carte
+{
+	point_militaire : int
+	actualiser_le_plateau_militaire()
+	symbole_chainage_offert : enum(...)
+    symbole_chainage_cout : enum(...)
+}
+
+class Carte_Points_Victoire extends Carte
+{
+	points_victoire : int
+	symbole_chainage_offert : enum(...)
+    symbole_chainage_cout : enum(...)
+}
+
+class Carte_Commerciales extends Carte
+{
+	discount : Ressource
+	donne : Ressource
+	une_ressource_parmis() ?
+	donne_piece()
+	symbole_chainage_offert : enum(...)
+    symbole_chainage_cout : enum(...)
+}
+
+class Carte_Civil extends Carte_Ressource
+{
+	symbole_chainage_offert : enum(...)
+    symbole_chainage_cout : enum(...)
+}
+
 
 class Merveille
 {
     cout_construction : Ressource
+    donne_piece : int
+    donne_piece()
+    rejouer_tour()
+    Bonus_merveille_1()
+    Bonus_merveille_2()
+    Bonus_merveille_etc_...()
 }
 
 class Age
 {
     temporalite : enum {age I, age II, age III}
-    type de cartes
-    virtual ~Forme() {}
+    cartes_d_age : Carte*
+    disposition_carte : (struct)
+    nb_carte_tot : int
+    nb_carte_en_jeu : int
 }
 
 
 class Plateau
 {
-    age
-    plateau miitaire
-    listes des cartes en jeu + position
-    plateau progres
+    age : Age
+    plateau_militaire : Plateau_Militaire
+    cartes_en_jeu_et_disposition : struct?
+    jetons_progre_en_jeu : Jeton_Progres[5]
+    choisir_et_placer_les_carte(age)
+    liste_des_cartes_jouables()
+    nb_cartes_restantes()
+    retirer_une_carte_jouable()
+}
+
+class Plateau_Militaire
+{
+	avance : int(-9 : 9)
+	malus_attribué : tab bool?
+	actualise_avance(int)
+	clacul_point_victoire_militaire()
 }
 
 class Ressource
@@ -58,90 +146,14 @@ class Ressource
     argile : int;
     eau : int;
     papyrus : int;
+    payer_un_cout(Ressource)
+    calculer_cout(Carte)
 }
 
-class Jeton
+class Jeton_Progrès
 {
-   
+	nom : string
+	bonus() // une méthode par jeton
 }
 
-class Jeton_Militaire extends Jeton
-{
-malus()
-}
-
-class Jeton_Pièce extends Jeton
-{
-
-}
-
-class Jeton_Progrès extends Jeton
-{
-nom : string
-bonus()
-}
-
-class Carte_Scientifique extends Carte
-{
-
-}
-
-class Carte_Matières_premières extends Carte
-{
-ressource : Ressource
-}
-
-class Carte_Guildes extends Carte
-{
-bonus_fin()
-}
-
-class Carte_Militaire extends Carte
-{
-point_militaire : int
-}
-
-class Carte_Points_Victoire extends Carte
-{
-
-}
-
-class Carte_Commerciales extends Carte
-{
-discount : Ressource
-donne : Ressource
-une_ressource_parmis()
-}
-
-class Carte_Civil extends Carte
-{
-
-}
-
-
-Plateau "1..1" o-- "0..*" Carte
-Carte <|-- Jeton
-Carte <|-- Merveille
-Partie "1..*" -- "1..1" Joueur
-Partie "1..*" -- "1..1" Joueur
-Partie "1..1" *-- "1..1" Plateau
-Carte_Civil *-- Ressource
-Carte_Matière_Premières *-- Ressource
-Carte_Commerciales *-- Ressource
-Joueur *-- Ressource
-Joueur "0..4" -- "1..1" Merveille
-Age "1..1" -- "1..*" Carte
-Joueur "1..1" *-- "1..*" Carte
-Joueur "1..1" *-- "1..3" Jeton
-Plateau "1..1" --* "1..5" Jeton
-
-
-
-note top of Age : La classe est elle vraiment nécessaire?
-note top of Jeton_Pièce : Un attribut dans la classe joueurs plutôt?
-note top of Plateau : plateau militaire = int de l'avancé? 
-note top of Carte : Un peu trop fleible, soit la rendre plus génerale soit la split?\n surtout que age par eemple à pas d'intérêt pour les merveilles et jetons
-note top of Joueur : Possession de ressources, jetons, merveilles, avancée sur le plateau militaire ? Comment montrer ? 
-note top of Jeton : Avantage, méthode type de jetons
-note top of Ressource : avantage des ressources (cartes commerce)
 @enduml
