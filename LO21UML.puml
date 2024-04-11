@@ -2,6 +2,8 @@
 class Partie
 {
     private :
+        Joueur* j1;
+        Joueur* j2;
         id_partie : int;
         age : int;
         nouvelle_partie()
@@ -151,9 +153,24 @@ class Ressource
 }
 
 class Jeton_Progrès
-{
-	nom : string
-	bonus() // une méthode par jeton
+{	
+  nom : string;
+	bonus()
 }
+note top of Plateau : singleton
+note top of Partie : singleton
+Joueur "1" -- "1" Partie : joue
+Joueur "1" -- "1" Partie : joue
+Partie "1" -- "1" Plateau : crée
+Carte"1"--"1" Merveille : coute
+Carte *-- Ressource
+Plateau*--Plateau_Militaire
+Joueur*-- Ressource
+Plateau*--Age
+Carte*--Age
+Plateau o-- Jeton_Progrès
+Joueur "1"--"0..3" Jeton_Progrès : possède
+
+
 
 @enduml
