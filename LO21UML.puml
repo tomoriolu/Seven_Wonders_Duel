@@ -162,15 +162,18 @@ note top of Partie : singleton
 Joueur "1" -- "1" Partie : joue
 Joueur "1" -- "1" Partie : joue
 Partie "1" -- "1" Plateau : crée
-Carte"1"--"1" Merveille : coute
+Ressource --* Merveille
 Carte *-- Ressource
 Plateau*--Plateau_Militaire
 Joueur*-- Ressource
 Plateau*--Age
-Carte*--Age
+Age*--"*"Carte
 Plateau o-- Jeton_Progrès
 Joueur "1"--"0..3" Jeton_Progrès : possède
-
+Joueur o-- Carte
+Joueur -- Merveille : Possède
+Joueur -- Merveille : Contruite
+ 
 
 
 @enduml
