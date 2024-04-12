@@ -161,7 +161,7 @@ note top of Plateau : singleton
 note top of Partie : singleton
 Joueur "1" -- "1" Partie : joue
 Joueur "1" -- "1" Partie : joue
-Partie "1" -- "1" Plateau : crée
+Partie "1" -- "1" Plateau : Reset
 Ressource --* Merveille
 Carte *-- Ressource
 Plateau*--Plateau_Militaire
@@ -169,7 +169,7 @@ Joueur*-- Ressource
 Plateau*--Age
 Age*--"*"Carte
 Plateau o-- Jeton_Progrès
-Joueur "1"--"0..3" Jeton_Progrès : possède
+Joueur o--"0..3" Jeton_Progrès : possède
 Joueur o-- Carte
 Joueur -- Merveille : Possède
 Joueur -- Merveille : Contruite
