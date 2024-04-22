@@ -25,6 +25,7 @@ class Joueur
 	carte_matière_première : Carte_Matière_Première*
 	carte_civil : Carte_civil*
 	carte_etc...
+        adversaire : Joueur
 	symbole_scientifique : enum(...)
 	jouer_tour()
 		construire_merveille()
@@ -33,7 +34,7 @@ class Joueur
 		fin_de_tour()
 }
 
-class Carte
+abstract class Carte <<Abstraite>>
 {
     nom : string;
     cout_constrution_ressource : ressource
@@ -146,9 +147,10 @@ class Ressource
     bois : int;
     fer : int;
     argile : int;
-    eau : int;
+    verre: int;
     papyrus : int;
-    payer_un_cout(Ressource)
+    ajouterRessources(Ressource)
+    retirerRessources(Ressource)
     calculer_cout(Carte)
 }
 
@@ -159,21 +161,18 @@ class Jeton_Progrès
 }
 note top of Plateau : singleton
 note top of Partie : singleton
-Joueur "1" -- "1" Partie : joue
-Joueur "1" -- "1" Partie : joue
+Joueur "2" -- "1" Partie : joue
 Partie "1" -- "1" Plateau : Reset
-Ressource --* Merveille
-Carte *-- Ressource
-Plateau*--Plateau_Militaire
-Joueur*-- Ressource
-Plateau*--Age
-Age*--"*"Carte
-Plateau o-- Jeton_Progrès
+Ressource "1" --* Merveille
+Carte *-- "1" Ressource
+Plateau *-- "1" Plateau_Militaire
+Joueur *-- "1" Ressource
+Plateau *-- "1" Age
+Age *-- "*" Carte
+Plateau o-- "*" Jeton_Progrès
 Joueur o--"0..3" Jeton_Progrès : possède
 Joueur o-- Carte
 Joueur -- Merveille : Possède
 Joueur -- Merveille : Contruite
- 
-
-
+Joueur "1" -- "1" Joueur : joue_contre
 @enduml
