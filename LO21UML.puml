@@ -10,6 +10,7 @@ class Partie
 	        distribuer_merveille()
         fin_de_partie()
 	    calcule_de_point()
+        remise_a_zero()
 }
 
 class Joueur
@@ -39,6 +40,7 @@ abstract class Carte <<Abstraite>>
     nom : string;
     cout_constrution_ressource : ressource
     cout_construiction_pièce : int
+    jouer_carte()
 }
 
 class Carte_Ressource extends Carte
@@ -53,20 +55,23 @@ class Carte_Scientifique extends Carte
 	points_victoire : int
 	ajouter_le_symbole()
 	symbole_chainage_offert : enum(...)
-    symbole_chainage_cout : enum(...)
+        symbole_chainage_cout : enum(...)
+        jouer_carte_scientifique()
 }
 
 class Carte_Matières_premières extends Carte_Ressource
 {
-	symbole_chainage_offert : enum(...)
+    symbole_chainage_offert : enum(...)
     symbole_chainage_cout : enum(...)
+    jouer_carte_matière_première()
 }
 
 class Carte_Guildes extends Carte
 {
 	bonus_pièce()
 	bonus_fin_de_partie()
-		bonus_couleur_carte(type_carte)
+	bonus_couleur_carte(type_carte)
+        jouer_carte_guilde()
 }
 
 class Carte_Militaire extends Carte
@@ -75,6 +80,7 @@ class Carte_Militaire extends Carte
 	actualiser_le_plateau_militaire()
 	symbole_chainage_offert : enum(...)
     symbole_chainage_cout : enum(...)
+    jouer_carte_militaire()
 }
 
 class Carte_Points_Victoire extends Carte
@@ -82,6 +88,7 @@ class Carte_Points_Victoire extends Carte
 	points_victoire : int
 	symbole_chainage_offert : enum(...)
     symbole_chainage_cout : enum(...)
+    jouer_carte_point_victoire()
 }
 
 class Carte_Commerciales extends Carte
@@ -92,17 +99,19 @@ class Carte_Commerciales extends Carte
 	donne_piece()
 	symbole_chainage_offert : enum(...)
     symbole_chainage_cout : enum(...)
+    jouer_carte_commerciales()
 }
 
 class Carte_Civil extends Carte_Ressource
 {
 	symbole_chainage_offert : enum(...)
     symbole_chainage_cout : enum(...)
+    jouer_carte_civil()
 }
-
 
 class Merveille
 {
+    nom : string
     cout_construction : Ressource
     donne_piece : int
     donne_piece()
@@ -112,6 +121,19 @@ class Merveille
     Bonus_merveille_etc_...()
 }
 
+class Bonus_merveille
+{
+   bonus_pièce : int
+   malus_pièce : int
+   offre_ressource : Ressource
+   point_de_victoire : int
+   supprime_carte_marron : enum{marron, gris}
+   offre_jeton : bool
+   points_militaire : int
+   offre_jeton_progres()
+   joue_le_bonus()
+}
+
 class Age
 {
     temporalite : enum {age I, age II, age III}
@@ -119,19 +141,26 @@ class Age
     disposition_carte : (struct)
     nb_carte_tot : int
     nb_carte_en_jeu : int
+    instancier_age1()
+    instancier_age2()
+    instancier_age3()
 }
 
 
 class Plateau
 {
     age : Age
+    list_age : Age*[3]
     plateau_militaire : Plateau_Militaire
     cartes_en_jeu_et_disposition : struct?
     jetons_progre_en_jeu : Jeton_Progres[5]
+    jetons_progre_defausse : Jeton_Progres[5]
+    retirer_jeton_progres()
     choisir_et_placer_les_carte(age)
     liste_des_cartes_jouables()
     nb_cartes_restantes()
     retirer_une_carte_jouable()
+    remise_a_zero()
 }
 
 class Plateau_Militaire
@@ -159,8 +188,18 @@ class Jeton_Progrès
   nom : string;
 	bonus()
 }
+
+class Disposition_carte <<Struct>>
+{
+  
+}
+
+note top of Carte : jouer_carte est virtuelle pure
+note top of Disposition_carte : Structure de donnée pour la disposition des cartes
 note top of Plateau : singleton
 note top of Partie : singleton
+
+
 Joueur "2" -- "1" Partie : joue
 Partie "1" -- "1" Plateau : Reset
 Ressource "1" --* Merveille
@@ -175,4 +214,8 @@ Joueur o-- Carte
 Joueur -- Merveille : Possède
 Joueur -- Merveille : Contruite
 Joueur "1" -- "1" Joueur : joue_contre
+Plateau *-- "1" Disposition_carte : est_disposé
+Bonus_merveille "1" --* Merveille : à-pour_bonus
+Bonus_merveille -- "1" Plateau : bonus_jeton_defausse
+
 @enduml
