@@ -27,7 +27,7 @@ class Joueur
 	carte_civil : Carte_civil*
 	carte_etc...
         adversaire : Joueur
-	symbole_scientifique : enum(...)
+	symbole_scientifique : enum{...}
 	jouer_tour()
 		construire_merveille()
 		construire_bâtiment()
@@ -51,18 +51,18 @@ class Carte_Ressource extends Carte
 
 class Carte_Scientifique extends Carte
 {
-	symbole_scientifique : enum(...)
+	symbole_scientifique : enum{...}
 	points_victoire : int
 	ajouter_le_symbole()
-	symbole_chainage_offert : enum(...)
-        symbole_chainage_cout : enum(...)
+	symbole_chainage_offert : enum{...}
+        symbole_chainage_cout : enum{...}
         jouer_carte_scientifique()
 }
 
 class Carte_Matières_premières extends Carte_Ressource
 {
-    symbole_chainage_offert : enum(...)
-    symbole_chainage_cout : enum(...)
+    symbole_chainage_offert : enum{...}
+    symbole_chainage_cout : enum{...}
     jouer_carte_matière_première()
 }
 
@@ -78,16 +78,16 @@ class Carte_Militaire extends Carte
 {
 	point_militaire : int
 	actualiser_le_plateau_militaire()
-	symbole_chainage_offert : enum(...)
-    symbole_chainage_cout : enum(...)
+	symbole_chainage_offert : enum{...}
+    symbole_chainage_cout : enum{...}
     jouer_carte_militaire()
 }
 
 class Carte_Points_Victoire extends Carte
 {
 	points_victoire : int
-	symbole_chainage_offert : enum(...)
-    symbole_chainage_cout : enum(...)
+	symbole_chainage_offert : enum{...}
+    symbole_chainage_cout : enum{...}
     jouer_carte_point_victoire()
 }
 
@@ -97,15 +97,15 @@ class Carte_Commerciales extends Carte
 	donne : Ressource
 	une_ressource_parmis() ?
 	donne_piece()
-	symbole_chainage_offert : enum(...)
-    symbole_chainage_cout : enum(...)
+	symbole_chainage_offert : enum{...}
+    symbole_chainage_cout : enum{...}
     jouer_carte_commerciales()
 }
 
 class Carte_Civil extends Carte_Ressource
 {
-	symbole_chainage_offert : enum(...)
-    symbole_chainage_cout : enum(...)
+	symbole_chainage_offert : enum{...}
+    symbole_chainage_cout : enum{...}
     jouer_carte_civil()
 }
 
