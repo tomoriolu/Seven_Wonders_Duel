@@ -12,7 +12,12 @@ class Partie
         fin_de_partie()
 	calcule_de_point()
         remise_a_zero()
+        construire_merveille(joueur, carte)
+	construire_bâtiment(joueur, carte)
+	defausser_carte(joueur, carte)
+        jouer_tour(joueur)
 }
+
 
 class Joueur
 {
@@ -29,11 +34,11 @@ class Joueur
 	carte_etc...
         adversaire : Joueur
 	symbole_scientifique : enum{...}
-	jouer_tour()
-		construire_merveille()
-		construire_bâtiment()
-		defausser_carte()
-		fin_de_tour()
+        ajouter_carte(carte)
+        ajouter_merveille()
+        ajouter_jeton_progres()
+        evoluer_piece()
+
 }
 
 abstract class Carte <<Abstraite>>
@@ -103,11 +108,11 @@ class Carte_Commerciales extends Carte
     jouer_carte_commerciales()
 }
 
-class Carte_Civil extends Carte_Ressource
+class Carte_Manufacture extends Carte_Ressource
 {
 	symbole_chainage_offert : enum{...}
     symbole_chainage_cout : enum{...}
-    jouer_carte_civil()
+    jouer_carte_manufacture()
 }
 
 class Merveille
@@ -115,7 +120,7 @@ class Merveille
     nom : string
     cout_construction : Ressource
     donne_piece : int
-    bonus : Bonus_merveille
+    bonus:Bonus_merveille
     Bonus_merveille()
 }
 
@@ -150,14 +155,15 @@ class Plateau
     age : Age
     list_age : Age*[3]
     plateau_militaire : Plateau_Militaire
-    cartes_en_jeu_et_disposition : struct?
+    cartes_en_jeu_et_disposition : Disposition_carte
     jetons_progre_en_jeu : Jeton_Progres[5]
     jetons_progre_defausse : Jeton_Progres[5]
+    deffausse : Carte*
     retirer_jeton_progres()
     choisir_et_placer_les_carte(age)
+    liste_des_cartes_jouables()
     nb_cartes_restantes()
     retirer_une_carte_jouable()
-
 }
 
 class Plateau_Militaire
@@ -178,7 +184,6 @@ class Ressource
     ajouterRessources(Ressource)
     retirerRessources(Ressource)
     calculer_cout(Carte)
-    liste_des_cartes_jouables()
 }
 
 class Jeton_Progrès
@@ -191,18 +196,19 @@ class Disposition_carte <<Struct>>
 {
   
 }
+
 note top of Age: Itérateur
-note top of Carte : jouer_carte est virtuelle pure , les surcharge sont dans les classes
+note top of Carte : jouer_carte est virtuelle pure , les surcharges sont dans les classes
 note top of Disposition_carte : Structure de donnée pour la disposition des cartes
 note top of Partie : singleton
 
 
-Joueur "2" -- "1" Partie : joue
-Partie *-- "1" Plateau : possède
+Joueur "2" --* Partie : joue
+Partie *-- "1" Plateau : Reset
 Ressource "1" --* Merveille
 Carte *-- "1" Ressource
 Plateau *-- "1" Plateau_Militaire
-Joueur *-- "1" Ressource
+Joueur *-- "1" Ressource : possede
 Plateau *-- "1" Age
 Age *-- "*" Carte
 Plateau o-- "*" Jeton_Progrès
@@ -214,5 +220,4 @@ Joueur "1" -- "1" Joueur : joue_contre
 Plateau *-- "1" Disposition_carte : est_disposé
 Bonus_merveille "1" --* Merveille : à-pour_bonus
 Bonus_merveille -- "1" Plateau : bonus_jeton_defausse
-
 @enduml
