@@ -54,190 +54,188 @@ enum AGE {
 class Partie
 {
     private :
-        plateau : Plateau
-        Joueur* j1;
-        Joueur* j2;
-        id_partie : int;
-        age : int;
-        nouvelle_partie()
-	distribuer_merveille()
-        fin_de_partie()
-	calcule_de_point()
-        remise_a_zero()
-        construire_merveille(joueur, carte)
-	construire_bâtiment(joueur, carte)
-	defausser_carte(joueur, carte)
-        jouer_tour(joueur)
+        -plateau : Plateau
+        -Joueur* j1;
+        -Joueur* j2;
+        -id_partie : int;
+        -age : int;
+        +nouvelle_partie()
+	+distribuer_merveille()
+        +fin_de_partie()
+	+calcule_de_point()
+        +remise_a_zero()
+        +construire_merveille(joueur, carte)
+	+construire_bâtiment(joueur, carte)
+	+defausser_carte(joueur, carte)
+        +jouer_tour(joueur)
 }
 
 
 class Joueur
 {
-	id_joueur : int;
-	nom : string;
-	pointsVictoire : int;
-	ressource : Ressource;
-	jeton_progres_aquis : Jeton_Progres*
-	merveilles : Merveille*
-	merveilles_construite : Merveille*
-	piece : int
-	carte_matière_première : Carte_Matière_Première*
-	carte_civil : Carte_civil*
-	carte_etc...
-        adversaire : Joueur
-	symbol_scientifique : Symbol_Scientifique
-        ajouter_carte(carte)
-        ajouter_merveille()
-        ajouter_jeton_progres()
-        evoluer_piece()
+	-id_joueur : int;
+	-nom : string;
+	-pointsVictoire : int;
+	-ressource : Ressource;
+	-jeton_progres_aquis : Jeton_Progres*
+	-merveilles : Merveille*
+	-merveilles_construite : Merveille*
+	-piece : int
+	-carte_matière_première : Carte_Matière_Première*
+	-carte_civil : Carte_civil*
+	-carte_etc...
+        -adversaire : Joueur
+	-symbol_scientifique : Symbol_Scientifique
+        +ajouter_carte(carte)
+        +ajouter_merveille()
+        +ajouter_jeton_progres()
+        +evoluer_piece()
 
 }
 
 abstract class Carte <<Abstraite>>
 {
-    nom : string;
-    cout_constrution_ressource : ressource
-    cout_construiction_pièce : int
-    jouer_carte()
+    -nom : string;
+    -cout_constrution_ressource : ressource
+    -cout_construiction_pièce : int
+    +jouer_carte()
 }
 
 class Carte_Ressource extends Carte
 {
-	ressource : Ressource
-	ajouter_les_ressources()
+	-ressource : Ressource
 }
 
 class Carte_Scientifique extends Carte
 {
-	symbol_scientifique : Symbol_Scientifique
-	points_victoire : int
-	ajouter_le_symbol()
-	symbol_chainage_offert : Chainage_Scientifique
-        symbol_chainage_cout : Chainage_Scientifique
-        jouer_carte_scientifique()
+	-symbol_scientifique : Symbol_Scientifique
+	-points_victoire : int
+	-symbol_chainage_offert : Chainage_Scientifique
+        -symbol_chainage_cout : Chainage_Scientifique
+        -ajouter_le_symbol()
+        +jouer_carte_scientifique(Joueur)
 }
 
 class Carte_Matières_premières extends Carte_Ressource
 {
-    jouer_carte_matière_première()
+        +jouer_carte_matière_première(Joueur)
 }
 
 class Carte_Guildes extends Carte
 {
-	bonus_pièce()
-	bonus_fin_de_partie()
-	bonus_couleur_carte(type_carte)
-        jouer_carte_guilde()
+	-bonus_pièce()
+        -bonus_couleur_carte(type_carte)
+	+bonus_fin_de_partie()
+        +jouer_carte_guilde(Joueur)
 }
 
 class Carte_Militaire extends Carte
 {
-	point_militaire : int
-	actualiser_le_plateau_militaire()
-	symbol_chainage_offert : Chainage_Militaire
-    symbol_chainage_cout : Chainage_Militaire
-    jouer_carte_militaire()
+        -point_militaire : int
+	+actualiser_le_plateau_militaire(int)
+	+symbol_chainage_offert : Chainage_Militaire
+        +symbol_chainage_cout : Chainage_Militaire
+        +jouer_carte_militaire(Joueur)
 }
 
 class Carte_Civil extends Carte
 {
-	points_victoire : int
-	symbol_chainage_offert : Chainage_Civil
-    symbol_chainage_cout : Chainage_Civil
-    jouer_carte_civil()
+	-points_victoire : int
+	-symbol_chainage_offert : Chainage_Civil
+        -symbol_chainage_cout : Chainage_Civil
+        +jouer_carte_civil(Joueur)
 }
 
 class Carte_Commerciales extends Carte
 {
-	discount : Ressource
-	donne : Ressource
-	une_ressource_parmis() ?
-	donne_piece()
-	symbol_chainage_offert : Chainage_Commercial
-    symbol_chainage_cout : Chainage_Commercial
-    jouer_carte_commerciales()
+	-discount : Ressource
+	-donne : Ressource
+        -symbol_chainage_offert : Chainage_Commercial
+        -symbol_chainage_cout : Chainage_Commercial
+	+une_ressource_parmis() ?
+	+donne_piece()	
+        +jouer_carte_commerciales()
 }
 
 class Carte_Manufacture extends Carte_Ressource
 {
-    jouer_carte_manufacture()
+        +jouer_carte_manufacture()
 }
 
 class Merveille
 {
-    nom : string
-    cout_construction : Ressource
-    donne_piece : int
-    bonus:Bonus_merveille
-    Bonus_merveille()
+    -nom : string
+    -cout_construction : Ressource
+    -donne_piece : int
+    -bonus:Bonus_merveille
 }
 
 class Bonus_merveille
 {
-   bonus_pièce : int
-   malus_pièce : int
-   offre_ressource : Ressource
-   point_de_victoire : int
-   supprime_carte_marron : Couleur
-   offre_jeton : bool
-   points_militaire : int
-   offre_jeton_progres()
-   joue_le_bonus()
+   -bonus_pièce : int
+   -malus_pièce : int
+   -offre_ressource : Ressource
+   -point_de_victoire : int
+   -supprime_carte_marron : Couleur
+   -offre_jeton : bool
+   -points_militaire : int
+   -offre_jeton_progres()
+   +joue_le_bonus()
 }
 
 class Age
 {
-    temporalite : AGE
-    cartes_d_age : Carte*
-    disposition_carte : (struct)
-    nb_carte_tot : int
-    nb_carte_en_jeu : int
-    instancier_age1()
-    instancier_age2()
-    instancier_age3()
+    -temporalite : AGE
+    -cartes_d_age : Carte*
+    -disposition_carte : struct
+    -nb_carte_tot : int
+    -nb_carte_en_jeu : int
+    +instancier_age1()
+    +instancier_age2()
+    +instancier_age3()
 }
 
 
 class Plateau
 {
-    age : Age
-    list_age : Age*[3]
-    plateau_militaire : Plateau_Militaire
-    cartes_en_jeu_et_disposition : Disposition_carte
-    jetons_progre_en_jeu : Jeton_Progres[5]
-    jetons_progre_defausse : Jeton_Progres[5]
-    deffausse : Carte*
-    retirer_jeton_progres()
-    choisir_et_placer_les_carte(age)
-    liste_des_cartes_jouables()
-    nb_cartes_restantes()
-    retirer_une_carte_jouable()
+    -age : Age
+    -list_age : Age*[3]
+    -plateau_militaire : Plateau_Militaire
+    -cartes_en_jeu_et_disposition : Disposition_carte
+    -jetons_progre_en_jeu : Jeton_Progres[5]
+    -jetons_progre_defausse : Jeton_Progres[5]
+    -deffausse : Carte*
+    +retirer_jeton_progres()
+    +choisir_et_placer_les_carte(age)
+    +liste_des_cartes_jouables()
+    -nb_cartes_restantes()
+    +retirer_une_carte_jouable()
 }
 
 class Plateau_Militaire
 {
-	avance : int(-9 : 9)
-	malus_attribué : tab bool?
-	actualise_avance(int)
-	clacul_point_victoire_militaire()
+	-avance : int(-9 : 9)
+	+malus_attribué : int*
+	+actualise_avance(int)
+	+clacul_point_victoire_militaire()
 }
 
 class Ressource
 {
-    bois : int;
-    fer : int;
-    argile : int;
-    verre: int;
-    papyrus : int;
-    ajouterRessources(Ressource)
-    retirerRessources(Ressource)
-    calculer_cout(Carte)
+    -bois : int;
+    -fer : int;
+    -argile : int;
+    -verre: int;
+    -papyrus : int;
+    +ajouterRessources(Ressource)
+    +retirerRessources(Ressource)
+    +calculer_cout(Carte)
 }
 
 class Jeton_Progrès
 {	
-  nom : string;
-	bonus()
+        -nom : string;
+	+bonus()
 }
 
 class Disposition_carte <<Struct>>
@@ -253,11 +251,11 @@ note top of Partie : singleton
 Symbol_Scientifique "1" --* Carte_Scientifique
 Symbol_Scientifique "*" --* Joueur
 Chainage_Scientifique "1..2" --* Carte_Scientifique
-Chainage_Commercial "1..2" --* Carte_Commercial
+Chainage_Commercial "1..2" --* Carte_Commerciales
 Chainage_Militaire "1..2" --* Carte_Militaire
 Chainage_Civil "1..2" --* Carte_Civil
 AGE "1" --* Age
-Couleur "1" --* Bonus_Merveille
+Couleur "1" --* Bonus_merveille
 Joueur "2" --* Partie : joue
 Partie *-- "1" Plateau : Reset
 Ressource "1" --* Merveille
