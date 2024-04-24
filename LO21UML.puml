@@ -2,14 +2,15 @@
 class Partie
 {
     private :
+        plateau : Plateau
         Joueur* j1;
         Joueur* j2;
         id_partie : int;
         age : int;
         nouvelle_partie()
-	        distribuer_merveille()
+	distribuer_merveille()
         fin_de_partie()
-	    calcule_de_point()
+	calcule_de_point()
         remise_a_zero()
 }
 
@@ -114,11 +115,8 @@ class Merveille
     nom : string
     cout_construction : Ressource
     donne_piece : int
-    donne_piece()
-    rejouer_tour()
-    Bonus_merveille_1()
-    Bonus_merveille_2()
-    Bonus_merveille_etc_...()
+    bonus : Bonus_merveille
+    Bonus_merveille()
 }
 
 class Bonus_merveille
@@ -157,10 +155,9 @@ class Plateau
     jetons_progre_defausse : Jeton_Progres[5]
     retirer_jeton_progres()
     choisir_et_placer_les_carte(age)
-    liste_des_cartes_jouables()
     nb_cartes_restantes()
     retirer_une_carte_jouable()
-    remise_a_zero()
+
 }
 
 class Plateau_Militaire
@@ -181,6 +178,7 @@ class Ressource
     ajouterRessources(Ressource)
     retirerRessources(Ressource)
     calculer_cout(Carte)
+    liste_des_cartes_jouables()
 }
 
 class Jeton_Progrès
@@ -193,15 +191,14 @@ class Disposition_carte <<Struct>>
 {
   
 }
-
-note top of Carte : jouer_carte est virtuelle pure
+note top of Age: Itérateur
+note top of Carte : jouer_carte est virtuelle pure , les surcharge sont dans les classes
 note top of Disposition_carte : Structure de donnée pour la disposition des cartes
-note top of Plateau : singleton
 note top of Partie : singleton
 
 
 Joueur "2" -- "1" Partie : joue
-Partie "1" -- "1" Plateau : Reset
+Partie *-- "1" Plateau : possède
 Ressource "1" --* Merveille
 Carte *-- "1" Ressource
 Plateau *-- "1" Plateau_Militaire
