@@ -1,17 +1,19 @@
 #pragma once
 
-#include <string>
 #include "ressources.h" 
 #include "enum.h"
+#include "joueur.h"
 
 using namespace std;
 
 class Carte {
 public:
-    
-    Carte(string n, int piece, int bois, int fer, int argile, int verre, int papyrus );
 
-    // Constructeur surcharg�
+    Carte(string n, int piece, int bois, int fer, int argile, int verre, int papyrus);
+
+    // Constructeur surchargé qui prend un objet ressource 
+    // Bastien : Je pense pas que construire une carte à partir d'une autre ressource soit une bonne idée car on pert le principe de composition et on ne gère
+    //           pas la destruction de la ressource initiale
     Carte(const std::string& n, const Ressource* r, int p);
 
     // Destructeur virtuel
@@ -26,21 +28,111 @@ protected:
     std::string nom;
     Ressource* cout_construction;
     int cout_piece;
+
+    // Méthode jouer_carte virtuel pure il faudra surcharger cette méthode dans les classes dérivées
+    virtual void jouer_carte(Joueur joueur_qui_joue_carte) = 0;
 };
 
 
+// Classe carte Militaire (Bastien)
 class Carte_militaire : public Carte {
     using Carte::Carte;
 
-private :
+private:
     int point_militaire;
+    Chainage_Militaire chainage_offert;
+    Chainage_Militaire chainage_cout;
 
-public :
-    Carte_militaire(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_militaire) : Carte(n, piece, bois, fer, argile, verre, papyrus), point_militaire(pt_militaire) {}
+    void actualiser_le_plateau_militaire();
 
+public:
+    Carte_militaire(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_militaire, Chainage_Militaire offert, Chainage_Militaire cout) :
+        Carte(n, piece, bois, fer, argile, verre, papyrus),
+        point_militaire(pt_militaire),
+        chainage_offert(offert),
+        chainage_cout(cout) {}
+
+    Chainage_Militaire getChainageMilOffert() const;
+    Chainage_Militaire getChainageMilCout() const;
+
+    void jouer_carte(Joueur joueur_qui_joue_carte) override;
 
 
 };
+
+// Class carte civil (Bastien)
+
+class Carte_civil : public Carte {
+    using Carte::Carte;
+
+private:
+    int points_victoire;
+    Chainage_Civil chainage_offert;
+    Chainage_Civil chainage_cout;
+
+public:
+    Carte_civil(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage_Civil offert, Chainage_Civil cout) :
+        Carte(n, piece, bois, fer, argile, verre, papyrus),
+        points_victoire(pt_victoire),
+        chainage_offert(offert),
+        chainage_cout(cout) {}
+
+    Chainage_Civil getChainageCivOffert() const;
+    Chainage_Civil getChainageCivCout() const;
+
+    void jouer_carte(Joueur joueur_qui_joue_carte) override;
+
+
+};
+
+// Classe Carte Ressource (classe mère abstraite pour manufacture et matière première) (Bastien)
+class Carte_ressource : public Carte {
+    using Carte::Carte;
+
+protected:
+    Ressource* ressource_offerte;
+
+    Carte_ressource(string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
+        int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert) :
+        Carte(n, piece, bois, fer, argile, verre, papyrus),
+        ressource_offerte(new Ressource(bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert)) {}
+
+    virtual void jouer_carte(Joueur joueur_qui_joue_carte) = 0;
+
+public:
+    Ressource* getRessource_offerte() const;
+
+};
+
+// class Carte_manufacture (Bastien)
+
+class Carte_manufacture : public Carte_ressource {
+    using Carte_ressource::Carte_ressource;
+
+public:
+    Carte_manufacture(string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
+        int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert) :
+        Carte_ressource(n, piece, bois, fer, argile, verre, papyrus,
+            bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert) {}
+
+    void jouer_carte(Joueur joueur_qui_joue_carte) override;
+};
+
+
+// class Carte_matiere_premiere (Bastien)
+
+class Carte_matiere_premiere : public Carte_ressource {
+    using Carte_ressource::Carte_ressource;
+
+public:
+    Carte_matiere_premiere(string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
+        int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert) :
+        Carte_ressource(n, piece, bois, fer, argile, verre, papyrus,
+            bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert) {}
+
+    void jouer_carte(Joueur joueur_qui_joue_carte) override;
+};
+
 
 //Eliot : 
 

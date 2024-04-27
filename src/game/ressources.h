@@ -1,8 +1,8 @@
 #pragma once
-
+#include "joueur.h"
 class Ressource {
 	// constructeur et destructeur
-public :
+public:
 	Ressource(int b = 0, int f = 0, int a = 0, int v = 0, int p = 0) : bois(b), fer(f), argile(a), verre(v), papyrus(p) {}
 	~Ressource() = default;
 	Ressource(const Ressource& r) = default;
@@ -29,11 +29,11 @@ public:
 	inline void setPapyrus(int p) { papyrus = p; }
 
 	// M�thodes utilitaires
-	void ajouterRessources(const Ressource& other);
-	void retirerRessources(const Ressource& other);
+	void ajouterRessources(const Ressource& gain);
+	void retirerRessources(const Ressource& perte);
 
 	// A faire une fois la classe Joueur au point
-	//int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, const Joueur& adversaire) const;
+	int calculerCoutTotal(const Ressource& cout_a_payer, const Joueur& adversaire) const;
 
 
 

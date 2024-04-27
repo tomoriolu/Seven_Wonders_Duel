@@ -1,27 +1,29 @@
 #pragma once
 #include "carte.h"
-#include "ressources.h"
+
+// -- Carte --
 
 // Constructeur classique
 Carte::Carte(std::string n, int piece, int bois, int fer, int argile, int verre, int papyrus)
     : nom(n),
-      cout_piece(piece),  
-      cout_construction(new Ressource(bois, fer, argile, verre, papyrus))  
+    cout_piece(piece),
+    cout_construction(new Ressource(bois, fer, argile, verre, papyrus))
 {}
 
-// Constructeur de recopie //Eliot : J'ai modifié, on recopiait sur le même pointeur de ressources 
+// Constructeur de recopie //Eliot : J'ai modifié, on recopiait sur le même pointeur de ressources //Bastien : Pas de necessité d'un constructeur de recopie ?
 Carte::Carte(const std::string& n, const Ressource* r, int p)
     : nom(n), cout_piece(p) {
     if (r != nullptr) {
         cout_construction = new Ressource(*r);  // Crée une copie de l'objet Ressource
-    } else {
+    }
+    else {
         cout_construction = nullptr;  // Gère le cas où r est nullptr, peut-être mettre une erreur ici? 
     }
 }
 
 // Destructeur virtuel
 Carte::~Carte() {
-    delete &cout_construction; //Pas sur pour le & dans le delete 
+    delete cout_construction; //Pas sur pour le & dans le delete // effctivement, pas besoin 
 }
 
 // Accesseurs
@@ -30,3 +32,71 @@ Ressource* Carte::getCoutConstruction() const {
     return cout_construction; // Retourne un pointeur vers Ressource
 }
 int Carte::getCoutPiece() const { return cout_piece; }
+
+
+
+// -- Carte militaire --
+
+
+// _____ A FAIRE _____
+void Carte_militaire::actualiser_le_plateau_militaire() {
+    // Nécessite la classe plateau et plateau militaire
+}
+
+// _____ A FAIRE _____
+void Carte_militaire::jouer_carte(Joueur joueur_qui_joue_carte) {
+    // Nécessite Plateau, plateau militiare, Joueur, methode actualiser_le_plateau_militaire
+}
+
+// Accesseurs
+Chainage_Militaire Carte_militaire::getChainageMilOffert() const { return chainage_offert; }
+
+Chainage_Militaire Carte_militaire::getChainageMilCout() const { return chainage_cout; }
+
+
+
+// -- Carte scientifique --
+
+
+// -- Carte Ressource --
+
+
+// Accesseurs
+Ressource* Carte_ressource::getRessource_offerte() const {
+    return ressource_offerte;
+}
+
+
+// -- Carte manufacture --
+
+
+void Carte_manufacture::jouer_carte(Joueur joueur_qui_joue_carte) {
+    // Nécessite Joueur
+}
+
+
+// -- Carte matière_première --
+
+
+void Carte_matiere_premiere::jouer_carte(Joueur joueur_qui_joue_carte) {
+    // Nécessite Joueur
+}
+
+
+// -- Carte commerciales --
+
+
+// -- Carte civil --
+
+
+// _____ A FAIRE _____
+void Carte_civil::jouer_carte(Joueur joueur_qui_joue_carte) {
+    // Nécessite Joueur
+}
+
+// Accesseurs
+Chainage_Civil Carte_civil::getChainageCivOffert() const { return chainage_offert; }
+
+Chainage_Civil Carte_civil::getChainageCivCout() const { return chainage_cout; }
+
+

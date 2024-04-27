@@ -1,7 +1,13 @@
+#pragma once
+#include <iostream>
+#include <string>
 //Eliot :
 //Je pense que c'est bien de faire une classe avec tous les enums
 
 // Enums.h
+
+// Bastien : J'ai ajouté une valeur null pour les enums car il n'y a pas de valeur null par default dans les enums de chainage
+//           On est obligé de donner une valeur lors de la construction
 
 // Symboles scientifiques pour les cartes scientifiques
 enum class Symbol_Scientifique {
@@ -16,12 +22,14 @@ enum class Symbol_Scientifique {
 
 // Symboles pour le chaînage commercial
 enum class Chainage_Commercial {
+    AUCUN,
     AMPHORE,
     TAMBOUR
 };
 
 // Symboles pour le chaînage civil
 enum class Chainage_Civil {
+    AUCUN,
     MASQUE,
     TEMPLE,
     SOLEIL,
@@ -32,6 +40,7 @@ enum class Chainage_Civil {
 
 // Symboles pour le chaînage militaire
 enum class Chainage_Militaire {
+    AUCUN,
     CIBLE,
     CASQUE,
     FER,
@@ -41,6 +50,7 @@ enum class Chainage_Militaire {
 
 // Symboles pour le chaînage scientifique
 enum class Chainage_Scientifique {
+    AUCUN,
     HARPE,
     ENGRENAGE,
     LIVRE,
@@ -59,3 +69,25 @@ enum class AGE {
     AGE2,
     AGE3
 };
+
+
+
+// Bastien : je l'ai fais pour les test mais, est-ce vraiment necessaire de pouvoir les afficher dans cout ?
+// Surcharge des operateur << pour les enums
+
+
+// -- Chainage commerciale -- : 
+
+std::ostream& operator<<(std::ostream& flux, const Chainage_Commercial& chainage);
+
+// -- Chainage civil -- : 
+
+std::ostream& operator<<(std::ostream& flux, const Chainage_Civil& chainage);
+
+// -- Chainage militaire -- : 
+std::ostream& operator<<(std::ostream& flux, const Chainage_Militaire& chainage);
+
+
+// -- Chainage scientifique -- : 
+
+std::ostream& operator<<(std::ostream& flux, const Chainage_Scientifique& chainage);
