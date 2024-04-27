@@ -1,21 +1,18 @@
-#include "carte.h"
-#include "ressource.h" // Assurez-vous d'inclure la classe Ressource si elle n'est pas déjà incluse
+#include "/Users/eliot24/Desktop/lo21-td2-groupe1/src/game/carte.h" //Changer le include
+#include <iostream>
 
 int main() {
-    // Création des ressources nécessaires
-    Ressource coutConstruction;
-    coutConstruction.setBois(1); // 1 bois
-    coutConstruction.setFer(1);  // 1 fer
+    Ressource ressource(5, 3, 2, 1, 0);
+    Carte maCarte("Carte de Test", &ressource, 10);
 
-    // Création de la carte
-    Carte* carriereDePierre = new Carte("Carrière de pierre", coutConstruction, 2);
-
-    // Utilisation de l'objet carte
-    // (Note : la méthode jouer() est virtuelle pure, donc elle doit être redéfinie dans les sous-classes)
-    carriereDePierre->jouer();
-
-    // Suppression de la carte (pour éviter les fuites de mémoire)
-    delete carriereDePierre;
+    std::cout << "Nom de la carte: " << maCarte.getNom() << std::endl;
+    std::cout << "CoÃ»t en piÃ¨ces: " << maCarte.getCoutPiece() << std::endl;
+    std::cout << "Ressources nÃ©cessaires pour la construction:" << std::endl;
+    std::cout << "  Bois: " << maCarte.getCoutConstruction()->getBois() << std::endl;
+    std::cout << "  Fer: " << maCarte.getCoutConstruction()->getFer() << std::endl;
+    std::cout << "  Argile: " << maCarte.getCoutConstruction()->getArgile() << std::endl;
+    std::cout << "  Verre: " << maCarte.getCoutConstruction()->getVerre() << std::endl;
+    std::cout << "  Papyrus: " << maCarte.getCoutConstruction()->getPapyrus() << std::endl;
 
     return 0;
 }

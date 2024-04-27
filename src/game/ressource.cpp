@@ -1,6 +1,6 @@
-#include "ressource.h"
+#include "ressources.h"
 
-// Méthodes utilitaires
+/*// Mï¿½thodes utilitaires
 void Ressource::ajouterRessources(const Ressource& gain) {
     m_bois += gain.m_bois;
     m_fer += gain.m_fer;
@@ -17,8 +17,9 @@ void Ressource::retirerRessources(const Ressource& perte) {
     m_papyrus -= perte.m_papyrus;
 }
 
-// A faire une fois la classe joueur créé !! 
+// A faire une fois la classe joueur crï¿½ï¿½ !! 
 int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, const Joueur& adversaire) const {
     int coutTotal = 0;
     return coutTotal;
 }
+*/

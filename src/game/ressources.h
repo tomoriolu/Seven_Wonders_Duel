@@ -3,12 +3,12 @@
 class Ressource {
 	// constructeur et destructeur
 public :
-	Resource(int b = 0, int f = 0, int a = 0, int v = 0, int p = 0) : bois(b), fer(f), argile(a), verre(v), papyrus(p) {}
+	Ressource(int b = 0, int f = 0, int a = 0, int v = 0, int p = 0) : bois(b), fer(f), argile(a), verre(v), papyrus(p) {}
 	~Ressource() = default;
 	Ressource(const Ressource& r) = default;
 	Ressource& operator=(const Ressource& r) = default;
 
-	// attributs privés 
+	// attributs privï¿½s 
 private:
 	int bois, fer, argile, verre, papyrus;
 
@@ -28,12 +28,12 @@ public:
 	inline void setVerre(int v) { verre = v; }
 	inline void setPapyrus(int p) { papyrus = p; }
 
-	// Méthodes utilitaires
+	// Mï¿½thodes utilitaires
 	void ajouterRessources(const Ressource& other);
 	void retirerRessources(const Ressource& other);
 
 	// A faire une fois la classe Joueur au point
-	int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, const Joueur& adversaire) const;
+	//int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, const Joueur& adversaire) const;
 
 
 
