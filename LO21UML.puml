@@ -202,6 +202,7 @@ class Plateau
     -list_age : Age*[3]
     -plateau_militaire : Plateau_Militaire
     -cartes_en_jeu_et_disposition : Disposition_carte
+    -jeton_progres_total : Jeton_Progres[10]
     -jetons_progre_en_jeu : Jeton_Progres[5]
     -jetons_progre_defausse : Jeton_Progres[5]
     -deffausse : Carte*
@@ -264,7 +265,7 @@ Plateau *-- "1" Plateau_Militaire
 Joueur *-- "1" Ressource : possede
 Plateau *-- "1" Age
 Age *-- "*" Carte
-Plateau o-- "*" Jeton_Progrès
+Plateau *-- "10" Jeton_Progrès
 Joueur o--"0..3" Jeton_Progrès : possède
 Joueur o-- Carte
 Joueur -- Merveille : Possède
