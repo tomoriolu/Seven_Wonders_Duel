@@ -18,7 +18,7 @@ public :
 
     //Acesseurs
     string getNom() const;
-    Ressource* getRessource() const;
+    Ressource* getCout() const;
     Bonus_merveille* getBonus() const;
     int getDonPiece() const;
 
