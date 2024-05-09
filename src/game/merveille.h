@@ -1,7 +1,7 @@
 #pragma once
 #include "joueur.h"
-#include "ressource.h"
-#inlude "bonus_merveille.h"
+#include "ressources.h"
+/* #include "bonus_merveille.h"
 
 using namespace std;
 
@@ -23,4 +23,4 @@ public :
     int getDonPiece() const;
 
     //methodes ?
-}
+}*/

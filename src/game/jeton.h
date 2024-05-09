@@ -11,4 +11,4 @@ public:
     ~Jeton_Progres();
 
     //methode bonus() renvoie quoi ? 
-}
+};

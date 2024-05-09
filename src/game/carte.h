@@ -6,6 +6,9 @@
 
 using namespace std;
 
+class Ressource;
+class Joueur;
+
 class Carte {
 public:
 
@@ -146,8 +149,8 @@ private:
 public:
     Carte_scientifique(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, Symbol_Scientifique symbol, int pts, Chainage_Scientifique offert, Chainage_Scientifique cout) : Carte(n, piece, bois, fer, argile, verre, papyrus), symbol_scientifique(symbol), points_victoire(pts),chainage_offert(offert), chainage_cout(cout) {}
 
-    Chainage_Commercial getChainageScientifiqueOffert() const;
-    Chainage_Commercial getChainageScientifiqueCout() const;
+    Chainage_Scientifique getChainageScientifiqueOffert() const;
+    Chainage_Scientifique getChainageScientifiqueCout() const;
 
     void jouer_carte(Joueur joueur_qui_joue_carte) override;
 
@@ -170,8 +173,11 @@ public:
             chainage_offert(offert),
             chainage_cout(cout), discount(disc), donne(don) {}
 
-    Chainage_Commercial getChainageComOffert() const;
-    Chainage_Commercial getChainageComCout() const;
+    Ressource getDiscount() const;
+    Ressource getDonne() const;
+    int getPointsVictoire() const;
+    Chainage_Commercial getChainageOffert() const;
+    Chainage_Commercial getChainageCout() const;
 
     void jouer_carte(Joueur joueur_qui_joue_carte) override;
 

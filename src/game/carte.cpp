@@ -100,9 +100,32 @@ Chainage_Civil Carte_civil::getChainageCivOffert() const { return chainage_offer
 Chainage_Civil Carte_civil::getChainageCivCout() const { return chainage_cout; }
 
 //--Carte Scientifique (Eliot) à finir
-Chainage_Scientifique getChainageScientifiqueOffert() const {return chainage_offert;}
-Chainage_Scientifique getChainageScientifiqueCout() const;
+
+//Accesseurs
+Chainage_Scientifique Carte_scientifique::getChainageScientifiqueOffert() const {
+    return chainage_offert;
+}
+Chainage_Scientifique Carte_scientifique::getChainageScientifiqueCout() const {
+    return chainage_cout;
+}
 
 //--Carte Commerciales
+
+//Accesseurs
+Ressource Carte_commerciales::getDiscount() const {
+    return discount;
+}
+Ressource Carte_commerciales::getDonne() const {
+    return donne;
+}
+int Carte_commerciales::getPointsVictoire() const {
+    return points_victoire;
+}
+Chainage_Commercial Carte_commerciales::getChainageOffert() const {
+    return chainage_offert;
+}
+Chainage_Commercial Carte_commerciales::getChainageCout() const {
+    return chainage_cout;
+}
 
 

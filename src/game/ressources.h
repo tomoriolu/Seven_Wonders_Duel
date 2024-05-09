@@ -1,5 +1,7 @@
 #pragma once
-#include "joueur.h"
+
+class Joueur;
+
 class Ressource {
 	// constructeur et destructeur
 public:
