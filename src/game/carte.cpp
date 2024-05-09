@@ -99,4 +99,10 @@ Chainage_Civil Carte_civil::getChainageCivOffert() const { return chainage_offer
 
 Chainage_Civil Carte_civil::getChainageCivCout() const { return chainage_cout; }
 
+//--Carte Scientifique (Eliot) à finir
+Chainage_Scientifique getChainageScientifiqueOffert() const {return chainage_offert;}
+Chainage_Scientifique getChainageScientifiqueCout() const;
+
+//--Carte Commerciales
+
 

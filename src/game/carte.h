@@ -134,13 +134,45 @@ public:
 };
 
 
-//Eliot : 
+//Eliot :
 
 class Carte_scientifique : public Carte {
 private:
     Symbol_Scientifique symbol_scientifique;
     int points_victoire;
+    Chainage_Scientifique chainage_offert;
+    Chainage_Scientifique chainage_cout;
 
 public:
-    Carte_scientifique(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, Symbol_Scientifique symbol, int pts) : Carte(n, piece, bois, fer, argile, verre, papyrus), symbol_scientifique(symbol), points_victoire(pts) {}
+    Carte_scientifique(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, Symbol_Scientifique symbol, int pts, Chainage_Scientifique offert, Chainage_Scientifique cout) : Carte(n, piece, bois, fer, argile, verre, papyrus), symbol_scientifique(symbol), points_victoire(pts),chainage_offert(offert), chainage_cout(cout) {}
+
+    Chainage_Commercial getChainageScientifiqueOffert() const;
+    Chainage_Commercial getChainageScientifiqueCout() const;
+
+    void jouer_carte(Joueur joueur_qui_joue_carte) override;
+
+};
+
+
+//Eliot
+class Carte_commerciales : public Carte {
+private:
+    Ressource discount;
+    Ressource donne;
+    int points_victoire;
+    Chainage_Commercial chainage_offert;
+    Chainage_Commercial chainage_cout;
+
+public:
+
+    Carte_commerciales(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage_Commercial offert, Chainage_Commercial cout, Ressource disc, Ressource don) :
+            Carte(n, piece, bois, fer, argile, verre, papyrus),
+            chainage_offert(offert),
+            chainage_cout(cout), discount(disc), donne(don) {}
+
+    Chainage_Commercial getChainageComOffert() const;
+    Chainage_Commercial getChainageComCout() const;
+
+    void jouer_carte(Joueur joueur_qui_joue_carte) override;
+
 };
