@@ -38,6 +38,6 @@ void Ressource::retirerRessources(const Ressource& perte) {
 }
 
 // --- A faire une fois la classe joueur cr��  ---
-int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, const Joueur& adversaire) const {
+/*int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, const Joueur& adversaire) const {
     return 0;
-}
+}*/

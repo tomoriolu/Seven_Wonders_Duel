@@ -72,7 +72,7 @@ enum class AGE {
 
 
 
-// Bastien : je l'ai fais pour les test mais, est-ce vraiment necessaire de pouvoir les afficher dans cout ?
+// Bastien : je l'ai fais pour les test mais, est-ce vraiment necessaire de pouvoir les afficher dans cout ? Pour l'affichage j'ai du les utiliser
 // Surcharge des operateur << pour les enums
 
 
@@ -91,3 +91,6 @@ std::ostream& operator<<(std::ostream& flux, const Chainage_Militaire& chainage)
 // -- Chainage scientifique -- : 
 
 std::ostream& operator<<(std::ostream& flux, const Chainage_Scientifique& chainage);
+
+// -- Symbol scientifique -- :
+std::ostream& operator<<(std::ostream& os, Symbol_Scientifique symbol) ;

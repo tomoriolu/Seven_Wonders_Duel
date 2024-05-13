@@ -66,7 +66,7 @@ std::ostream& operator<<(std::ostream& flux, const Chainage_Militaire& chainage)
         flux << "Fer";
         break;
     case Chainage_Militaire::EPEE:
-        flux << "Epée";
+        flux << "Epï¿½e";
         break;
     case Chainage_Militaire::TOUR:
         flux << "Tour";
@@ -99,4 +99,35 @@ std::ostream& operator<<(std::ostream& flux, const Chainage_Scientifique& chaina
 
     }
     return flux;
+}
+
+// -- symbole scientifique--
+std::ostream& operator<<(std::ostream& os, Symbol_Scientifique symbol) {
+    switch (symbol) {
+        case Symbol_Scientifique::GLOBE:
+            os << "Globe";
+            break;
+        case Symbol_Scientifique::BALANCE:
+            os << "Balance";
+            break;
+        case Symbol_Scientifique::CADRAN:
+            os << "Cadran";
+            break;
+        case Symbol_Scientifique::BOL:
+            os << "Bol";
+            break;
+        case Symbol_Scientifique::COMPAS:
+            os << "Compas";
+            break;
+        case Symbol_Scientifique::PLUME:
+            os << "Plume";
+            break;
+        case Symbol_Scientifique::ROUE:
+            os << "Roue";
+            break;
+        default:
+            os << "Symbole inconnu";
+            break;
+    }
+    return os;
 }

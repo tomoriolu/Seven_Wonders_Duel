@@ -1,8 +1,11 @@
 #pragma once
 
-#include "ressources.h" 
+#include "ressources.h"
 #include "enum.h"
 #include "joueur.h"
+#include <iostream>
+#include <sstream>
+#include <iomanip> // Pour std::setw et std::setfill
 
 using namespace std;
 
@@ -14,7 +17,7 @@ public:
 
     Carte(string n, int piece, int bois, int fer, int argile, int verre, int papyrus);
 
-    // Constructeur surchargé qui prend un objet ressource 
+    // Constructeur surchargé qui prend un objet ressource
     // Bastien : Je pense pas que construire une carte à partir d'une autre ressource soit une bonne idée car on pert le principe de composition et on ne gère
     //           pas la destruction de la ressource initiale
     Carte(const std::string& n, const Ressource* r, int p);
@@ -27,6 +30,23 @@ public:
     Ressource* getCoutConstruction() const;
     int getCoutPiece() const;
 
+    virtual string details() const {
+        stringstream ss;
+        if (cout_construction) {
+            ss << *cout_construction << "\n";
+        }
+        return ss.str();
+    }
+
+    friend inline std::ostream&  operator<<(std::ostream& os, const Carte& carte) {
+        os << "-------------------------\n";
+        os << "/ " << carte.nom << "\n";
+        os << "/ " << carte.cout_piece << "\n";
+        os << "/ " << carte.details();  // Utilisez ceci si details() est défini correctement
+        os << "-------------------------\n";
+        return os;
+    }
+
 protected:
     std::string nom;
     Ressource* cout_construction;
@@ -35,6 +55,7 @@ protected:
     // Méthode jouer_carte virtuel pure il faudra surcharger cette méthode dans les classes dérivées
     virtual void jouer_carte(Joueur joueur_qui_joue_carte) = 0;
 };
+
 
 
 // Classe carte Militaire (Bastien)
@@ -59,6 +80,16 @@ public:
     Chainage_Militaire getChainageMilCout() const;
 
     void jouer_carte(Joueur joueur_qui_joue_carte) override;
+
+    string details() const override {
+        stringstream ss;
+        ss << Carte::details();
+        ss <<"/ " << "Type: Militaire" << "\n";
+        ss <<"/ " << "P_M: " << point_militaire << "\n";
+        ss <<"/ " << "C_O: " << chainage_offert << "\n";
+        ss <<"/ " << "C_C: " << chainage_cout << "\n";
+        return ss.str();
+    }
 
 
 };
@@ -85,6 +116,17 @@ public:
 
     void jouer_carte(Joueur joueur_qui_joue_carte) override;
 
+    string details() const override {
+        stringstream ss;
+        ss << Carte::details();
+        ss << "/ " << "Type: Civil" << "\n";
+        ss << "/ " << "Pts Victoire: " << points_victoire << "\n";
+        ss << "/ " << "C_O: " << chainage_offert << "\n";
+        ss << "/ " << "C_C: " << chainage_cout << "\n";
+        return ss.str();
+    }
+
+
 
 };
 
@@ -105,6 +147,17 @@ protected:
 public:
     Ressource* getRessource_offerte() const;
 
+    string details() const override {
+        stringstream ss;
+        ss << Carte::details();
+        ss << "/ " << "Type: Ressource" << "\n";
+        if (ressource_offerte) {
+            ss << "/ " << *ressource_offerte << "\n";
+        }
+        return ss.str();
+    }
+
+
 };
 
 // class Carte_manufacture (Bastien)
@@ -119,6 +172,15 @@ public:
             bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert) {}
 
     void jouer_carte(Joueur joueur_qui_joue_carte) override;
+
+    string details() const override {
+        stringstream ss;
+        ss << Carte_ressource::details();  // Appel à la méthode de base pour inclure les informations de base des ressources
+        ss << "/ " << "Type: Manufacture" << "\n";
+        // Ajouter des détails supplémentaires si nécessaire, par exemple un bonus spécifique à la manufacture
+        return ss.str();
+    }
+
 };
 
 
@@ -146,6 +208,8 @@ private:
     Chainage_Scientifique chainage_offert;
     Chainage_Scientifique chainage_cout;
 
+
+
 public:
     Carte_scientifique(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, Symbol_Scientifique symbol, int pts, Chainage_Scientifique offert, Chainage_Scientifique cout) : Carte(n, piece, bois, fer, argile, verre, papyrus), symbol_scientifique(symbol), points_victoire(pts),chainage_offert(offert), chainage_cout(cout) {}
 
@@ -153,6 +217,18 @@ public:
     Chainage_Scientifique getChainageScientifiqueCout() const;
 
     void jouer_carte(Joueur joueur_qui_joue_carte) override;
+
+    string details() const override {
+        stringstream ss;
+        ss << Carte::details();
+        ss << "/ " << "Type: Scientifique" << "\n";
+        ss << "/ " << "Symbole: " << symbol_scientifique << "\n";
+        ss << "/ " << "Pts Victoire: " << points_victoire << "\n";
+        ss << "/ " << "C_O: " << chainage_offert << "\n";
+        ss << "/ " << "C_C: " << chainage_cout << "\n";
+        return ss.str();
+    }
+
 
 };
 
@@ -180,5 +256,18 @@ public:
     Chainage_Commercial getChainageCout() const;
 
     void jouer_carte(Joueur joueur_qui_joue_carte) override;
+
+    string details() const override {
+        stringstream ss;
+        ss << Carte::details();
+        ss << "/ " << "Type: Commerciale" << "\n";
+        ss << "/ " << "Remise: " << discount << "\n";  // Assurez-vous que la classe Ressource a une surcharge appropriée pour l'opérateur <<
+        ss << "/ " << "Donne: " << donne << "\n";
+        ss << "/ " << "Pts Victoire: " << points_victoire << "\n";
+        ss << "/ " << "C_O: " << chainage_offert << "\n";
+        ss << "/ " << "C_C: " << chainage_cout << "\n";
+        return ss.str();
+    }
+
 
 };
