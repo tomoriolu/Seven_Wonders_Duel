@@ -1,10 +1,18 @@
 #pragma once
 #include "joueur.h"
 #include "ressources.h"
-/* #include "bonus_merveille.h"
+
 
 using namespace std;
 
+class Bonus_merveille{
+private:
+    Ressource* bonus_ressource;
+    int bonus_point_victoire;
+    int bonus_militaire;
+    int bonus_commerce;
+    int bonus_scientifique;
+};
 class Merveille{
 private:
     string nom;
@@ -23,4 +31,4 @@ public :
     int getDonPiece() const;
 
     //methodes ?
-}*/
+};

@@ -1,5 +1,6 @@
 #include <iostream>
 #include "joueur.h"
+#include "plateau.h"
 
 class Partie {
 private:
@@ -14,6 +15,8 @@ private:
 	Joueur* j1, j2;
 	//  id partie à faire plus tard si système de sauvegarde
 	int age;
+    Plateau* plateau; // Composition entre plateau et partie
+
 
 public:
 	static Partie& getInstance() {

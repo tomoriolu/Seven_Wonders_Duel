@@ -1,39 +1,44 @@
 #pragma once
 
+#include <vector>
+#include <string>
+#include <iostream>
 #include "ressources.h"
 #include "carte.h"
 #include "enum.h"
 #include "merveille.h"
 #include "jeton.h"
-using namespace std;
-
-//Pour eviter les dépendances circulaires (je sais pas comment faire autrement) Eliot.
-class Ressource;
-class Merveille;
-class Carte;
 
 class Joueur {
 private:
     int id_joueur;
-    string nom;
+    std::string nom;
     int pointsVictoire;
     Ressource* ressource;
-    Jeton_Progres jeton_progres_aquis;
-    Merveille* merveilles;
-    Merveille* merveilles_construite;
+    std::vector<Jeton_Progres*> jetons_progres_acquis;
+    std::vector<Merveille*> merveilles_construites;
     int piece;
-    //est ce qu'on met tout les type de cartes ou une liste avec toutes les cartes peu importe leur type ? (Eliot : Je serais d'avis de faire un tab de pointeur sur les cartes peut importe leur type, ça rejoint plus le principe de l'héritage)
-    Carte* cartes[30];
+    std::vector<Carte*> cartes;
     Joueur* adversaire;
     Symbol_Scientifique symbol_scientifique;
 
-public: 
-    //definir les constructeur et destructeur
-    Joueur();
+public:
+    Joueur(int id, std::string n);
     ~Joueur();
 
-//acesseurs
+    // Accesseurs
+    std::string getNom() const { return nom; }
+    int getPointsVictoire() const { return pointsVictoire; }
+    Ressource* getRessources() const { return ressource; }
+    int getPiece() const { return piece; }
+    Joueur* getAdversaire() const { return adversaire; }
+    const std::vector<Carte*>& getCartes() const { return cartes; }
+    const std::vector<Merveille*>& getMerveillesConstruites() const { return merveilles_construites; }
 
-
-
+    // Méthodes
+    int ajouter_points_victoires(Joueur* j, int points);
+    void ajouterCarte(Carte* carte);
+    void construireMerveille(Merveille* merveille);
+    void ajouter_jeton_progres(Jeton_Progres* jeton);
 };
+
