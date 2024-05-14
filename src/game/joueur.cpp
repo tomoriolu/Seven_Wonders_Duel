@@ -22,6 +22,7 @@ Joueur::~Joueur() {
     for (auto& merveille : merveilles_construites) {
         delete merveille; // Assurez-vous de libérer toutes les merveilles construites
     }
+    // rajouter pour les pièces aussi
 }
 
 int Joueur::ajouter_points_victoires(Joueur* j, int points){
@@ -41,7 +42,13 @@ void Joueur::ajouterCarte(Carte* carte) {
 }
 
 void Joueur::construireMerveille(Merveille* merveille) {
-    merveilles_construites.push_back(merveille);
+    if (merveille->getCout()<ressource) {
+        ressource->retirerRessources(*merveille->getCout());
+        merveilles_construites.push_back(merveille);
+    }
+    else {
+        cout << "Le joueur ne peut pas construire la merveille." << endl;
+    }
 }
 
 void Joueur::ajouter_jeton_progres(Jeton_Progres* jeton) {
