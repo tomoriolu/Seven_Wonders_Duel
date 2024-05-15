@@ -1,5 +1,6 @@
-#pragma once
+//#pragma once
 #include "carte.h"
+#include "plateau.h"
 
 // -- Carte --
 

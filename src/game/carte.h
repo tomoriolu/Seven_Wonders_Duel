@@ -2,7 +2,6 @@
 
 #include "ressources.h"
 #include "enum.h"
-#include "joueur.h"
 #include <iostream>
 #include <sstream>
 #include <iomanip> // Pour std::setw et std::setfill
