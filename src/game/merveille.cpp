@@ -1,10 +1,7 @@
 #pragma once
 #include "merveille.h"
+#include "partie.h"
 
-
-/*
-string getNom() const{ return nom;}
-Ressource* getCout() const{ return cout_construction;}
-Bonus_merveille* getBonus() const{ return bonus;}
-int getDonPiece() const{return donne_piece;}
- */
+void Bonus_merveille::offre_jeton(Joueur* j) {
+	
+}

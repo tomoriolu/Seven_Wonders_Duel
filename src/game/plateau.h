@@ -1,3 +1,4 @@
+#pragma once
 #include "carte.h"
 #include "partie.h"
 #include "enum.h"

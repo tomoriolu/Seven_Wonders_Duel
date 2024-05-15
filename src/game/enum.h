@@ -59,6 +59,7 @@ enum class Chainage_Scientifique {
 
 // Couleurs des cartes pour les différentes matières premières ou produits manufacturés
 enum class Couleur {
+    AUCUN,
     MARRON,  // Matières premières
     GRIS    // Produits manufacturés
 };

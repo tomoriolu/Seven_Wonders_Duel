@@ -15,7 +15,7 @@ file(GLOB SOURCES "game/*.cpp")
 
 # Define the executable with all sources files and the main test file
 add_executable(SevenWondersDuel ${SOURCES} tests/gametests.cpp
-        main.cpp "game/enum.cpp"
+        main.cpp "game/*.cpp"
 )
 
 # If you have any other directories with header files, include them as well
