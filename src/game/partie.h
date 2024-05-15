@@ -5,11 +5,7 @@
 class Partie {
 private:
 	// constucteur et destructeur
-	//  Constructeur et destructeur à définir 
-	Partie();
-	~Partie();
-	Partie(const Partie& p) = delete;
-	Partie& operator=(const Partie& p) = delete;
+	//  Constructeur et destructeur à défini
 
 	// attributs privée
 	Joueur* j1, j2;
@@ -19,8 +15,12 @@ private:
 
 
 public:
+    Partie();
+    ~Partie();
+    Partie(const Partie& p) = delete;
+    Partie& operator=(const Partie& p) = delete;
 	static Partie& getInstance() {
-		static Partie instance;
+		static Partie instance(Joueur(0, __1::basic_string()));
 		return instance;
 	}
 	// toute les méthodes sont à définir
@@ -28,4 +28,10 @@ public:
 	void distribuer_merveille(Merveille* m);
 	void fin_de_partie(Partie* p);
 	int calculer_point(Partie* p);
+    void jouer_tour(Joueur* j);
+    void remise_a_zero(Partie* p);
+    void construire_merveille(Joueur* j, Merveille* m);
+    void construire_batiment(Joueur* j, Carte* c);
+    void defausser_carte(Joueur* j, Carte* c);
+
 };

@@ -1,5 +1,4 @@
 #pragma once
-#include "joueur.h"
 #include "ressources.h"
 
 

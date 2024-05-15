@@ -2,16 +2,7 @@
 //-----------------------------------------
 
 Joueur::Joueur(int id, string n) : id_joueur(id), nom(n), pointsVictoire(0), ressource(new Ressource()), piece(0), adversaire(nullptr) {
-    // Initialisation des ressources
-    ressource->setBois(0);
-    ressource->setFer(0);
-    ressource->setArgile(0);
-    ressource->setVerre(0);
-    ressource->setPapyrus(0);
-    /*ressource->setPointsVictoire(0);
-    ressource->setPointsMilitaire(0);
-    ressource->setPointsCommerce(0);
-    ressource->setPointsScience;*/
+    // Ressources de base a 0
 }
 
 Joueur::~Joueur() {
@@ -31,8 +22,8 @@ int Joueur::ajouter_points_victoires(Joueur* j, int points){
 }
 
 void Joueur::ajouterCarte(Carte* carte) {
-    if (carte->getCoutConstruction() != nullptr) {
-        ressource->retirerRessources(*carte->getCoutConstruction());
+    if (carte->getCoutConstruction() != nullptr) { // vérif assez de ressources ou assez de pièces
+        ressource->calculer_cout(*carte->getCoutConstruction());
         cartes.push_back(carte);
     }
     else {
