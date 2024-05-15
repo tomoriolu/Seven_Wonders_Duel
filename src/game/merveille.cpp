@@ -1,7 +1,6 @@
 #pragma once
 #include "merveille.h"
 
-//Acesseurs
 
 /*
 string getNom() const{ return nom;}

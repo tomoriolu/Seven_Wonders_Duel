@@ -2,7 +2,6 @@
 #include "joueur.h"
 #include "ressources.h"
 
-
 using namespace std;
 
 class Bonus_merveille{
