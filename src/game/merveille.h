@@ -4,6 +4,9 @@
 #include "enum.h"
 #include "partie.h"    
 
+// DÃ©claration avancÃ© pour eviter les inclusion circulaire
+class Joueur;
+
 using namespace std;
 
 class Bonus_merveille{
@@ -39,7 +42,7 @@ public:
 
     void setOffreRessource(int bois, int fer, int argile, int verre, int papyrus) {
         delete offre_ressource;
-        offre_ressource = new Ressource(bois, fer, argile, verre, papyrus));
+        offre_ressource = new Ressource(bois, fer, argile, verre, papyrus);
     }
     void setBonusPiece(int bonus) { bonus_piece = bonus; }
     void setMalusPiece(int malus) { malus_piece = malus; }
@@ -48,15 +51,13 @@ public:
     void setOffreJeton(bool jeton) { offre_jeton = jeton; }
     void setPointMilitaire(int points) { point_militaire = points; }
 
-
-// Méthodes de la classe
+// Methodes de la classe
 private:
 
     void offre_jeton_progres(Joueur* j);
 
 public:
-    void joue_le_bonus();
-
+    void joue_le_bonus(Joueur* j);
 };
 
 
@@ -80,5 +81,5 @@ public :
     Bonus_merveille* getBonus() const { return bonus; }
     int getDonPiece() const { return donne_piece; }
 
-    //methodes (Pas de méthode propre
+    //methodes (Pas de methode propre)
 };
