@@ -3,28 +3,32 @@
 #include "joueur.h"
 #include "plateau.h"
 
+// DÃ©claration avance
+class Merveille;
+class Joueur;
+class Plateau;
+
 class Partie {
 private:
 	// constucteur et destructeur
-	//  Constructeur et destructeur à définir 
+	//  Constructeur et destructeur ï¿½ dï¿½finir 
 	Partie();
 	~Partie();
 	Partie(const Partie& p) = delete;
 	Partie& operator=(const Partie& p) = delete;
 
-	// attributs privée
-	Joueur* j1, j2;
-	//  id partie à faire plus tard si système de sauvegarde
+	// attributs privï¿½e
+	Joueur* j1;
+	Joueur* j2;
+	//  id partie ï¿½ faire plus tard si systï¿½me de sauvegarde
 	int age;
     Plateau* plateau; // Composition entre plateau et partie
 
 
 public:
-	static Partie& getInstance() {
-		static Partie instance;
-		return instance;
-	}
-	// toute les méthodes sont à définir
+	Plateau* getPlateau() const {return plateau;}
+	static Partie& getInstance();
+	// toute les mï¿½thodes sont ï¿½ dï¿½finir
 	void nouvelle_partie(Partie* p);
 	void distribuer_merveille(Merveille* m);
 	void fin_de_partie(Partie* p);

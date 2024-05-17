@@ -23,13 +23,13 @@ void Bonus_merveille::offre_jeton_progres(Joueur* j) {
     std::shuffle(jetons_defausee.begin(), jetons_defausee.end(), g);
 
     // On prend les trois premiers jeton de la liste melange
-    std::vector<Jeton_Progres*> jeton_choisis(jetons_defausee.begin(), jetons_defausee.begin() + 3);
+    std::vector<Jeton_Progres*> jeton_tirer_au_sort(jetons_defausee.begin(), jetons_defausee.begin() + 3);
 
     // On affiche les jeton au joueur et on lui demande d'en choisir un
     std::cout << "Choisissez un jeton de progrès parmi les suivants :" << std::endl;
-    for (size_t i = 0; i < jeton_choisis.size(); ++i) {
+    for (size_t i = 0; i < jeton_tirer_au_sort.size(); ++i) {
         // ----- Methode getnom a definir !!! -----
-        std::cout << i + 1 << ". " << jeton_choisis[i]->getNom() << std::endl; 
+        std::cout << i + 1 << ". " << jeton_tirer_au_sort[i]->getNom() << std::endl; 
     }
 
     int choix;
@@ -41,8 +41,8 @@ void Bonus_merveille::offre_jeton_progres(Joueur* j) {
         return;
     }
 
-    Jeton_Progres* jetonChoisi = jetons_defausee[choix - 1];
-    j->ajouter_jeton_progres(jetonChoisi);
+    Jeton_Progres* jeton_choisis = jetons_defausee[choix - 1];
+    j->ajouter_jeton_progres(jeton_choisis);
 
 
     // On retire le jeton de la défausse pour ne plus pourvoir le recuperer
@@ -128,7 +128,7 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
             Carte* carte_choisi = cartes_supprimable[choix-1];
             // ----- Faire la methode retirerCarte dans joueur !!! -----
             // La méthode doit placer la carte dans la défausse
-            j->getAdversaire()->retirerCarte(carte_choisi);
+            j->getAdversaire()->retirer_carte(carte_choisi);
         }
         else {
             std::cout << "L'adversaire n'a aucune carte de ce type vous ne pouvez pas lui en enlever" << std::endl;
