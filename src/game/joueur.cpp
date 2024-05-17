@@ -48,4 +48,7 @@ void Joueur::ajouter_jeton_progres(Jeton_Progres* jeton) {
    jetons_progres_acquis.push_back(jeton);
 }
 
+void defausserCarte(Carte* c){
+    // A définir
+}
 //-----------------------------------------
