@@ -42,6 +42,7 @@ public:
 
 class Plateau {
 private:
+    Partie* partie;
     AGE age;
     std::vector<Carte*> cartesDisponibles;
     int positionConflit; // Position du pion Conflit sur la piste militaire
