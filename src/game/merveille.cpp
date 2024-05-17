@@ -6,6 +6,7 @@
 #include "partie.h"
 #include "joueur.h"
 #include "jeton.h"
+#include "carte.h"
 
 // Permet de d&clancher le bonus pour attribuer un jeton de la défausse au joueur
 void Bonus_merveille::offre_jeton_progres(Joueur* j) {
@@ -16,7 +17,7 @@ void Bonus_merveille::offre_jeton_progres(Joueur* j) {
     // les jetons de la defausses !!!! -----
     std::vector<Jeton_Progres*> jetons_defausee = plateau->getJetonsProgresdefausse();
 
-    // Mélanger les jetons, mt19937 est un generateur de nombre aléatoire utile pour le mélange des jetons
+    // Mélanger les jetons, mt19937 est un generateur de nombre aléatoire utile pour le melange des jetons
     std::random_device rd;
     std::mt19937 g(rd());
     std::shuffle(jetons_defausee.begin(), jetons_defausee.end(), g);
@@ -49,8 +50,93 @@ void Bonus_merveille::offre_jeton_progres(Joueur* j) {
     plateau->retirer_jeton_defausse(jeton_choisis);
 }
 
+
 // Permet de jouer le bonus de la merveille
 void Bonus_merveille::joue_le_bonus(Joueur* j){
-    // vérifie chaque attribut du bonus et donne des ressource en fonction
+    // vérifie chaque attribut du bonus et les donnes au joueur qui appelle la fonction
     
+    //      Offre_ressource : (on attend de modeliser le un parmi plusieur)
+
+    //      Bonus piece
+    if (bonus_piece > 0){
+        // ----- Faire le setteur de joueur !!!-----
+        j->setPiece(j->getPiece()+bonus_piece);
+    }
+
+    // Malus piece
+    if (malus_piece > 0){
+        int nb_piece_joueur = j->getPiece() - malus_piece;
+        if (nb_piece_joueur < 0){
+            nb_piece_joueur = 0;
+        }
+        j->setPiece(nb_piece_joueur);
+    }
+
+    // Points de victoire
+    if (point_de_victoire > 0){
+        j->setPointsVictoire(j->getPointsVictoire()+point_de_victoire);
+    }
+
+    // Points militaire
+
+    if (point_militaire > 0){
+        // ----- Faire le getteur de plateau militaire -----
+        Plateau_militaire* plateau_militaire = Partie::getInstance().getPlateau()->getPlateauMilitaire();
+        // ----- Faire une méthode dans plateau militaire pour modifier l'avancement
+    }
+
+    // Supprimer Une carte de l'adversaire
+    if (supprime_carte != Couleur::AUCUN){
+        // On recupere les cartes de l'adversaire pour pouvoir les parcourir
+        std::vector<Carte*> cartes = j->getAdversaire()->getCartes();
+        std::vector<Carte*> cartes_supprimable;
+
+        // On ajoute toute les cartes du type qu'on peut supprimer a un vecteur
+        for (Carte* carte : cartes) {
+            // On utilise le dynamic cast pour verif que la carte est bien de la classe file souhaité
+            if (supprime_carte == Couleur::GRIS){
+                if(Carte_manufacture* c = dynamic_cast<Carte_manufacture*>(carte)){
+                    cartes_supprimable.push_back(c);
+                }
+            }
+            else if (supprime_carte == Couleur::MARRON) {
+                if(Carte_matiere_premiere* c = dynamic_cast<Carte_matiere_premiere*>(carte)){
+                    cartes_supprimable.push_back(c);
+                }
+            }
+        }
+        // On verifie qu'il y a bien des cartes a supprimer puis on propose au joueur d'en choisir une
+        if (cartes_supprimable.size() != 0){
+            std::cout << "Choisissez une carte parmi les suivantes : " << std::endl;
+            // tant que l'utilisateur de ne choisi pas de carte valide on lui demande de choisir une carte
+            bool verif = false;
+            int choix;
+            while (verif == false){
+                // On parcours les carte de l'adversaire que le joueur peut choisir de retirer en lui donnant le choi d'en prendre une
+                for (size_t i = 0; i < cartes_supprimable.size(); i++){
+                    std::cout << i + 1 << ". " << cartes_supprimable[i]->getNom() << std::endl;
+                }
+                std::cin >> choix;
+
+                if (choix < 1 || choix > cartes_supprimable.size()) {
+                    std::cout << "Choix invalide." << std::endl;
+                }
+                else {
+                    verif = true;
+                }
+            }
+            Carte* carte_choisi = cartes_supprimable[choix-1];
+            // ----- Faire la methode retirerCarte dans joueur !!! -----
+            // La méthode doit placer la carte dans la défausse
+            j->getAdversaire()->retirerCarte(carte_choisi);
+        }
+        else {
+            std::cout << "L'adversaire n'a aucune carte de ce type vous ne pouvez pas lui en enlever" << std::endl;
+        }
+    }
+
+    // Offre jeton :
+    if (offre_jeton == true){
+        offre_jeton_progres(j);
+    }
 }

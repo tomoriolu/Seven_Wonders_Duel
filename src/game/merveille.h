@@ -13,11 +13,12 @@ class Bonus_merveille{
 private:
     Ressource* offre_ressource;
     int bonus_piece;
+    // Malus piece est un nombre positif qui correspond à ce qu'on soustrait au joueur
     int malus_piece;
     int point_de_victoire;
+    int point_militaire;
     Couleur supprime_carte;
     bool offre_jeton;
-    int point_militaire;
 
 public:
 // Constructeur/destructeur 
