@@ -1,5 +1,4 @@
 #include "carte.h"
-#include "partie.h"
 #include "enum.h"
 #include "jeton.h"
 #include "joueur.h"
@@ -8,55 +7,41 @@ using namespace std;
 
 class Plateau_militaire {
 private:
-    int position; // Position du pion sur la piste militaire, initialement à 0
-    Partie* partie;
+    int position;
+    // Position du pion sur la piste militaire, initialement à 0
 public:
     Plateau_militaire() : position(0) {}
 
     // Méthode pour déplacer le pion sur la piste militaire
-    void deplacement(int force) {
+    void deplacement(int force, Joueur* j1, Joueur* j2) {
         position += force; // Ajoute la force militaire à la position actuelle
         // Limite la position pour ne pas dépasser les extrémités de la piste
         if (position > 9) position = 9;
         else if (position < -9) position = -9;
-    }
-
-    // Calcule les points de victoire militaire en fin de partie
-    int calcul_point_victoire_militaire(Joueur* j1, Joueur* j2) {
         if (position >= 1) {
             j1->ajouter_points_victoires(j1,2);
         } else if (position >= 3) {
             j1->ajouter_points_victoires(j1,5);
         } else if (position >= 6) {
             j1->ajouter_points_victoires(j1,10);
-        }
-        else if (position >=9)
-        {
-            partie->fin_de_partie(partie); // fonction victoire pour associer la victoire au joueur ?
-        }
-        if (position <= -1) {
-            j2->ajouter_points_victoires(j2,2);
-        } else if (position <= -3) {
-            j2->ajouter_points_victoires(j2,5);
-        } else if (position <= -6) {
-            j2->ajouter_points_victoires(j2,10);
-            return 0; // Retourne 0 si aucun joueur n'a atteint une victoire militaire
-        }
-        else if (position >=9)
-        {
-            partie->fin_de_partie(partie);// fonction victoire pour associer la victoire au joueur ?
+        }else{
+            if (position <= -1) {
+                j2->ajouter_points_victoires(j2,2);
+            } else if (position <= -3) {
+                j2->ajouter_points_victoires(j2,5);
+            } else if (position <= -6) {
+                j2->ajouter_points_victoires(j2,10);
+                // Retourne 0 si aucun joueur n'a atteint une victoire militaire
+            }
         }
     }
     // Accesseur pour obtenir la position actuelle du pion
-    int getPosition() const {
-        return position;
-    }
+    int getPosition() const {return position;}
 };
 
 
 class Plateau {
 private:
-    Partie* partie;
     AGE age;
     std::vector<Carte*> cartesDisponibles;
     int positionConflit; // Position du pion Conflit sur la piste militaire
@@ -78,6 +63,7 @@ public:
         std::vector<Carte*> cartes;
         int nb_carte;
     };
+    void defausserCarte(Carte* c);
 
 
 };
