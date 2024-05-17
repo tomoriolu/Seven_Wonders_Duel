@@ -40,5 +40,6 @@ public:
     void ajouterCarte(Carte* carte);
     void construireMerveille(Merveille* merveille);
     void ajouter_jeton_progres(Jeton_Progres* jeton);
+    void defausserCarte(Carte* c);
 };
 
