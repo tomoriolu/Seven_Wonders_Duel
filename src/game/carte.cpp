@@ -1,5 +1,6 @@
 #pragma once
 #include "carte.h"
+#include <algorithm> // Pour std::find
 
 // -- Carte --
 
@@ -126,6 +127,37 @@ Chainage_Commercial Carte_commerciales::getChainageOffert() const {
 }
 Chainage_Commercial Carte_commerciales::getChainageCout() const {
     return chainage_cout;
+}
+
+
+
+//Disposition plateau (Eliot)
+// Méthode pour ajouter une carte fille
+void Carte::ajouterFils(Carte* carte) {
+    fils.push_back(carte);
+}
+
+// Méthode pour retirer une carte fille
+void Carte::retirerFils(Carte* carte) {
+    auto it = std::find(fils.begin(), fils.end(), carte); //Iterator de carte
+    if (it != fils.end()) { //Si It != fils.end() alors find() a trouvé le fils (à utiliser dans jouer carte)
+        fils.erase(it);
+    }
+}
+
+// Méthode pour définir si une carte est cachée
+void Carte::setCachée(bool estCachée) {
+    cachée = estCachée;
+}
+
+// Méthode pour vérifier si une carte est cachée
+bool Carte::estCachée() const {
+    return cachée; //Accesseur à l'attribut caché
+}
+
+// Méthode pour vérifier si une carte est jouable
+bool Carte::estJouable() const {
+    return fils.empty(); //Renvoie true si le vecteur fils est vide
 }
 
 

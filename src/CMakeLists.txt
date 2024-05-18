@@ -16,6 +16,8 @@ file(GLOB SOURCES "game/*.cpp")
 # Define the executable with all sources files and the main test file
 add_executable(SevenWondersDuel ${SOURCES} tests/gametests.cpp
         main.cpp
+        game/cartes_data.cpp
+        game/cartes_data.h
 )
 
 

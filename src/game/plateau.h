@@ -49,9 +49,17 @@ private:
     std::vector<Jeton_Progres*> jeton_prog_en_jeu;
     std::vector<Jeton_Progres*> jeton_prog_defausse;
 
+    //Cartes disposition
+    std::vector<Carte*> cartes_age_I;
+    std::vector<Carte*> cartes_age_II;
+    std::vector<Carte*> cartes_age_III;
+
+    // Méthode pour initialiser les cartes
+    void initialiserCartes();
+
 public:
     // ----- Constructeur et destructeur à définir !!! -----
-    Plateau() = default;
+    Plateau();
     ~Plateau() = default;
     Plateau(const Plateau &p);
     Plateau &operator=(const Plateau &p);
@@ -66,6 +74,9 @@ public:
 // Methodes
     // ----- Méthode à définir !!! -----
     void retirer_jeton_defausse(Jeton_Progres* j) {}
+
+    // Méthode pour afficher les cartes d'un âge
+    void afficherCartes(AGE age) const;
     
 
 };
