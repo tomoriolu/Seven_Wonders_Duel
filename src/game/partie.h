@@ -1,34 +1,36 @@
 #pragma once
-
 #include <iostream>
 #include "joueur.h"
 #include "plateau.h"
 
+// DÃ©claration avance
+class Merveille;
+class Joueur;
+class Plateau;
+
 class Partie {
 private:
-    // Attributs privés
-    Joueur* j1;
-    Joueur* j2;
-    int age;
+	// constucteur et destructeur
+	//  Constructeur et destructeur ï¿½ dï¿½finir 
+	Partie();
+	~Partie();
+	Partie(const Partie& p) = delete;
+	Partie& operator=(const Partie& p) = delete;
+
+	// attributs privï¿½e
+	Joueur* j1;
+	Joueur* j2;
+	//  id partie ï¿½ faire plus tard si systï¿½me de sauvegarde
+	int age;
     Plateau* plateau; // Composition entre plateau et partie
 
+
 public:
-    // Constructeur et destructeur
-    Partie();
-    ~Partie();
-    Partie(const Partie& p) = delete;
-    Partie& operator=(const Partie& p) = delete;
-    Partie& getInstance();
-
-    // Méthodes à définir
-    void nouvellePartie();
-    void distribuerMerveilles();
-    void finDePartie();
-    int calculerPoints(Joueur* j);
-    void jouerTour(Joueur* j);
-    void remiseAZero();
-    void construireMerveille(Joueur* j, Merveille* m);
-    void construireBatiment(Joueur* j, Carte* c);
-    void defausserCarte(Joueur* j, Carte* c);
+	Plateau* getPlateau() const {return plateau;}
+	static Partie& getInstance();
+	// toute les mï¿½thodes sont ï¿½ dï¿½finir
+	void nouvelle_partie(Partie* p);
+	void distribuer_merveille(Merveille* m);
+	void fin_de_partie(Partie* p);
+	int calculer_point(Partie* p);
 };
-

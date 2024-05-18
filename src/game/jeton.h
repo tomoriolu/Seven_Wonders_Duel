@@ -11,4 +11,5 @@ public:
     ~Jeton_Progres();
 
     //methode bonus() renvoie quoi ? 
+    string getNom() const {return nom;}
 };

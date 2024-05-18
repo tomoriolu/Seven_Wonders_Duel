@@ -2,6 +2,7 @@
 
 #include "ressources.h"
 #include "enum.h"
+#include "joueur.h"
 #include <iostream>
 #include <sstream>
 #include <iomanip> // Pour std::setw et std::setfill
@@ -29,6 +30,7 @@ public:
     Ressource* getCoutConstruction() const;
     int getCoutPiece() const;
 
+    //Affichage des cartes Eliot
     virtual string details() const {
         stringstream ss;
         if (cout_construction) {
@@ -37,19 +39,40 @@ public:
         return ss.str();
     }
 
-    friend inline std::ostream&  operator<<(std::ostream& os, const Carte& carte) {
+    friend std::ostream& operator<<(std::ostream& os, const Carte& carte) {
         os << "-------------------------\n";
         os << "/ " << carte.nom << "\n";
-        os << "/ " << carte.cout_piece << "\n";
-        os << "/ " << carte.details();  // Utilisez ceci si details() est défini correctement
+        os << "/ " << "Coût en pièces: " << carte.cout_piece << "\n";
+        if (carte.estCachée()) {
+            os << "/ " << "Cette carte est cachée\n";
+        }
+        if (carte.estJouable()) {
+            os << "/ " << "Cette carte est jouable\n";
+        } else {
+            os << "/ " << "Cette carte n'est pas jouable\n";
+        }
+        if (!carte.estCachée()) {
+            os << "/ " << carte.details();  // Utilisez ceci si details() est défini correctement
+        }
         os << "-------------------------\n";
         return os;
     }
+    //Disposition pour le plateau
+    void ajouterFils(Carte* carte);
+    void retirerFils(Carte* carte);
+    void setCachée(bool estCachée);
+    bool estCachée() const;
+    bool estJouable() const;
 
 protected:
     std::string nom;
     Ressource* cout_construction;
     int cout_piece;
+
+    //Disposition pour le plateau (Eliot)
+    bool cachée;
+    std::vector<Carte*> fils; //Si fils vide alors la carte est jouable
+
 
     // Méthode jouer_carte virtuel pure il faudra surcharger cette méthode dans les classes dérivées
     virtual void jouer_carte(Joueur joueur_qui_joue_carte) = 0;

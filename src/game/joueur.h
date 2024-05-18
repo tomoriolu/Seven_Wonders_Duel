@@ -9,6 +9,10 @@
 #include "merveille.h"
 #include "jeton.h"
 
+// Déclaration avancé
+class Merveille;
+class Carte;
+
 class Joueur {
 private:
     int id_joueur;
@@ -35,10 +39,14 @@ public:
     const std::vector<Carte*>& getCartes() const { return cartes; }
     const std::vector<Merveille*>& getMerveillesConstruites() const { return merveilles_construites; }
 
+    void setPointsVictoire(int p) {pointsVictoire = p;}
+    void setPiece(int p) {piece = p;}
+    
     // Méthodes
     int ajouter_points_victoires(Joueur* j, int points);
     void ajouterCarte(Carte* carte);
     void construireMerveille(Merveille* merveille);
     void ajouter_jeton_progres(Jeton_Progres* jeton);
+    void retirer_carte(Carte* c);
 };
 

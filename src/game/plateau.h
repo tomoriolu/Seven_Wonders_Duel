@@ -1,42 +1,38 @@
+#pragma once
 #include "carte.h"
+#include "partie.h"
 #include "enum.h"
 #include "jeton.h"
 #include "joueur.h"
 #include <vector>
 using namespace std;
 
+// Déclaration avance
+class Joueur;
+class Partie;
+class Carte;
+
 class Plateau_militaire {
 private:
-    int position;
-    // Position du pion sur la piste militaire, initialement à 0
+    int position; // Position du pion sur la piste militaire, initialement à 0
+    Partie* partie;
 public:
     Plateau_militaire() : position(0) {}
 
     // Méthode pour déplacer le pion sur la piste militaire
-    void deplacement(int force, Joueur* j1, Joueur* j2) {
+    void deplacement(int force) {
         position += force; // Ajoute la force militaire à la position actuelle
         // Limite la position pour ne pas dépasser les extrémités de la piste
         if (position > 9) position = 9;
         else if (position < -9) position = -9;
-        if (position >= 1) {
-            j1->ajouter_points_victoires(j1,2);
-        } else if (position >= 3) {
-            j1->ajouter_points_victoires(j1,5);
-        } else if (position >= 6) {
-            j1->ajouter_points_victoires(j1,10);
-        }else{
-            if (position <= -1) {
-                j2->ajouter_points_victoires(j2,2);
-            } else if (position <= -3) {
-                j2->ajouter_points_victoires(j2,5);
-            } else if (position <= -6) {
-                j2->ajouter_points_victoires(j2,10);
-                // Retourne 0 si aucun joueur n'a atteint une victoire militaire
-            }
-        }
     }
+
+    // Calcule les points de victoire militaire en fin de partie
+    int calcul_point_victoire_militaire(Joueur* j1, Joueur* j2);
     // Accesseur pour obtenir la position actuelle du pion
-    int getPosition() const {return position;}
+    int getPosition() const {
+        return position;
+    }
 };
 
 
@@ -45,16 +41,24 @@ private:
     AGE age;
     std::vector<Carte*> cartesDisponibles;
     int positionConflit; // Position du pion Conflit sur la piste militaire
-    std::vector<Jeton_Progres> jetonsProgres;
     std::vector<Carte*> defausse;
     int nb_carte_en_jeu;
 
-    Plateau_militaire plateau_militaire;
-    Jeton_Progres* jeton_prog_total[10];
-    Jeton_Progres* jeton_prog_en_jeu[5];
-    Jeton_Progres* jeton_prog_defausse[5];
+    Plateau_militaire* plateau_militaire;
+    std::vector<Jeton_Progres*> jeton_prog_total;
+    std::vector<Jeton_Progres*> jeton_prog_en_jeu;
+    std::vector<Jeton_Progres*> jeton_prog_defausse;
+
+    //Cartes disposition
+    std::vector<Carte*> cartes_age_I;
+    std::vector<Carte*> cartes_age_II;
+    std::vector<Carte*> cartes_age_III;
+
+    // Méthode pour initialiser les cartes
+    void initialiserCartes();
 
 public:
+    // ----- Constructeur et destructeur à définir !!! -----
     Plateau();
     ~Plateau() = default;
     Plateau(const Plateau &p);
@@ -63,6 +67,16 @@ public:
         std::vector<Carte*> cartes;
         int nb_carte;
     };
+// Accesseurs
+    std::vector<Jeton_Progres*> getJetonsProgresdefausse() const {return jeton_prog_defausse; }
+    Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; }
+    
+// Methodes
+    // ----- Méthode à définir !!! -----
+    void retirer_jeton_defausse(Jeton_Progres* j) {}
 
+    // Méthode pour afficher les cartes d'un âge
+    void afficherCartes(AGE age) const;
+    
 
 };

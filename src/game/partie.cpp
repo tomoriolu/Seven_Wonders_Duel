@@ -1,14 +1,28 @@
+#include "Partie.h"
 
-#include "partie.h"
+Partie::Partie() {
+    // implémentation du constructeur
+}
 
 Partie::~Partie() {
-
+    // implémentation du destructeur
 }
 
-Partie::Partie(Joueur j2) : j2(j2) {
-
+Partie& Partie::getInstance() {
+    static Partie instance;
+    return instance;
 }
 
-void Partie::jouer_tour(Joueur *j) {
-
+void Partie::nouvelle_partie(Partie* p){
+    // ---- A definir !!! -----
+}
+void Partie::distribuer_merveille(Merveille* m){
+    // ---- A definir !!! -----
+}
+void Partie::fin_de_partie(Partie* p){
+    // ---- A definir !!! -----
+}
+int Partie::calculer_point(Partie* p){
+    // ---- A definir !!! -----
+    return 0;
 }

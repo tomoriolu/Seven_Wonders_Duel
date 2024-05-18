@@ -1,8 +1,8 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/SevenWondersDuel.dir/game/age.cpp.o"
-  "CMakeFiles/SevenWondersDuel.dir/game/age.cpp.o.d"
   "CMakeFiles/SevenWondersDuel.dir/game/carte.cpp.o"
   "CMakeFiles/SevenWondersDuel.dir/game/carte.cpp.o.d"
+  "CMakeFiles/SevenWondersDuel.dir/game/cartes_data.cpp.o"
+  "CMakeFiles/SevenWondersDuel.dir/game/cartes_data.cpp.o.d"
   "CMakeFiles/SevenWondersDuel.dir/game/enum.cpp.o"
   "CMakeFiles/SevenWondersDuel.dir/game/enum.cpp.o.d"
   "CMakeFiles/SevenWondersDuel.dir/game/jeton.cpp.o"

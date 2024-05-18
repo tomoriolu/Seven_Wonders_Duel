@@ -4,7 +4,7 @@
 
 class Ressource {
 public:
-    explicit Ressource(int b = 0, int f = 0, int a = 0, int v = 0, int p = 0) : bois(b), fer(f), argile(a), verre(v), papyrus(p) {}
+    Ressource(int b = 0, int f = 0, int a = 0, int v = 0, int p = 0) : bois(b), fer(f), argile(a), verre(v), papyrus(p) {}
     ~Ressource() = default;
     Ressource(const Ressource& r) = default;
     Ressource& operator=(const Ressource& r) = default;

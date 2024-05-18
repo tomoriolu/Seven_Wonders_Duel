@@ -1,6 +1,0 @@
-# ninja log v5
-16	187	7374756409943631	CMakeFiles/SevenWondersDuel.dir/game/jeton.cpp.obj	29207d59087331c7
-40	189	7374756409973707	CMakeFiles/SevenWondersDuel.dir/game/partie.cpp.obj	2f98796753a613d6
-48	195	7374756410063939	CMakeFiles/SevenWondersDuel.dir/game/plateau.cpp.obj	973abfadf40d5fb4
-54	792	7374756416040337	CMakeFiles/SevenWondersDuel.dir/game/ressource.cpp.obj	4b7a94ea51453a9c
-10	794	7374756416062625	CMakeFiles/SevenWondersDuel.dir/game/enum.cpp.obj	acab443b090ccff9

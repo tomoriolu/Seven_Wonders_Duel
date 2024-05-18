@@ -57,10 +57,10 @@ RM = /Applications/CLion.app/Contents/bin/cmake/mac/x64/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /Users/eliot24/CLionProjects/lo21-td2-groupe1/src
+CMAKE_SOURCE_DIR = /Users/eliot24/CLionProjects/lo21-td2-groupe/src
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /Users/eliot24/CLionProjects/lo21-td2-groupe1/src/cmake-build-debug
+CMAKE_BINARY_DIR = /Users/eliot24/CLionProjects/lo21-td2-groupe/src/cmake-build-debug
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,9 +87,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/eliot24/CLionProjects/lo21-td2-groupe1/src/cmake-build-debug/CMakeFiles /Users/eliot24/CLionProjects/lo21-td2-groupe1/src/cmake-build-debug//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/eliot24/CLionProjects/lo21-td2-groupe/src/cmake-build-debug/CMakeFiles /Users/eliot24/CLionProjects/lo21-td2-groupe/src/cmake-build-debug//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/eliot24/CLionProjects/lo21-td2-groupe1/src/cmake-build-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/eliot24/CLionProjects/lo21-td2-groupe/src/cmake-build-debug/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -152,6 +152,30 @@ game/carte.s: game/carte.cpp.s
 game/carte.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/SevenWondersDuel.dir/build.make CMakeFiles/SevenWondersDuel.dir/game/carte.cpp.s
 .PHONY : game/carte.cpp.s
+
+game/cartes_data.o: game/cartes_data.cpp.o
+.PHONY : game/cartes_data.o
+
+# target to build an object file
+game/cartes_data.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SevenWondersDuel.dir/build.make CMakeFiles/SevenWondersDuel.dir/game/cartes_data.cpp.o
+.PHONY : game/cartes_data.cpp.o
+
+game/cartes_data.i: game/cartes_data.cpp.i
+.PHONY : game/cartes_data.i
+
+# target to preprocess a source file
+game/cartes_data.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SevenWondersDuel.dir/build.make CMakeFiles/SevenWondersDuel.dir/game/cartes_data.cpp.i
+.PHONY : game/cartes_data.cpp.i
+
+game/cartes_data.s: game/cartes_data.cpp.s
+.PHONY : game/cartes_data.s
+
+# target to generate assembly for a file
+game/cartes_data.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/SevenWondersDuel.dir/build.make CMakeFiles/SevenWondersDuel.dir/game/cartes_data.cpp.s
+.PHONY : game/cartes_data.cpp.s
 
 game/enum.o: game/enum.cpp.o
 .PHONY : game/enum.o
@@ -381,6 +405,9 @@ help:
 	@echo "... game/carte.o"
 	@echo "... game/carte.i"
 	@echo "... game/carte.s"
+	@echo "... game/cartes_data.o"
+	@echo "... game/cartes_data.i"
+	@echo "... game/cartes_data.s"
 	@echo "... game/enum.o"
 	@echo "... game/enum.i"
 	@echo "... game/enum.s"
