@@ -2,7 +2,7 @@
 
 // Create resources for the cards
 Ressource ressource(5, 3, 2, 1, 0);
-
+/*
 
 //toutes les cartes
 //AGE 1 :
@@ -82,7 +82,7 @@ Carte_commerciales phare("Phare",0,0,0,2,1,0,3,Chainage_Commercial::AUCUN,Chaina
 Carte_commerciales arene("Arène",0,1,1,1,0,0,3,Chainage_Commercial::AUCUN,Chainage_Commercial::TAMBOUR);
 Carte_commerciales port("Port",0,1,0,0,1,1,3,Chainage_Commercial::AUCUN,Chainage_Commercial::AUCUN);
 Carte_commerciales armurerie("Armurerie",0,0,2,0,1,0,3,Chainage_Commercial::AUCUN,Chainage_Commercial::AUCUN);
-Carte_commerciales chambre_de_commerce("Chambre de commerce",0,0,0,0,0,2,3,Chainage_Commercial::AUCUN,Chainage_Commercial::AUCUN);
+Carte_commerciales chambre_de_commerce("Chambre de commerce",0,0,0,0,0,2,3,Chainage_Commercial::AUCUN,Chainage_Commercial::AUCUN);*/
 
 // Fonction pour initialiser les cartes de l'âge I
 std::vector<Carte*> initialiserCartesAgeI() {
