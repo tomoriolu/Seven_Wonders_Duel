@@ -48,5 +48,6 @@ public:
     void construireMerveille(Merveille* merveille);
     void ajouter_jeton_progres(Jeton_Progres* jeton);
     void retirer_carte(Carte* c);
+    void retirer_piece(int prix){piece-=prix;};
 };
 
