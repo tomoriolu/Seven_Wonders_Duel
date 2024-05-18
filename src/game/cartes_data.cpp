@@ -104,9 +104,9 @@ std::vector<Carte*> initialiserCartesAgeI() {
     c5->ajouterFils(c3);
     c6->ajouterFils(c2);
 
-    c3->setCachée(true);
-    c4->setCachée(true);
-    c6->setCachée(true);
+    c3->setCachee(true);
+    c4->setCachee(true);
+    c6->setCachee(true);
     // ... Définir les relations pour les autres cartes ...
 
     // Ajouter les cartes au vecteur

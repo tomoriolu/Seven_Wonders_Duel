@@ -146,13 +146,13 @@ void Carte::retirerFils(Carte* carte) {
 }
 
 // Méthode pour définir si une carte est cachée
-void Carte::setCachée(bool estCachée) {
-    cachée = estCachée;
+void Carte::setCachee(bool estCachee) {
+    cachee = estCachee;
 }
 
 // Méthode pour vérifier si une carte est cachée
-bool Carte::estCachée() const {
-    return cachée; //Accesseur à l'attribut caché
+bool Carte::estCachee() const {
+    return cachee; //Accesseur à l'attribut caché
 }
 
 // Méthode pour vérifier si une carte est jouable

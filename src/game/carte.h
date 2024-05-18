@@ -43,7 +43,7 @@ public:
         os << "-------------------------\n";
         os << "/ " << carte.nom << "\n";
         os << "/ " << "Coût en pièces: " << carte.cout_piece << "\n";
-        if (carte.estCachée()) {
+        if (carte.estCachee()) {
             os << "/ " << "Cette carte est cachée\n";
         }
         if (carte.estJouable()) {
@@ -51,7 +51,7 @@ public:
         } else {
             os << "/ " << "Cette carte n'est pas jouable\n";
         }
-        if (!carte.estCachée()) {
+        if (!carte.estCachee()) {
             os << "/ " << carte.details();  // Utilisez ceci si details() est défini correctement
         }
         os << "-------------------------\n";
@@ -60,8 +60,8 @@ public:
     //Disposition pour le plateau
     void ajouterFils(Carte* carte);
     void retirerFils(Carte* carte);
-    void setCachée(bool estCachée);
-    bool estCachée() const;
+    void setCachee(bool estCachee);
+    bool estCachee() const;
     bool estJouable() const;
 
 protected:
@@ -70,7 +70,7 @@ protected:
     int cout_piece;
 
     //Disposition pour le plateau (Eliot)
-    bool cachée;
+    bool cachee;
     std::vector<Carte*> fils; //Si fils vide alors la carte est jouable
 
 
