@@ -233,7 +233,11 @@ private:
 
 
 public:
-    Carte_scientifique(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, Symbol_Scientifique symbol, int pts, Chainage_Scientifique offert, Chainage_Scientifique cout) : Carte(n, piece, bois, fer, argile, verre, papyrus), symbol_scientifique(symbol), points_victoire(pts),chainage_offert(offert), chainage_cout(cout) {}
+    Carte_scientifique(std::string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
+                       Symbol_Scientifique symbol, int pts, Chainage_Scientifique offert, Chainage_Scientifique cout)
+            : Carte(n, piece, bois, fer, argile, verre, papyrus), symbol_scientifique(symbol), points_victoire(pts),
+              chainage_offert(offert), chainage_cout(cout) {}
+    ~Carte_scientifique() override = default;
 
     Chainage_Scientifique getChainageScientifiqueOffert() const;
     Chainage_Scientifique getChainageScientifiqueCout() const;

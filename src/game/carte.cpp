@@ -102,6 +102,7 @@ Chainage_Civil Carte_civil::getChainageCivCout() const { return chainage_cout; }
 
 //--Carte Scientifique (Eliot) à finir
 
+
 //Accesseurs
 Chainage_Scientifique Carte_scientifique::getChainageScientifiqueOffert() const {
     return chainage_offert;
@@ -109,6 +110,8 @@ Chainage_Scientifique Carte_scientifique::getChainageScientifiqueOffert() const 
 Chainage_Scientifique Carte_scientifique::getChainageScientifiqueCout() const {
     return chainage_cout;
 }
+
+void Carte_scientifique::jouer_carte(Joueur joueur_qui_joue_carte) {}
 
 //--Carte Commerciales
 

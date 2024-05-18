@@ -1,4 +1,7 @@
 #include "cartes_data.h"
+#include <algorithm>
+#include <random>
+
 
 // Create resources for the cards
 Ressource ressource(5, 3, 2, 1, 0);
@@ -88,26 +91,45 @@ Carte_commerciales chambre_de_commerce("Chambre de commerce",0,0,0,0,0,2,3,Chain
 std::vector<Carte*> initialiserCartesAgeI() {
     std::vector<Carte*> cartes;
 
-    // Initialisation des cartes
-    Carte* c1 = new Carte_militaire("Ecurie", 0, 1, 0, 0, 0, 0, 1, Chainage_Militaire::FER, Chainage_Militaire::AUCUN);
-    Carte* c2 = new Carte_civil("Temple", 0, 0, 0, 0, 0, 0, 3, Chainage_Civil::TEMPLE, Chainage_Civil::AUCUN);
-    Carte* c3 = new Carte_manufacture("Soufflerie", 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
-    Carte* c4 = new Carte_matiere_premiere("Scierie", 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0);
-    Carte* c5 = new Carte_matiere_premiere("Carrière", 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
-    Carte* c6 = new Carte_civil("Autel", 0, 0, 0, 0, 0, 0, 2, Chainage_Civil::LUNE, Chainage_Civil::AUCUN);
-    // ... Ajouter les autres cartes ...
+    // age1
+    Carte* c1 = new Carte_militaire("Caserne", 0, 0, 0, 1, 0, 0, 1, Chainage_Militaire::EPEE, Chainage_Militaire::AUCUN);
+    Carte* c2 = new Carte_militaire("Tour de garde", 0, 0, 0, 0, 0, 0, 1, Chainage_Militaire::AUCUN, Chainage_Militaire::AUCUN);
+    Carte* c3 = new Carte_militaire("Palissade", 2, 0, 0, 0, 0, 0, 1, Chainage_Militaire::TOUR, Chainage_Militaire::AUCUN);
+    Carte* c4 = new Carte_militaire("Écurie", 0, 1, 0, 0, 0, 0, 1, Chainage_Militaire::FER, Chainage_Militaire::AUCUN);
 
-    // Définir les relations de parenté (disposition des cartes)
-    c3->ajouterFils(c2);
-    c4->ajouterFils(c1);
-    c5->ajouterFils(c1);
-    c5->ajouterFils(c3);
-    c6->ajouterFils(c2);
+    // Cartes Civiles
+    Carte* c5 = new Carte_civil("Théâtre", 0, 0, 0, 0, 0, 0, 3, Chainage_Civil::MASQUE, Chainage_Civil::AUCUN);
+    Carte* c6 = new Carte_civil("Autel", 0, 0, 0, 0, 0, 0, 3, Chainage_Civil::LUNE, Chainage_Civil::AUCUN);
+    Carte* c7 = new Carte_civil("Bains", 0, 0, 1, 0, 0, 0, 3, Chainage_Civil::GOUTTE, Chainage_Civil::AUCUN);
 
-    c3->setCachee(true);
-    c4->setCachee(true);
-    c6->setCachee(true);
-    // ... Définir les relations pour les autres cartes ...
+    // Cartes Matière Première
+    Carte* c8 = new Carte_matiere_premiere("Bassin argileux", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
+    Carte* c9 = new Carte_matiere_premiere("Exploitation", 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0);
+    Carte* c10 = new Carte_matiere_premiere("Chantier", 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0);
+    Carte* c11 = new Carte_matiere_premiere("Cavité", 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
+    Carte* c12 = new Carte_matiere_premiere("Gisement", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
+    Carte* c13 = new Carte_matiere_premiere("Mine", 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0);
+
+    // Cartes Manufacture
+    Carte* c14 = new Carte_manufacture("Presse", 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
+    Carte* c15 = new Carte_manufacture("Verrerie", 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
+
+    // Cartes Scientifiques
+    Carte* c16 = new Carte_scientifique("Scriptorium", 2, 0, 0, 0, 0, 0, Symbol_Scientifique::PLUME, 0, Chainage_Scientifique::LIVRE, Chainage_Scientifique::AUCUN);
+    Carte* c17 = new Carte_scientifique("Officine", 2, 0, 0, 0, 0, 0, Symbol_Scientifique::BOL, 0, Chainage_Scientifique::ENGRENAGE, Chainage_Scientifique::AUCUN);
+    Carte* c18 = new Carte_scientifique("Atelier", 0, 0, 0, 0, 0, 1, Symbol_Scientifique::COMPAS, 1, Chainage_Scientifique::AUCUN, Chainage_Scientifique::AUCUN);
+    Carte* c19 = new Carte_scientifique("Apoticaire", 0, 0, 0, 0, 1, 0, Symbol_Scientifique::ROUE, 1, Chainage_Scientifique::AUCUN, Chainage_Scientifique::AUCUN);
+
+    //Cartes supplémentaires en attendant les vraies pour avoir les 27
+    Carte* c20 = new Carte_matiere_premiere("Bassin argileux", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
+    Carte* c21 = new Carte_matiere_premiere("Exploitation", 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0);
+    Carte* c22 = new Carte_matiere_premiere("Chantier", 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0);
+    Carte* c23 = new Carte_matiere_premiere("Cavité", 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
+    Carte* c24 = new Carte_matiere_premiere("Gisement", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
+    Carte* c25 = new Carte_matiere_premiere("Mine", 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0);
+    Carte* c26 = new Carte_matiere_premiere("Gisement", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
+    Carte* c27 = new Carte_matiere_premiere("Mine", 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0);
+
 
     // Ajouter les cartes au vecteur
     cartes.push_back(c1);
@@ -116,6 +138,82 @@ std::vector<Carte*> initialiserCartesAgeI() {
     cartes.push_back(c4);
     cartes.push_back(c5);
     cartes.push_back(c6);
+    cartes.push_back(c7);
+    cartes.push_back(c8);
+    cartes.push_back(c9);
+    cartes.push_back(c10);
+    cartes.push_back(c11);
+    cartes.push_back(c12);
+    cartes.push_back(c13);
+    cartes.push_back(c14);
+    cartes.push_back(c15);
+    cartes.push_back(c16);
+    cartes.push_back(c17);
+    cartes.push_back(c18);
+    cartes.push_back(c19);
+    cartes.push_back(c20);
+    cartes.push_back(c21);
+    cartes.push_back(c22);
+    cartes.push_back(c23);
+    cartes.push_back(c24);
+    cartes.push_back(c25);
+    cartes.push_back(c26);
+    cartes.push_back(c27);
+
+
+    // Mélanger les cartes
+    std::random_device rd;
+    std::mt19937 g(rd());
+    std::shuffle(cartes.begin(), cartes.end(), g);
+
+    //On veut 20 cartes pour l'âge 1, on enlève les 7 dernières du vecteur après mélange.
+    cartes.resize(20);
+
+    // Attribue les relations de parenté en fonction de leur position après le mélange
+    cartes[6]->ajouterFils(cartes[0]);
+    cartes[6]->ajouterFils(cartes[1]);
+    cartes[7]->ajouterFils(cartes[1]);
+    cartes[7]->ajouterFils(cartes[2]);
+    cartes[8]->ajouterFils(cartes[2]);
+    cartes[8]->ajouterFils(cartes[3]);
+    cartes[9]->ajouterFils(cartes[3]);
+    cartes[9]->ajouterFils(cartes[4]);
+    cartes[10]->ajouterFils(cartes[4]);
+    cartes[10]->ajouterFils(cartes[5]);
+
+    cartes[11]->ajouterFils(cartes[6]);
+    cartes[11]->ajouterFils(cartes[7]);
+    cartes[12]->ajouterFils(cartes[7]);
+    cartes[12]->ajouterFils(cartes[8]);
+    cartes[13]->ajouterFils(cartes[8]);
+    cartes[13]->ajouterFils(cartes[9]);
+    cartes[14]->ajouterFils(cartes[9]);
+    cartes[14]->ajouterFils(cartes[10]);
+
+    cartes[15]->ajouterFils(cartes[11]);
+    cartes[15]->ajouterFils(cartes[12]);
+    cartes[16]->ajouterFils(cartes[12]);
+    cartes[16]->ajouterFils(cartes[13]);
+    cartes[17]->ajouterFils(cartes[13]);
+    cartes[17]->ajouterFils(cartes[14]);
+
+    cartes[18]->ajouterFils(cartes[15]);
+    cartes[18]->ajouterFils(cartes[16]);
+    cartes[19]->ajouterFils(cartes[16]);
+    cartes[19]->ajouterFils(cartes[17]);
+
+    //On cache les cartes cachées lors du début de l'âge1:
+    cartes[6]->setCachee(true);
+    cartes[7]->setCachee(true);
+    cartes[8]->setCachee(true);
+    cartes[9]->setCachee(true);
+    cartes[10]->setCachee(true);
+
+    cartes[15]->setCachee(true);
+    cartes[16]->setCachee(true);
+    cartes[17]->setCachee(true);
+
+
 
 
     return cartes;
