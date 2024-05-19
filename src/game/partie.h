@@ -20,8 +20,9 @@ private:
 	// attributs priv�e
 	Joueur* j1;
 	Joueur* j2;
+    Joueur* actuel; //Joueur dont c'est le tour (baton de parole)
 	//  id partie � faire plus tard si syst�me de sauvegarde
-	int age;
+	AGE age;
     Plateau* plateau; // Composition entre plateau et partie
 
 
@@ -33,4 +34,6 @@ public:
 	void distribuer_merveille(Merveille* m);
 	void fin_de_partie(Partie* p);
 	int calculer_point(Partie* p);
+
+    void jouer_tour(Joueur* j);
 };

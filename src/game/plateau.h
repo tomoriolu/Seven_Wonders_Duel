@@ -74,6 +74,7 @@ public:
 // Methodes
     // ----- Méthode à définir !!! -----
     void retirer_jeton_defausse(Jeton_Progres* j) {}
+    bool end_age(AGE age); //Renvoie true quand l'age x est finit (plus de carte dans le vecteur cartes_age_x)
 
     // Méthode pour afficher les cartes d'un âge
     void afficherCartes(AGE age) const;
