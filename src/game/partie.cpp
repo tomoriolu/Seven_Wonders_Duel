@@ -30,8 +30,8 @@ int Partie::calculer_point(Partie* p){
 
 //défausser(Joueur* j, int id_carte, AGE age) permet de selectionner la carte quand on joue avec la console, on peut tester si on peut joueur la carte avec plateau::carte_age_1->estJouable()
 
-void jouer_tour(Joueur* j, AGE age){
-/* Algo :
+/*void jouer_tour(Joueur* j, AGE age){
+Algo :
  * Afficher les cartes jouable
  * Proposer les 3 méthodes possible : (1) defausser, (2) construire la carte, (3) construire merveille
  * Attendre input 1 ou 2 ou 3
@@ -47,7 +47,7 @@ void jouer_tour(Joueur* j, AGE age){
  * Attendre input de la merveille à construire (1,2,3 ou 4)
  *
  *changement_joueur() //permet de vérifier si on doit changer de tour (double tour peut être actif)
- */
+
 }
 
 void nouvelle_partie(){
@@ -60,4 +60,4 @@ void nouvelle_partie(){
      *Calcul_point()
      *actuel = gagnant
      *Afficher actuel et ses stats
-}
+} */
