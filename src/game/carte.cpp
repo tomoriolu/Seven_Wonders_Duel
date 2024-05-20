@@ -1,6 +1,6 @@
 #pragma once
 #include "carte.h"
-
+#include "ressources.h"
 // -- Carte --
 
 // Constructeur classique
@@ -33,6 +33,13 @@ Ressource* Carte::getCoutConstruction() const {
 }
 int Carte::getCoutPiece() const { return cout_piece; }
 
+string Carte::details() const {
+        stringstream ss;
+        if (cout_construction) {
+            ss << *cout_construction << "\n";
+        }
+        return ss.str();
+    }
 
 
 // -- Carte militaire --
@@ -66,6 +73,20 @@ Ressource* Carte_ressource::getRessource_offerte() const {
     return ressource_offerte;
 }
 
+Carte_ressource::Carte_ressource(string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
+        int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert) :
+        Carte(n, piece, bois, fer, argile, verre, papyrus),
+        ressource_offerte(new Ressource(bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert)) {}
+
+string Carte_ressource::details() const {
+        stringstream ss;
+        ss << Carte::details();
+        ss << "/ " << "Type: Ressource" << "\n";
+        if (ressource_offerte) {
+            ss << "/ " << *ressource_offerte << "\n";
+        }
+        return ss.str();
+    }
 
 // -- Carte manufacture --
 
@@ -111,11 +132,17 @@ Chainage_Scientifique Carte_scientifique::getChainageScientifiqueCout() const {
 
 //--Carte Commerciales
 
+// Constructeur 
+Carte_commerciales::Carte_commerciales(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage_Commercial offert, Chainage_Commercial cout, Ressource* disc, Ressource* don) :
+            Carte(n, piece, bois, fer, argile, verre, papyrus),
+            chainage_offert(offert),
+            chainage_cout(cout), discount(disc), donne(don) {}
+
 //Accesseurs
-Ressource Carte_commerciales::getDiscount() const {
+Ressource* Carte_commerciales::getDiscount() const {
     return discount;
 }
-Ressource Carte_commerciales::getDonne() const {
+Ressource* Carte_commerciales::getDonne() const {
     return donne;
 }
 int Carte_commerciales::getPointsVictoire() const {
@@ -128,4 +155,7 @@ Chainage_Commercial Carte_commerciales::getChainageCout() const {
     return chainage_cout;
 }
 
+void Carte_commerciales::jouer_carte(Joueur joueur_qui_joue_carte){
+    // ----- A Definir !!! -----
+}
 

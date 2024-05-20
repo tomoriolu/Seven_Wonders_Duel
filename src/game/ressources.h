@@ -1,7 +1,9 @@
 #pragma once
 
 #include <iostream>
-
+#include "joueur.h"
+class Joueur;
+class Carte;
 class Ressource {
 public:
     Ressource(int b = 0, int f = 0, int a = 0, int v = 0, int p = 0) : bois(b), fer(f), argile(a), verre(v), papyrus(p) {}
@@ -26,7 +28,10 @@ public:
     // Utility methods
     void ajouterRessources(const Ressource& gain);
     void retirerRessources(const Ressource& perte);
-    //int calculerCoutTotal(const Ressource& cout_a_payer, const Joueur& adversaire) const;
+        // Cette methode doit etre appele sur l'objet ressource du joueur qui veut acheter la carte ou la merveille
+        // le cout à payer correspond a l'objet ressource qui represente le cout de la carte/merveille
+        // On donne la possibilité de donner une carte pour gérer le cas du chainage
+    int calculerCoutTotal(const Ressource& cout_a_payer, Joueur& j, Carte* c = nullptr) const;
 
 
     friend inline std::ostream& operator<<(std::ostream& os, const Ressource& res) {

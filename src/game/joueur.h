@@ -25,6 +25,9 @@ private:
     std::vector<Carte*> cartes;
     Joueur* adversaire;
     Symbol_Scientifique symbol_scientifique;
+    // ressources_partielles represente les ressources dit "un parmi plusieur" 
+    // soit les cartes qui donnent une ressource parmis plusieurs proposé
+    std::vector<Ressource*> ressources_partielles;
 
 public:
     Joueur(int id, std::string n);
@@ -33,11 +36,13 @@ public:
     // Accesseurs
     std::string getNom() const { return nom; }
     int getPointsVictoire() const { return pointsVictoire; }
+    // getRessource n'est pas const car on doit pouvoir appeler la methode de ressource qui la modifie
     Ressource* getRessources() const { return ressource; }
     int getPiece() const { return piece; }
     Joueur* getAdversaire() const { return adversaire; }
     const std::vector<Carte*>& getCartes() const { return cartes; }
     const std::vector<Merveille*>& getMerveillesConstruites() const { return merveilles_construites; }
+    const std::vector<Ressource*>& getRessourcesPartielles() const { return ressources_partielles; }
 
     void setPointsVictoire(int p) {pointsVictoire = p;}
     void setPiece(int p) {piece = p;}
@@ -47,6 +52,7 @@ public:
     void ajouterCarte(Carte* carte);
     void construireMerveille(Merveille* merveille);
     void ajouter_jeton_progres(Jeton_Progres* jeton);
+    void ajouter_ressources_partielles(Ressource* ressource);
     void retirer_carte(Carte* c);
 };
 

@@ -30,13 +30,7 @@ public:
     Ressource* getCoutConstruction() const;
     int getCoutPiece() const;
 
-    virtual string details() const {
-        stringstream ss;
-        if (cout_construction) {
-            ss << *cout_construction << "\n";
-        }
-        return ss.str();
-    }
+    virtual string details() const;
 
     friend inline std::ostream&  operator<<(std::ostream& os, const Carte& carte) {
         os << "-------------------------\n";
@@ -138,24 +132,14 @@ protected:
     Ressource* ressource_offerte;
 
     Carte_ressource(string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
-        int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert) :
-        Carte(n, piece, bois, fer, argile, verre, papyrus),
-        ressource_offerte(new Ressource(bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert)) {}
+        int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert);
 
     virtual void jouer_carte(Joueur joueur_qui_joue_carte) = 0;
 
 public:
     Ressource* getRessource_offerte() const;
 
-    string details() const override {
-        stringstream ss;
-        ss << Carte::details();
-        ss << "/ " << "Type: Ressource" << "\n";
-        if (ressource_offerte) {
-            ss << "/ " << *ressource_offerte << "\n";
-        }
-        return ss.str();
-    }
+    string details() const override;
 
 
 };
@@ -236,21 +220,18 @@ public:
 //Eliot
 class Carte_commerciales : public Carte {
 private:
-    Ressource discount;
-    Ressource donne;
+    Ressource* discount;
+    Ressource* donne;
     int points_victoire;
     Chainage_Commercial chainage_offert;
     Chainage_Commercial chainage_cout;
 
 public:
 
-    Carte_commerciales(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage_Commercial offert, Chainage_Commercial cout, Ressource disc, Ressource don) :
-            Carte(n, piece, bois, fer, argile, verre, papyrus),
-            chainage_offert(offert),
-            chainage_cout(cout), discount(disc), donne(don) {}
+    Carte_commerciales(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage_Commercial offert, Chainage_Commercial cout, Ressource* disc, Ressource* don);
 
-    Ressource getDiscount() const;
-    Ressource getDonne() const;
+    Ressource* getDiscount() const;
+    Ressource* getDonne() const;
     int getPointsVictoire() const;
     Chainage_Commercial getChainageOffert() const;
     Chainage_Commercial getChainageCout() const;

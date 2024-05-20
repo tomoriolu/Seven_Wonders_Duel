@@ -8,6 +8,15 @@
 #include "jeton.h"
 #include "carte.h"
 
+Bonus_merveille::~Bonus_merveille() {
+        delete offre_ressource;
+    }
+
+void Bonus_merveille::setOffreRessource(int bois, int fer, int argile, int verre, int papyrus) {
+        delete offre_ressource;
+        offre_ressource = new Ressource(bois, fer, argile, verre, papyrus);
+    }
+
 // Permet de d&clancher le bonus pour attribuer un jeton de la défausse au joueur
 void Bonus_merveille::offre_jeton_progres(Joueur* j) {
 	// parcourir les jeton non choisis
@@ -140,3 +149,8 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
         offre_jeton_progres(j);
     }
 }
+
+Merveille::~Merveille(){
+        delete cout_construction;
+        delete bonus;
+    }

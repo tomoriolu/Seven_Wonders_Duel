@@ -6,6 +6,7 @@
 
 // Déclaration avancé pour eviter les inclusion circulaire
 class Joueur;
+class Ressource;
 
 using namespace std;
 
@@ -27,9 +28,7 @@ public:
         point_de_victoire(p_v), supprime_carte(c), offre_jeton(o_j),
         point_militaire(p_m) {}
     
-    ~Bonus_merveille() {
-        delete offre_ressource;
-    }
+    ~Bonus_merveille();
 
 // Accesseurs
 
@@ -41,10 +40,7 @@ public:
     bool getOffreJeton() const { return offre_jeton; }
     int getPointMilitaire() const { return point_militaire; }
 
-    void setOffreRessource(int bois, int fer, int argile, int verre, int papyrus) {
-        delete offre_ressource;
-        offre_ressource = new Ressource(bois, fer, argile, verre, papyrus);
-    }
+    void setOffreRessource(int bois, int fer, int argile, int verre, int papyrus);
     void setBonusPiece(int bonus) { bonus_piece = bonus; }
     void setMalusPiece(int malus) { malus_piece = malus; }
     void setPointDeVictoire(int points) { point_de_victoire = points; }
@@ -71,10 +67,7 @@ private:
 
 public : 
     Merveille(string n,Ressource* c,Bonus_merveille* b, int p):nom(n),cout_construction(c),bonus(b),donne_piece(p){}
-    ~Merveille(){
-        delete cout_construction;
-        delete bonus;
-    }
+    ~Merveille();
 
     //Acesseurs
     string getNom() const { return nom; };

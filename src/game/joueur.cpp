@@ -57,6 +57,10 @@ void Joueur::ajouter_jeton_progres(Jeton_Progres* jeton) {
    jetons_progres_acquis.push_back(jeton);
 }
 
+void Joueur::ajouter_ressources_partielles(Ressource* ressource){
+    ressources_partielles.push_back(ressource);
+}
+
 void Joueur::retirer_carte(Carte* c) {
     // ----- A définir !!! -----
 }
