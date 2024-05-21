@@ -8,10 +8,6 @@ Joueur::Joueur(int id, string n) : id_joueur(id), nom(n), pointsVictoire(0), res
     ressource->setArgile(0);
     ressource->setVerre(0);
     ressource->setPapyrus(0);
-    /*ressource->setPointsVictoire(0);
-    ressource->setPointsMilitaire(0);
-    ressource->setPointsCommerce(0);
-    ressource->setPointsScience;*/
 }
 
 Joueur::~Joueur() {
@@ -25,12 +21,12 @@ Joueur::~Joueur() {
     // rajouter pour les pièces aussi
 }
 
-int Joueur::ajouter_points_victoires(Joueur* j, int points){
-    int pt_victoire_actuel = j->getPointsVictoire();
-    j->setPointsVictoire(pt_victoire_actuel + points);
+void Joueur::ajouter_points_victoires(int points){
+    // += ???
+    pointsVictoire+= points;
     cout << nom << " a maintenant " << pointsVictoire << " points de victoire." << endl;
-    return j->getPointsVictoire();
 }
+
 
 void Joueur::ajouterCarte(Carte* carte) {
     if (carte->getCoutConstruction() != nullptr) {
@@ -43,6 +39,7 @@ void Joueur::ajouterCarte(Carte* carte) {
 
 }
 
+// -----A revoir -----
 void Joueur::construireMerveille(Merveille* merveille) {
     if (merveille->getCout()<ressource) {
         ressource->retirerRessources(*merveille->getCout());
@@ -53,16 +50,30 @@ void Joueur::construireMerveille(Merveille* merveille) {
     }
 }
 
+void Joueur::ajouterSymbolScientifique(Symbol_Scientifique symbol) {
+    symbol_scientifique.push_back(symbol);
+}
+
 void Joueur::ajouter_jeton_progres(Jeton_Progres* jeton) {
    jetons_progres_acquis.push_back(jeton);
 }
 
-void Joueur::ajouter_ressources_partielles(Ressource* ressource){
-    ressources_partielles.push_back(ressource);
-}
+
 
 void Joueur::retirer_carte(Carte* c) {
     // ----- A définir !!! -----
 }
 
-//-----------------------------------------
+void Joueur::ajouterChainage(Chainage c) {
+    chainage.push_back(c);
+}
+
+bool Joueur::possede_symbole_scientifique(Symbol_Scientifique symbole) const {
+    for (const Symbol_Scientifique& sym : symbol_scientifique) {
+        if (sym == symbole) {
+            return true;
+        }
+    }
+    return false;
+}
+

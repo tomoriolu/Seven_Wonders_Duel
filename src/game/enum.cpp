@@ -2,98 +2,62 @@
 // Surcharge des operateur << pour les enums
 
 
-// -- Chainage commerciale -- : 
+// -- Chainage -- : 
 
-std::ostream& operator<<(std::ostream& flux, const Chainage_Commercial& chainage) {
+std::ostream& operator<<(std::ostream& flux, const Chainage& chainage) {
     switch (chainage) {
-    case Chainage_Commercial::AUCUN:
+    case Chainage::AUCUN:
         flux << "Aucun";
         break;
-    case Chainage_Commercial::AMPHORE:
+    case Chainage::AMPHORE:
         flux << "Amphore";
         break;
-    case Chainage_Commercial::TAMBOUR:
+    case Chainage::TAMBOUR:
         flux << "Tambour";
         break;
-
-    }
-    return flux;
-}
-
-
-// -- Chainage civil -- : 
-
-std::ostream& operator<<(std::ostream& flux, const Chainage_Civil& chainage) {
-    switch (chainage) {
-    case Chainage_Civil::AUCUN:
-        flux << "Aucun";
-        break;
-    case Chainage_Civil::MASQUE:
+    case Chainage::MASQUE:
         flux << "Masque";
         break;
-    case Chainage_Civil::TEMPLE:
+    case Chainage::TEMPLE:
         flux << "Temple";
         break;
-    case Chainage_Civil::SOLEIL:
+    case Chainage::SOLEIL:
         flux << "Soleil";
         break;
-    case Chainage_Civil::GOUTTE:
+    case Chainage::GOUTTE:
         flux << "Goutte";
         break;
-    case Chainage_Civil::PILLIER:
+    case Chainage::PILLIER:
         flux << "Pillier";
         break;
-    case Chainage_Civil::LUNE:
+    case Chainage::LUNE:
         flux << "Lune";
         break;
-    }
-    return flux;
-}
-
-// -- Chainage militaire -- : 
-std::ostream& operator<<(std::ostream& flux, const Chainage_Militaire& chainage) {
-    switch (chainage) {
-    case Chainage_Militaire::AUCUN:
-        flux << "Aucun";
-        break;
-    case Chainage_Militaire::CIBLE:
+    case Chainage::CIBLE:
         flux << "Cible";
         break;
-    case Chainage_Militaire::CASQUE:
+    case Chainage::CASQUE:
         flux << "Casque";
         break;
-    case Chainage_Militaire::FER:
+    case Chainage::FER:
         flux << "Fer";
         break;
-    case Chainage_Militaire::EPEE:
+    case Chainage::EPEE:
         flux << "Ep�e";
         break;
-    case Chainage_Militaire::TOUR:
+    case Chainage::TOUR:
         flux << "Tour";
         break;
-
-    }
-    return flux;
-}
-
-
-// -- Chainage scientifique -- : 
-
-std::ostream& operator<<(std::ostream& flux, const Chainage_Scientifique& chainage) {
-    switch (chainage) {
-    case Chainage_Scientifique::AUCUN:
-        flux << "Aucun";
-        break;
-    case Chainage_Scientifique::HARPE:
+    case Chainage::HARPE:
         flux << "Harpe";
         break;
-    case Chainage_Scientifique::ENGRENAGE:
+    case Chainage::ENGRENAGE:
         flux << "Engrenage";
         break;
-    case Chainage_Scientifique::LIVRE:
+    case Chainage::LIVRE:
         flux << "Livre";
         break;
-    case Chainage_Scientifique::LAMPE:
+    case Chainage::LAMPE:
         flux << "Lampe";
         break;
 

@@ -41,13 +41,29 @@ public:
         return os;
     }
 
+    //Disposition pour le plateau
+    void ajouterFils(Carte* carte);
+    void retirerFils(Carte* carte);
+    void setCachee(bool estCachee);
+    bool estCachee() const;
+    bool estJouable() const;
+
+
 protected:
     std::string nom;
     Ressource* cout_construction;
     int cout_piece;
 
+//Disposition pour le plateau (Eliot)
+    bool cachee;
+    std::vector<Carte*> fils; //Si fils vide alors la carte est jouable
+
+
     // Méthode jouer_carte virtuel pure il faudra surcharger cette méthode dans les classes dérivées
     virtual void jouer_carte(Joueur joueur_qui_joue_carte) = 0;
+    bool peut_construire(Joueur joueur_qui_joue_carte);
+    int cout(Joueur joueur_qui_joue_carte);
+
 };
 
 
@@ -58,20 +74,18 @@ class Carte_militaire : public Carte {
 
 private:
     int point_militaire;
-    Chainage_Militaire chainage_offert;
-    Chainage_Militaire chainage_cout;
-
-    void actualiser_le_plateau_militaire();
+    Chainage chainage_offert;
+    Chainage chainage_cout;
 
 public:
-    Carte_militaire(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_militaire, Chainage_Militaire offert, Chainage_Militaire cout) :
+    Carte_militaire(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_militaire, Chainage offert, Chainage cout) :
         Carte(n, piece, bois, fer, argile, verre, papyrus),
         point_militaire(pt_militaire),
         chainage_offert(offert),
         chainage_cout(cout) {}
 
-    Chainage_Militaire getChainageMilOffert() const;
-    Chainage_Militaire getChainageMilCout() const;
+    Chainage getChainageMilOffert() const;
+    Chainage getChainageMilCout() const;
 
     void jouer_carte(Joueur joueur_qui_joue_carte) override;
 
@@ -95,18 +109,18 @@ class Carte_civil : public Carte {
 
 private:
     int points_victoire;
-    Chainage_Civil chainage_offert;
-    Chainage_Civil chainage_cout;
+    Chainage chainage_offert;
+    Chainage chainage_cout;
 
 public:
-    Carte_civil(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage_Civil offert, Chainage_Civil cout) :
+    Carte_civil(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage offert, Chainage cout) :
         Carte(n, piece, bois, fer, argile, verre, papyrus),
         points_victoire(pt_victoire),
         chainage_offert(offert),
         chainage_cout(cout) {}
 
-    Chainage_Civil getChainageCivOffert() const;
-    Chainage_Civil getChainageCivCout() const;
+    Chainage getChainageCivOffert() const;
+    Chainage getChainageCivCout() const;
 
     void jouer_carte(Joueur joueur_qui_joue_carte) override;
 
@@ -131,6 +145,7 @@ class Carte_ressource : public Carte {
 protected:
     Ressource* ressource_offerte;
 
+    // Peut etre pas le bon constructeur
     Carte_ressource(string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
         int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert);
 
@@ -189,16 +204,16 @@ class Carte_scientifique : public Carte {
 private:
     Symbol_Scientifique symbol_scientifique;
     int points_victoire;
-    Chainage_Scientifique chainage_offert;
-    Chainage_Scientifique chainage_cout;
+    Chainage chainage_offert;
+    Chainage chainage_cout;
 
 
 
 public:
-    Carte_scientifique(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, Symbol_Scientifique symbol, int pts, Chainage_Scientifique offert, Chainage_Scientifique cout) : Carte(n, piece, bois, fer, argile, verre, papyrus), symbol_scientifique(symbol), points_victoire(pts),chainage_offert(offert), chainage_cout(cout) {}
+    Carte_scientifique(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, Symbol_Scientifique symbol, int pts, Chainage offert, Chainage cout) : Carte(n, piece, bois, fer, argile, verre, papyrus), symbol_scientifique(symbol), points_victoire(pts),chainage_offert(offert), chainage_cout(cout) {}
 
-    Chainage_Scientifique getChainageScientifiqueOffert() const;
-    Chainage_Scientifique getChainageScientifiqueCout() const;
+    Chainage getChainageScientifiqueOffert() const;
+    Chainage getChainageScientifiqueCout() const;
 
     void jouer_carte(Joueur joueur_qui_joue_carte) override;
 
@@ -216,25 +231,23 @@ public:
 
 };
 
-
 //Eliot
 class Carte_commerciales : public Carte {
 private:
-    Ressource* discount;
-    Ressource* donne;
     int points_victoire;
-    Chainage_Commercial chainage_offert;
-    Chainage_Commercial chainage_cout;
+    Chainage chainage_offert;
+    Chainage chainage_cout;
 
 public:
 
-    Carte_commerciales(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage_Commercial offert, Chainage_Commercial cout, Ressource* disc, Ressource* don);
+    Carte_commerciales(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage offert, Chainage cout) :
+            Carte(n, piece, bois, fer, argile, verre, papyrus),
+            chainage_offert(offert),
+            chainage_cout(cout), points_victoire(pt_victoire) {}
 
-    Ressource* getDiscount() const;
-    Ressource* getDonne() const;
     int getPointsVictoire() const;
-    Chainage_Commercial getChainageOffert() const;
-    Chainage_Commercial getChainageCout() const;
+    Chainage getChainageOffert() const;
+    Chainage getChainageCout() const;
 
     void jouer_carte(Joueur joueur_qui_joue_carte) override;
 
@@ -242,13 +255,72 @@ public:
         stringstream ss;
         ss << Carte::details();
         ss << "/ " << "Type: Commerciale" << "\n";
-        ss << "/ " << "Remise: " << discount << "\n";  // Assurez-vous que la classe Ressource a une surcharge appropriée pour l'opérateur <<
-        ss << "/ " << "Donne: " << donne << "\n";
         ss << "/ " << "Pts Victoire: " << points_victoire << "\n";
         ss << "/ " << "C_O: " << chainage_offert << "\n";
         ss << "/ " << "C_C: " << chainage_cout << "\n";
         return ss.str();
     }
+};
+
+
+class Carte_commerciales_piece : public Carte_commerciales {
+protected:
+    int pieces;
+public:     
+    Carte_commerciales_piece(string n, int piece_offertes, Chainage offert, Chainage cout, int piece = 0, int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0) :
+        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus,pt_victoire,offert,cout),
+        pieces(piece_offertes) {}
+
+    void jouer_carte(Joueur joueur_qui_joue_carte) override;
+
+    int getPiece() const;
 
 
 };
+
+
+class Carte_commerciales_prix : public Carte_commerciales {
+protected:
+    Ressource* discount;
+public:
+    Carte_commerciales_prix(string n,Ressource* ressource_discount, Chainage offert, Chainage cout, int piece, int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0) :
+        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire,offert, cout),
+        discount(ressource_discount){}
+
+    void jouer_carte(Joueur joueur_qui_joue_carte) override;
+
+    Ressource* getDiscount() const;
+
+
+};
+
+
+class Carte_commerciales_ressources : public Carte_commerciales {
+protected:
+    Ressource* ressource;
+public:
+    Carte_commerciales_ressources(string n, Ressource* ressource_offertes, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire=0) :
+        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout),
+        ressource(ressource_offertes) {}
+
+    void jouer_carte(Joueur joueur_qui_joue_carte) override;
+
+    Ressource* getRessource() const;
+};
+
+
+
+class Carte_commerciales_bonus : public Carte_commerciales {
+protected:
+    //type de carte : commerciale, metiere premiere, manufacturée, militaire ou merveille
+public:
+    Carte_commerciales_bonus(string n,int tmp/*type de carte*/, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire) :
+        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout)
+        /*txpe de carte actualisé*/{}
+
+    void jouer_carte(Joueur joueur_qui_joue_carte) override;
+
+    //getter pour le type de carte
+    //methode pour calculer le nombre de piece que ca donne
+};
+

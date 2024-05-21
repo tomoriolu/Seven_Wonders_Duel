@@ -9,8 +9,8 @@ int main() {
     Ressource ressource(5, 3, 2, 1, 0);
 
     // Create various types of cards
-    Carte_militaire maCarte("Ecurie", 0, 1, 0, 0, 0, 0, 1, Chainage_Militaire::FER, Chainage_Militaire::AUCUN);
-    Carte_civil carte_civil("Temple", 0, 0, 0, 0, 0, 0, 3, Chainage_Civil::TEMPLE, Chainage_Civil::AUCUN);
+    Carte_militaire maCarte("Ecurie", 0, 1, 0, 0, 0, 0, 1, Chainage::FER, Chainage::AUCUN);
+    Carte_civil carte_civil("Temple", 0, 0, 0, 0, 0, 0, 3, Chainage::TEMPLE, Chainage::AUCUN);
     Carte_manufacture carte_man("Soufflerie", 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
     Carte_matiere_premiere carte_mat_pre("Scierie", 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0);
 

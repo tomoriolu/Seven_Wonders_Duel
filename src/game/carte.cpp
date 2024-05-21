@@ -41,28 +41,32 @@ string Carte::details() const {
         return ss.str();
     }
 
+//methode verification du cout de construction
+//les return sont temporaire il faut finir cout_construction
+int Carte::cout(Joueur joueur_qui_joue_carte) {
+    return 0;// joueur_qui_joue_carte.getRessources()->calculerCoutTotal(cout_construction, joueur_qui_joue_carte.getAdversaire(), this);
+}
+
+bool Carte::peut_construire(Joueur joueur_qui_joue_carte) {
+    return true;  //cout(joueur_qui_joue_carte)<= joueur_qui_joue_carte.getPiece();
+}
+
 
 // -- Carte militaire --
 
-
-// _____ A FAIRE _____
-void Carte_militaire::actualiser_le_plateau_militaire() {
-    // Nécessite la classe plateau et plateau militaire
-}
-
-// _____ A FAIRE _____
 void Carte_militaire::jouer_carte(Joueur joueur_qui_joue_carte) {
-    // Nécessite Plateau, plateau militiare, Joueur, methode actualiser_le_plateau_militaire
+    if (peut_construire(joueur_qui_joue_carte)) {
+        joueur_qui_joue_carte.ajouter_piece(-cout(joueur_qui_joue_carte));
+        Partie::getInstance().getPlateau()->getPlateauMilitaire()->deplacement(point_militaire);
+        joueur_qui_joue_carte.ajouterCarte(this);
+    }
 }
+
 
 // Accesseurs
-Chainage_Militaire Carte_militaire::getChainageMilOffert() const { return chainage_offert; }
+Chainage Carte_militaire::getChainageMilOffert() const { return chainage_offert; }
 
-Chainage_Militaire Carte_militaire::getChainageMilCout() const { return chainage_cout; }
-
-
-
-// -- Carte scientifique --
+Chainage Carte_militaire::getChainageMilCout() const { return chainage_cout; }
 
 
 // -- Carte Ressource --
@@ -92,70 +96,150 @@ string Carte_ressource::details() const {
 
 
 void Carte_manufacture::jouer_carte(Joueur joueur_qui_joue_carte) {
-    // Nécessite Joueur
+    if (peut_construire(joueur_qui_joue_carte)) {
+        joueur_qui_joue_carte.ajouter_piece(-cout(joueur_qui_joue_carte));
+        joueur_qui_joue_carte.ajouterCarte(this);
+        joueur_qui_joue_carte.getRessources()->ajouterRessources(*ressource_offerte);
+    }
 }
-
 
 // -- Carte matière_première --
 
-
 void Carte_matiere_premiere::jouer_carte(Joueur joueur_qui_joue_carte) {
-    // Nécessite Joueur
+    if (peut_construire(joueur_qui_joue_carte)) {
+        joueur_qui_joue_carte.ajouter_piece(cout(joueur_qui_joue_carte));
+        joueur_qui_joue_carte.ajouterCarte(this);
+        joueur_qui_joue_carte.getRessources()->ajouterRessources(*ressource_offerte);
+    }
 }
-
 
 // -- Carte commerciales --
 
 
+//Accesseurs des differents type de cartes commerciales
+int Carte_commerciales_piece::getPiece() const { return pieces; }
+Ressource* Carte_commerciales_prix::getDiscount() const { return discount; }
+Ressource* Carte_commerciales_ressources::getRessource() const { return ressource; }
+//ajouter le getter pour acceder au type de la carte concerné 
+
+//jouer_carte pour les type de cartes commerciales
+
+void Carte_commerciales_piece::jouer_carte(Joueur joueur_qui_joue_carte) {
+    if (peut_construire(joueur_qui_joue_carte)) {
+        joueur_qui_joue_carte.ajouter_piece(-cout(joueur_qui_joue_carte));
+        joueur_qui_joue_carte.ajouterCarte(this);
+        joueur_qui_joue_carte.ajouter_piece(pieces);
+    }
+}
+
+void Carte_commerciales_prix::jouer_carte(Joueur joueur_qui_joue_carte) {
+    if (peut_construire(joueur_qui_joue_carte)) {
+        joueur_qui_joue_carte.ajouter_piece(-cout(joueur_qui_joue_carte));
+        joueur_qui_joue_carte.ajouterCarte(this);
+        //avantage commercial ?
+    }
+}
+
+void Carte_commerciales_ressources::jouer_carte(Joueur joueur_qui_joue_carte) {
+    if (peut_construire(joueur_qui_joue_carte)) {
+        joueur_qui_joue_carte.ajouter_piece(-cout(joueur_qui_joue_carte));
+        joueur_qui_joue_carte.ajouterCarte(this);
+        //ajouter des demi ressources ? voir avec Bastien
+        //joueur_qui_joue_carte.getRessources()->ajouterRessources(ressource);
+    }
+}
+
+void Carte_commerciales_bonus::jouer_carte(Joueur joueur_qui_joue_carte) {
+    if (peut_construire(joueur_qui_joue_carte)) {
+        joueur_qui_joue_carte.ajouter_piece(-cout(joueur_qui_joue_carte));
+        joueur_qui_joue_carte.ajouterCarte(this);
+        joueur_qui_joue_carte.ajouter_piece(/*nb de carte du type present dans les cartes du joueur*/0);
+    }
+}
+
 // -- Carte civil --
 
-
-// _____ A FAIRE _____
 void Carte_civil::jouer_carte(Joueur joueur_qui_joue_carte) {
-    // Nécessite Joueur
+    if (peut_construire(joueur_qui_joue_carte)) {
+        joueur_qui_joue_carte.ajouter_piece(-cout(joueur_qui_joue_carte));
+        joueur_qui_joue_carte.ajouterCarte(this);
+        joueur_qui_joue_carte.ajouter_points_victoires(points_victoire);
+    }
 }
 
 // Accesseurs
-Chainage_Civil Carte_civil::getChainageCivOffert() const { return chainage_offert; }
+Chainage Carte_civil::getChainageCivOffert() const { return chainage_offert; }
 
-Chainage_Civil Carte_civil::getChainageCivCout() const { return chainage_cout; }
+Chainage Carte_civil::getChainageCivCout() const { return chainage_cout; }
 
 //--Carte Scientifique (Eliot) à finir
 
+void Carte_scientifique::jouer_carte(Joueur joueur_qui_joue_carte) {
+    if (peut_construire(joueur_qui_joue_carte)) {
+        joueur_qui_joue_carte.ajouter_piece(-cout(joueur_qui_joue_carte));
+        joueur_qui_joue_carte.ajouterCarte(this);
+        if (joueur_qui_joue_carte.possede_symbole_scientifique(symbol_scientifique)) {
+            //piocher un jeton de son choix
+        }
+        else {
+            joueur_qui_joue_carte.ajouterSymbolScientifique(symbol_scientifique);
+        }
+        if (joueur_qui_joue_carte.getSymbolScientifique().size() >= 6) {
+            //victoire scientifique
+        }
+    }
+}
+
 //Accesseurs
-Chainage_Scientifique Carte_scientifique::getChainageScientifiqueOffert() const {
+Chainage Carte_scientifique::getChainageScientifiqueOffert() const {
     return chainage_offert;
 }
-Chainage_Scientifique Carte_scientifique::getChainageScientifiqueCout() const {
+Chainage Carte_scientifique::getChainageScientifiqueCout() const {
     return chainage_cout;
 }
 
 //--Carte Commerciales
 
-// Constructeur 
-Carte_commerciales::Carte_commerciales(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage_Commercial offert, Chainage_Commercial cout, Ressource* disc, Ressource* don) :
-            Carte(n, piece, bois, fer, argile, verre, papyrus),
-            chainage_offert(offert),
-            chainage_cout(cout), discount(disc), donne(don) {}
-
 //Accesseurs
-Ressource* Carte_commerciales::getDiscount() const {
-    return discount;
-}
-Ressource* Carte_commerciales::getDonne() const {
-    return donne;
-}
 int Carte_commerciales::getPointsVictoire() const {
     return points_victoire;
 }
-Chainage_Commercial Carte_commerciales::getChainageOffert() const {
+Chainage Carte_commerciales::getChainageOffert() const {
     return chainage_offert;
 }
-Chainage_Commercial Carte_commerciales::getChainageCout() const {
+Chainage Carte_commerciales::getChainageCout() const {
     return chainage_cout;
 }
 
-void Carte_commerciales::jouer_carte(Joueur joueur_qui_joue_carte){
-    // ----- A Definir !!! -----
+
+//Disposition plateau (Eliot)
+// Méthode pour ajouter une carte fille
+void Carte::ajouterFils(Carte* carte) {
+    fils.push_back(carte);
 }
+
+
+// Méthode pour retirer une carte fille
+void Carte::retirerFils(Carte* carte) {
+    auto it = std::find(fils.begin(), fils.end(), carte); //Iterator de carte
+    if (it != fils.end()) { //Si It != fils.end() alors find() a trouvé le fils (à utiliser dans jouer carte)
+        fils.erase(it);
+    }
+}
+
+// Méthode pour définir si une carte est cachée
+void Carte::setCachee(bool estCachee) {
+    cachee = estCachee;
+}
+
+// Méthode pour vérifier si une carte est cachée
+bool Carte::estCachee() const {
+    return cachee; //Accesseur à l'attribut caché
+}
+
+// Méthode pour vérifier si une carte est jouable
+bool Carte::estJouable() const {
+    return fils.empty(); //Renvoie true si le vecteur fils est vide
+}
+
 

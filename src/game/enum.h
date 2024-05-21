@@ -20,37 +20,25 @@ enum class Symbol_Scientifique {
     ROUE
 };
 
-// Symboles pour le chaînage commercial
-enum class Chainage_Commercial {
+// Symboles pour le chaînage
+enum class Chainage {
     AUCUN,
     AMPHORE,
-    TAMBOUR
-};
+    TAMBOUR,
 
-// Symboles pour le chaînage civil
-enum class Chainage_Civil {
-    AUCUN,
     MASQUE,
     TEMPLE,
     SOLEIL,
     GOUTTE,
     PILLIER,
-    LUNE
-};
+    LUNE,
 
-// Symboles pour le chaînage militaire
-enum class Chainage_Militaire {
-    AUCUN,
     CIBLE,
     CASQUE,
     FER,
     EPEE,
-    TOUR
-};
+    TOUR,
 
-// Symboles pour le chaînage scientifique
-enum class Chainage_Scientifique {
-    AUCUN,
     HARPE,
     ENGRENAGE,
     LIVRE,
@@ -77,21 +65,11 @@ enum class AGE {
 // Surcharge des operateur << pour les enums
 
 
-// -- Chainage commerciale -- : 
+// -- Chainage -- : 
 
-std::ostream& operator<<(std::ostream& flux, const Chainage_Commercial& chainage);
-
-// -- Chainage civil -- : 
-
-std::ostream& operator<<(std::ostream& flux, const Chainage_Civil& chainage);
-
-// -- Chainage militaire -- : 
-std::ostream& operator<<(std::ostream& flux, const Chainage_Militaire& chainage);
+std::ostream& operator<<(std::ostream& flux, const Chainage& chainage);
 
 
-// -- Chainage scientifique -- : 
-
-std::ostream& operator<<(std::ostream& flux, const Chainage_Scientifique& chainage);
 
 // -- Symbol scientifique -- :
 std::ostream& operator<<(std::ostream& os, Symbol_Scientifique symbol) ;

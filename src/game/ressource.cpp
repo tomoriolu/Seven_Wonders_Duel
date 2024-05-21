@@ -92,16 +92,16 @@ int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, Joueur& j, Carte
         cout_verre = cout_verre + j.getAdversaire()->getRessources()->getVerre();
 
         // on parcours les cartes commerciales du joueurs,  
-        std::vector<Carte_commerciales*> carte_commerciale;
+        std::vector<Carte_commerciales_prix*> carte_commerciale;
         std::vector<Carte*> cartes_joueur = j.getCartes();
 
         for (Carte* carte : cartes_joueur){
-            if(Carte_commerciales* c_commerce = dynamic_cast<Carte_commerciales*>(carte)){
+            if(Carte_commerciales_prix* c_commerce = dynamic_cast<Carte_commerciales_prix*>(carte)){
                 cartes_joueur.push_back(c_commerce);
             }
         }
 
-        for (Carte_commerciales* carte : carte_commerciale){
+        for (Carte_commerciales_prix* carte : carte_commerciale){
             if (carte->getDiscount()->getBois() != 0) {
                 cout_bois = 1;
             }

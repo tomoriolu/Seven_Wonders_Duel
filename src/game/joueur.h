@@ -24,7 +24,8 @@ private:
     int piece;
     std::vector<Carte*> cartes;
     Joueur* adversaire;
-    Symbol_Scientifique symbol_scientifique;
+    std::vector<Symbol_Scientifique> symbol_scientifique;
+    std::vector<Chainage> chainage;
     // ressources_partielles represente les ressources dit "un parmi plusieur" 
     // soit les cartes qui donnent une ressource parmis plusieurs proposé
     std::vector<Ressource*> ressources_partielles;
@@ -41,6 +42,8 @@ public:
     int getPiece() const { return piece; }
     Joueur* getAdversaire() const { return adversaire; }
     const std::vector<Carte*>& getCartes() const { return cartes; }
+    const std::vector<Chainage>& getChainage() const { return chainage; }
+    const std::vector<Symbol_Scientifique>& getSymbolScientifique() const { return symbol_scientifique; }
     const std::vector<Merveille*>& getMerveillesConstruites() const { return merveilles_construites; }
     const std::vector<Ressource*>& getRessourcesPartielles() const { return ressources_partielles; }
 
@@ -48,11 +51,15 @@ public:
     void setPiece(int p) {piece = p;}
     
     // Méthodes
-    int ajouter_points_victoires(Joueur* j, int points);
+    void ajouter_points_victoires(int points);
     void ajouterCarte(Carte* carte);
+    void ajouterChainage(Chainage chainage);
     void construireMerveille(Merveille* merveille);
     void ajouter_jeton_progres(Jeton_Progres* jeton);
     void ajouter_ressources_partielles(Ressource* ressource);
     void retirer_carte(Carte* c);
+    void ajouter_piece(int prix) { piece += prix; };
+    void ajouterSymbolScientifique(Symbol_Scientifique symbol);
+    bool possede_symbole_scientifique(Symbol_Scientifique symbole) const;
 };
 
