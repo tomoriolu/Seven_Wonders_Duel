@@ -2,6 +2,9 @@
 #include <iostream>
 #include <algorithm>
 #include <random>
+#include <iostream>
+#include <algorithm>
+#include <random>
 #include "merveille.h"
 #include "partie.h"
 #include "joueur.h"

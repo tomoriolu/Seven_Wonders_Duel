@@ -1,5 +1,6 @@
 #pragma once
 #include "carte.h"
+#include <algorithm> // Pour std::find
 #include "ressources.h"
 // -- Carte --
 
@@ -190,6 +191,7 @@ void Carte_scientifique::jouer_carte(Joueur joueur_qui_joue_carte) {
     }
 }
 
+
 //Accesseurs
 Chainage Carte_scientifique::getChainageScientifiqueOffert() const {
     return chainage_offert;
@@ -197,6 +199,8 @@ Chainage Carte_scientifique::getChainageScientifiqueOffert() const {
 Chainage Carte_scientifique::getChainageScientifiqueCout() const {
     return chainage_cout;
 }
+
+void Carte_scientifique::jouer_carte(Joueur joueur_qui_joue_carte) {}
 
 //--Carte Commerciales
 
@@ -212,12 +216,12 @@ Chainage Carte_commerciales::getChainageCout() const {
 }
 
 
+
 //Disposition plateau (Eliot)
 // Méthode pour ajouter une carte fille
 void Carte::ajouterFils(Carte* carte) {
     fils.push_back(carte);
 }
-
 
 // Méthode pour retirer une carte fille
 void Carte::retirerFils(Carte* carte) {

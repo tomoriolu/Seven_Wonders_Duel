@@ -13,6 +13,10 @@
 class Merveille;
 class Carte;
 
+// Déclaration avancé
+class Merveille;
+class Carte;
+
 class Joueur {
 private:
     int id_joueur;

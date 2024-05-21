@@ -16,9 +16,10 @@ int main() {
 
     // Cartes information, ça affiche toute la carte mtn, on peut aussi demander d'afficher une ressource
 
-    std::cout << "infos de la carte: " << "\n" << maCarte << std::endl;
+    /*std::cout << "infos de la carte: " << "\n" << maCarte << std::endl;
     std::cout << "infos de la carte: " << "\n" << carte_civil << std::endl;
     std::cout << "infos de la carte: " << "\n" << carte_man << std::endl;
+     */
     /*
     std::cout << "Coût en pièces: " << maCarte.getCoutPiece() << std::endl;
     std::cout << "Ressources nécessaires pour la construction:" << std::endl;
@@ -60,6 +61,12 @@ int main() {
     std::cout << "  Papyrus: " << joueur1.getRessources()->getPapyrus() << std::endl;
 
     */
+
+    Plateau plateau;
+    plateau.afficherCartes(AGE::AGE1); // Afficher les cartes de l'âge I
+
+
+    return 0;
 
     return 0;
 }

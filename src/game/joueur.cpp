@@ -25,6 +25,7 @@ void Joueur::ajouter_points_victoires(int points){
     // += ???
     pointsVictoire+= points;
     cout << nom << " a maintenant " << pointsVictoire << " points de victoire." << endl;
+    return j->getPointsVictoire();
 }
 
 
@@ -58,6 +59,9 @@ void Joueur::ajouter_jeton_progres(Jeton_Progres* jeton) {
    jetons_progres_acquis.push_back(jeton);
 }
 
+void Joueur::retirer_carte(Carte* c) {
+    // ----- A définir !!! -----
+}
 
 
 void Joueur::retirer_carte(Carte* c) {

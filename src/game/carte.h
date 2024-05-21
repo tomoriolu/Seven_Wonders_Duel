@@ -30,16 +30,34 @@ public:
     Ressource* getCoutConstruction() const;
     int getCoutPiece() const;
 
-    virtual string details() const;
+    //Affichage des cartes Eliot
+    virtual string details() const {
+        stringstream ss;
+        if (cout_construction) {
+            ss << *cout_construction << "\n";
+        }
+        return ss.str();
+    }
 
-    friend inline std::ostream&  operator<<(std::ostream& os, const Carte& carte) {
+    friend std::ostream& operator<<(std::ostream& os, const Carte& carte) {
         os << "-------------------------\n";
         os << "/ " << carte.nom << "\n";
-        os << "/ " << carte.cout_piece << "\n";
-        os << "/ " << carte.details();  // Utilisez ceci si details() est défini correctement
+        os << "/ " << "Coût en pièces: " << carte.cout_piece << "\n";
+        if (carte.estCachee()) {
+            os << "/ " << "Cette carte est cachée\n";
+        }
+        if (carte.estJouable()) {
+            os << "/ " << "Cette carte est jouable\n";
+        } else {
+            os << "/ " << "Cette carte n'est pas jouable\n";
+        }
+        if (!carte.estCachee()) {
+            os << "/ " << carte.details();  // Utilisez ceci si details() est défini correctement
+        }
         os << "-------------------------\n";
         return os;
     }
+
 
     //Disposition pour le plateau
     void ajouterFils(Carte* carte);
@@ -54,7 +72,7 @@ protected:
     Ressource* cout_construction;
     int cout_piece;
 
-//Disposition pour le plateau (Eliot)
+    //Disposition pour le plateau (Eliot)
     bool cachee;
     std::vector<Carte*> fils; //Si fils vide alors la carte est jouable
 
@@ -210,7 +228,11 @@ private:
 
 
 public:
-    Carte_scientifique(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, Symbol_Scientifique symbol, int pts, Chainage offert, Chainage cout) : Carte(n, piece, bois, fer, argile, verre, papyrus), symbol_scientifique(symbol), points_victoire(pts),chainage_offert(offert), chainage_cout(cout) {}
+    Carte_scientifique(std::string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
+                       Symbol_Scientifique symbol, int pts, Chainage_Scientifique offert, Chainage_Scientifique cout)
+            : Carte(n, piece, bois, fer, argile, verre, papyrus), symbol_scientifique(symbol), points_victoire(pts),
+              chainage_offert(offert), chainage_cout(cout) {}
+    ~Carte_scientifique() override = default;
 
     Chainage getChainageScientifiqueOffert() const;
     Chainage getChainageScientifiqueCout() const;

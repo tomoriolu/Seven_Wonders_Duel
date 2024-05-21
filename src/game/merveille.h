@@ -3,6 +3,8 @@
 #include "ressources.h"
 #include "enum.h"
 #include "partie.h"    
+#include "enum.h"
+#include "partie.h"    
 
 // Déclaration avancé pour eviter les inclusion circulaire
 class Joueur;
