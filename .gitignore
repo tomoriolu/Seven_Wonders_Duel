@@ -1,0 +1,20 @@
+.idea/lo21-td2-groupe1.iml
+.idea/misc.xml
+.idea/modules.xml
+.idea/vcs.xml
+
+# CMake build directory and files
+src/cmake-build-debug/.cmake/api/v1/query/cache-v2
+src/cmake-build-debug/.cmake/api/v1/query/cmakeFiles-v1
+src/cmake-build-debug/.cmake/api/v1/query/codemodel-v2
+src/cmake-build-debug/.cmake/api/v1/query/toolchains-v1
+src/cmake-build-debug/.cmake/api/v1/reply/directory-.-Debug-f5ebdc15457944623624.json
+src/cmake-build-debug/CMakeCache.txt
+src/cmake-build-debug/CMakeFiles/CMakeConfigureLog.yaml
+src/cmake-build-debug/CMakeFiles/TargetDirectories.txt
+src/cmake-build-debug/CMakeFiles/clion-Debug-log.txt
+src/cmake-build-debug/CMakeFiles/clion-environment.txt
+src/cmake-build-debug/CMakeFiles/cmake.check_cache
+src/cmake-build-debug/Testing/Temporary/LastTest.log
+src/cmake-build-debug/build.ninja
+src/cmake-build-debug/cmake_install.cmake
