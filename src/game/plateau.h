@@ -15,7 +15,6 @@ class Carte;
 class Plateau_militaire {
 private:
     int position; // Position du pion sur la piste militaire, initialement à 0
-    Partie* partie;
 public:
     Plateau_militaire() : position(0) {}
 
