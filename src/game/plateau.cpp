@@ -30,13 +30,6 @@ int Plateau_militaire::calcul_point_victoire_militaire(Joueur* j1, Joueur* j2) {
         }
     }
 
-
-
-Plateau::Plateau() {
-    initialiserCartes();
-    age = AGE::AGE1;
-}
-
 void Plateau::initialiserCartes() {
     cartes_age_I = initialiserCartesAgeI();
     cartes_age_II = initialiserCartesAgeII();
@@ -60,4 +53,11 @@ void Plateau::afficherCartes(AGE age) const {
     } else {
         std::cout << "Âge invalide!" << std::endl;   //Faire une exception
     }
+}
+
+
+
+Plateau::Plateau() {
+    initialiserCartes();
+    age = AGE::AGE1;
 }

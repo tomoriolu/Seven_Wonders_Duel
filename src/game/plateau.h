@@ -40,11 +40,11 @@ class Plateau {
 private:
     AGE age;
     std::vector<Carte*> cartesDisponibles;
-    int positionConflit; // Position du pion Conflit sur la piste militaire
+    int positionConflit{}; // Position du pion Conflit sur la piste militaire
     std::vector<Carte*> defausse;
-    int nb_carte_en_jeu;
+    int nb_carte_en_jeu{};
 
-    Plateau_militaire* plateau_militaire;
+    Plateau_militaire* plateau_militaire{};
     std::vector<Jeton_Progres*> jeton_prog_total;
     std::vector<Jeton_Progres*> jeton_prog_en_jeu;
     std::vector<Jeton_Progres*> jeton_prog_defausse;
