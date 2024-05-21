@@ -34,14 +34,6 @@ Ressource* Carte::getCoutConstruction() const {
 }
 int Carte::getCoutPiece() const { return cout_piece; }
 
-string Carte::details() const {
-        stringstream ss;
-        if (cout_construction) {
-            ss << *cout_construction << "\n";
-        }
-        return ss.str();
-    }
-
 //methode verification du cout de construction
 //les return sont temporaire il faut finir cout_construction
 int Carte::cout(Joueur joueur_qui_joue_carte) {
@@ -191,7 +183,6 @@ void Carte_scientifique::jouer_carte(Joueur joueur_qui_joue_carte) {
     }
 }
 
-
 //Accesseurs
 Chainage Carte_scientifique::getChainageScientifiqueOffert() const {
     return chainage_offert;
@@ -199,8 +190,6 @@ Chainage Carte_scientifique::getChainageScientifiqueOffert() const {
 Chainage Carte_scientifique::getChainageScientifiqueCout() const {
     return chainage_cout;
 }
-
-void Carte_scientifique::jouer_carte(Joueur joueur_qui_joue_carte) {}
 
 //--Carte Commerciales
 

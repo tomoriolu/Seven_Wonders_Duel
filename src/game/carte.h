@@ -34,7 +34,7 @@ public:
     virtual string details() const {
         stringstream ss;
         if (cout_construction) {
-            ss << *cout_construction << "\n";
+            ss << &cout_construction << "\n";
         }
         return ss.str();
     }
@@ -229,7 +229,7 @@ private:
 
 public:
     Carte_scientifique(std::string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
-                       Symbol_Scientifique symbol, int pts, Chainage_Scientifique offert, Chainage_Scientifique cout)
+                       Symbol_Scientifique symbol, int pts, Chainage offert, Chainage cout)
             : Carte(n, piece, bois, fer, argile, verre, papyrus), symbol_scientifique(symbol), points_victoire(pts),
               chainage_offert(offert), chainage_cout(cout) {}
     ~Carte_scientifique() override = default;

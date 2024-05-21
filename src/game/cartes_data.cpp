@@ -92,15 +92,15 @@ std::vector<Carte*> initialiserCartesAgeI() {
     std::vector<Carte*> cartes;
 
     // age1
-    Carte* c1 = new Carte_militaire("Caserne", 0, 0, 0, 1, 0, 0, 1, Chainage_Militaire::EPEE, Chainage_Militaire::AUCUN);
-    Carte* c2 = new Carte_militaire("Tour de garde", 0, 0, 0, 0, 0, 0, 1, Chainage_Militaire::AUCUN, Chainage_Militaire::AUCUN);
-    Carte* c3 = new Carte_militaire("Palissade", 2, 0, 0, 0, 0, 0, 1, Chainage_Militaire::TOUR, Chainage_Militaire::AUCUN);
-    Carte* c4 = new Carte_militaire("Écurie", 0, 1, 0, 0, 0, 0, 1, Chainage_Militaire::FER, Chainage_Militaire::AUCUN);
+    Carte* c1 = new Carte_militaire("Caserne", 0, 0, 0, 1, 0, 0, 1, Chainage::EPEE, Chainage::AUCUN);
+    Carte* c2 = new Carte_militaire("Tour de garde", 0, 0, 0, 0, 0, 0, 1, Chainage::AUCUN, Chainage::AUCUN);
+    Carte* c3 = new Carte_militaire("Palissade", 2, 0, 0, 0, 0, 0, 1, Chainage::TOUR, Chainage::AUCUN);
+    Carte* c4 = new Carte_militaire("Écurie", 0, 1, 0, 0, 0, 0, 1, Chainage::FER, Chainage::AUCUN);
 
     // Cartes Civiles
-    Carte* c5 = new Carte_civil("Théâtre", 0, 0, 0, 0, 0, 0, 3, Chainage_Civil::MASQUE, Chainage_Civil::AUCUN);
-    Carte* c6 = new Carte_civil("Autel", 0, 0, 0, 0, 0, 0, 3, Chainage_Civil::LUNE, Chainage_Civil::AUCUN);
-    Carte* c7 = new Carte_civil("Bains", 0, 0, 1, 0, 0, 0, 3, Chainage_Civil::GOUTTE, Chainage_Civil::AUCUN);
+    Carte* c5 = new Carte_civil("Théâtre", 0, 0, 0, 0, 0, 0, 3, Chainage::MASQUE, Chainage::AUCUN);
+    Carte* c6 = new Carte_civil("Autel", 0, 0, 0, 0, 0, 0, 3, Chainage::LUNE, Chainage::AUCUN);
+    Carte* c7 = new Carte_civil("Bains", 0, 0, 1, 0, 0, 0, 3, Chainage::GOUTTE, Chainage::AUCUN);
 
     // Cartes Matière Première
     Carte* c8 = new Carte_matiere_premiere("Bassin argileux", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
@@ -115,10 +115,10 @@ std::vector<Carte*> initialiserCartesAgeI() {
     Carte* c15 = new Carte_manufacture("Verrerie", 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
 
     // Cartes Scientifiques
-    Carte* c16 = new Carte_scientifique("Scriptorium", 2, 0, 0, 0, 0, 0, Symbol_Scientifique::PLUME, 0, Chainage_Scientifique::LIVRE, Chainage_Scientifique::AUCUN);
-    Carte* c17 = new Carte_scientifique("Officine", 2, 0, 0, 0, 0, 0, Symbol_Scientifique::BOL, 0, Chainage_Scientifique::ENGRENAGE, Chainage_Scientifique::AUCUN);
-    Carte* c18 = new Carte_scientifique("Atelier", 0, 0, 0, 0, 0, 1, Symbol_Scientifique::COMPAS, 1, Chainage_Scientifique::AUCUN, Chainage_Scientifique::AUCUN);
-    Carte* c19 = new Carte_scientifique("Apoticaire", 0, 0, 0, 0, 1, 0, Symbol_Scientifique::ROUE, 1, Chainage_Scientifique::AUCUN, Chainage_Scientifique::AUCUN);
+    Carte* c16 = new Carte_scientifique("Scriptorium", 2, 0, 0, 0, 0, 0, Symbol_Scientifique::PLUME, 0, Chainage::LIVRE, Chainage::AUCUN);
+    Carte* c17 = new Carte_scientifique("Officine", 2, 0, 0, 0, 0, 0, Symbol_Scientifique::BOL, 0, Chainage::ENGRENAGE, Chainage::AUCUN);
+    Carte* c18 = new Carte_scientifique("Atelier", 0, 0, 0, 0, 0, 1, Symbol_Scientifique::COMPAS, 1, Chainage::AUCUN, Chainage::AUCUN);
+    Carte* c19 = new Carte_scientifique("Apoticaire", 0, 0, 0, 0, 1, 0, Symbol_Scientifique::ROUE, 1, Chainage::AUCUN, Chainage::AUCUN);
 
     //Cartes supplémentaires en attendant les vraies pour avoir les 27
     Carte* c20 = new Carte_matiere_premiere("Bassin argileux", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
@@ -223,8 +223,8 @@ std::vector<Carte*> initialiserCartesAgeI() {
 std::vector<Carte*> initialiserCartesAgeII() {
     std::vector<Carte*> cartes;
 
-    cartes.push_back(new Carte_militaire("Forteresse", 1, 0, 1, 0, 0, 0, 2, Chainage_Militaire::FER, Chainage_Militaire::AUCUN));
-    cartes.push_back(new Carte_civil("Aqueduc", 2, 0, 1, 0, 0, 0, 5, Chainage_Civil::LUNE, Chainage_Civil::AUCUN));
+    cartes.push_back(new Carte_militaire("Forteresse", 1, 0, 1, 0, 0, 0, 2, Chainage::FER, Chainage::AUCUN));
+    cartes.push_back(new Carte_civil("Aqueduc", 2, 0, 1, 0, 0, 0, 5, Chainage::LUNE, Chainage::AUCUN));
     cartes.push_back(new Carte_manufacture("Briqueterie", 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1));
     cartes.push_back(new Carte_matiere_premiere("Carrière", 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0));
 
@@ -237,8 +237,8 @@ std::vector<Carte*> initialiserCartesAgeII() {
 std::vector<Carte*> initialiserCartesAgeIII() {
     std::vector<Carte*> cartes;
 
-    cartes.push_back(new Carte_militaire("Forteresse", 2, 1, 1, 0, 0, 0, 3, Chainage_Militaire::FER, Chainage_Militaire::AUCUN));
-    cartes.push_back(new Carte_civil("Palais", 3, 1, 1, 0, 0, 0, 7, Chainage_Civil::LUNE, Chainage_Civil::AUCUN));
+    cartes.push_back(new Carte_militaire("Forteresse", 2, 1, 1, 0, 0, 0, 3, Chainage::FER, Chainage::AUCUN));
+    cartes.push_back(new Carte_civil("Palais", 3, 1, 1, 0, 0, 0, 7, Chainage::LUNE, Chainage::AUCUN));
     cartes.push_back(new Carte_manufacture("Atelier", 2, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1));
     cartes.push_back(new Carte_matiere_premiere("Mine", 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0));
 

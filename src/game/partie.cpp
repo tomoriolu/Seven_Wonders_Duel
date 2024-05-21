@@ -56,7 +56,9 @@ int Partie::calculer_point(Partie* p){
     return 0;
 }
 
+
 void Partie::changement_joueur(Joueur* j1, Joueur* j2) {
+    /*
     if (actuel->peutRejouer()) { // a définir dans joueur
         // Si le joueur actuel peut rejouer, on ne change pas de joueur
         actuel->setDroitRejouer(false); // a définir dans joueur
@@ -64,9 +66,11 @@ void Partie::changement_joueur(Joueur* j1, Joueur* j2) {
         // Sinon, on alterne entre les joueurs
         actuel = (actuel == j1) ? j2 : j1;
     }
+    */
 }
 
 void Partie::jouer_tour(Joueur* j,Plateau* p) {
+    /*
      plateau->afficherCartes(age); // Afficher les cartes jouables
      //getter des cartes jouabless
         std::cout << "Cartes jouables :" << std::endl;
@@ -101,5 +105,5 @@ void Partie::jouer_tour(Joueur* j,Plateau* p) {
         changement_joueur(j1, j2); // pour rejouer, méthode bool droitDeRejouer dans joueur ?
     }
 
-
+*/
 }

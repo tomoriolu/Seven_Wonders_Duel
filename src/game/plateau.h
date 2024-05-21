@@ -77,13 +77,13 @@ public:
 
     // Méthode pour afficher les cartes d'un âge
     void afficherCartes(AGE age) const;
-    // Accesseurs
-    std::vector<Jeton_Progres*> getJetonsProgresdefausse() const {return jeton_prog_defausse; }
-    Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; }
+    // Accesseurs ----- Methode à definir -----
+    // std::vector<Jeton_Progres*> getJetonsProgresdefausse() const {return jeton_prog_defausse; }
+    // Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; }
     
 // Methodes
     // ----- Méthode à définir !!! -----
-    void retirer_jeton_defausse(Jeton_Progres* j) {}
+    // void retirer_jeton_defausse(Jeton_Progres* j) {}
     
 
 };
