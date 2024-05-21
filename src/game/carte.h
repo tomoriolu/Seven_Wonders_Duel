@@ -63,6 +63,7 @@ public:
     void setCachee(bool estCachee);
     bool estCachee() const;
     bool estJouable() const;
+    virtual void jouer_carte(Joueur joueur_qui_joue_carte) = 0;
 
 protected:
     std::string nom;
@@ -75,7 +76,7 @@ protected:
 
 
     // Méthode jouer_carte virtuel pure il faudra surcharger cette méthode dans les classes dérivées
-    virtual void jouer_carte(Joueur joueur_qui_joue_carte) = 0;
+
 };
 
 
