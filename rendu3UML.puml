@@ -1,0 +1,362 @@
+@startuml
+
+enum Symbol {
+    GLOBE
+    BALANCE
+    CADRAN
+    BOL
+    COMPAS
+    PLUME
+    ROUE
+    AMPHORE
+    TAMBOUR
+    MASQUE
+    TEMPLE
+    SOLEIL
+    GOUTTE
+    PILLIER
+    LUNE
+    CIBLE
+    CASQUE
+    FER
+    EPEE
+    TOUR
+    HARPE
+    ENGRENAGE
+    LIVRE
+    LAMPE
+}
+
+enum Couleur{
+    MARRON
+    GRIS
+}
+
+enum AGE {
+    AGE1
+    AGE2
+    AGE3
+}
+
+class Partie
+{
+    private :
+    -plateau* : Plateau
+    -Joueur* j1;
+    -Joueur* j2;
+    -id_partie : int;
+    -age : int;
+    +nouvelle_partie()
+    +getInstance()
+	+distribuer_merveille()
+    +fin_de_partie()
+	+calculer_point()
+}
+
+
+class Joueur
+{
+	-id_joueur : int;
+	-nom : string;
+	-pointsVictoire : int;
+	-ressource : Ressource*;
+	-jeton_progres_aquis : vector<Jeton_Progres*>
+	-merveilles : vector<Merveille*>
+	-merveilles_construite : Merveille*
+	-piece : int
+	//-carte_matière_première : Carte_Matière_Première*
+	//-carte_civil : Carte_civil*
+	//-carte_etc...
+        -adversaire : Joueur*
+	-symbol_scientifique : vector<Symbol_Scientifique>
+    -chainage : vector<chainage> 
+    +setPointsVictoire()
+    +setPiece()
+    +ajouter_points_victoires()
+    +ajouterCarte()
+    +ajouterChainage()
+    +construireMerveille()
+    +ajouter_jeton_progres()
+    +retirer_carte()
+    +ajouter_piece()
+    //+evoluer_piece()
+    ajouterSymbolScientifique()
+    possede_symbole_scientifique()
+
+}
+
+abstract class Carte <<Abstraite>>
+{   
+    //deux constructeurs
+    //comment faire protected
+    -nom : string;
+    -cout_constrution : ressource*
+    -cout_piece : int
+    virtual jouer_carte()
+    peut_construire()
+    cout()
+    +virtual ~Carte()
+    +getNom()
+    +getCoutConstruction()
+    +getCoutPiece()
+    +virtual details()
+    +operator<<()
+    +ajouterFils()
+    +retirerFils()
+    +setCachee()
+    +estCachee()
+    +estJouable()
+
+}
+
+class Carte_Ressource extends Carte
+{
+	-ressource_offertes : Ressource*
+    virtual jouer_carte()
+    +getRessource_offerte()
+    +details() override //pk pas virtual ?
+}
+
+class Carte_Matières_premières extends Carte_Ressource
+{
+        +jouer_carte() override
+}
+
+class Carte_Manufacture extends Carte_Ressource
+{
+        +jouer_carte_manufacture()
+}
+
+class Carte_Scientifique extends Carte
+{
+	-symbol_scientifique : Symbol_Scientifique
+	-points_victoire : int
+	-chainage_offert : Chainage
+    -chainage_cout : Chainage
+    +getChainageScientifiqueOffert()
+    +getChainageScientifiqueCout()
+
+    +jouer_carte(Joueur) override
+    +details(Joueur) override
+}
+
+class Carte_Guildes extends Carte
+{   
+    //a finir
+	-bonus_pièce()
+        -bonus_couleur_carte(type_carte)
+	+bonus_fin_de_partie()
+        +jouer_carte_guilde(Joueur)
+}
+//void ou override ?
+class Carte_Militaire extends Carte
+{
+    -point_militaire : int
+    -Chainage chainage_offert;
+    -Chainage chainage_cout;
+
+	-actualiser_le_plateau_militaire(int)
+	+symbol_chainage_offert : Chainage_Militaire
+    +symbol_chainage_cout : Chainage_Militaire
+    +jouer_carte_militaire(Joueur)
+    +Chainage getChainageMilOffert()
+    +getChainageMilCout()
+    +jouer_carte() override
+    +details() override
+}
+
+class Carte_Civil extends Carte
+{
+	-points_victoire : int
+	-chainage_offert : Chainage_Civil
+    -chainage_cout : Chainage_Civil
+    +getChainageCivOffert()
+    +getChainageCivCout()
+    +jouer_carte(Joueur) override
+    +details() override
+}
+
+class Carte_Commerciales extends Carte
+{   
+    -points_victoire : int
+	-discount : Ressource
+    -chainage_offert : Chainage
+    -chainage_cout : Chainage
+	+une_ressource_parmis() ?
+	+donne_piece()	
+    +virtual jouer_carte() override
+    +details() override
+    +getPointsVictoire()
+    +getChainageOffert()
+    +getChainageCout()
+    +getDiscount()
+
+}
+
+class Carte_commerciales_piece extends Carte_Commerciales
+{   
+    -pieces: int
+    +jouer_carte() override
+    +getPiece()
+	
+
+}
+
+class Carte_commerciales_prix extends Carte_Commerciales
+{   
+    -discount : Ressource
+    +jouer_carte() override
+    +getDiscount()
+}
+
+class Carte_commerciales_ressources extends Carte_Commerciales
+{   
+    -ressource : Ressource
+    +jouer_carte() override
+    +getRessource()
+	
+
+}
+
+class Carte_commerciales_ressources extends Carte_Commerciales
+{   
+    //quoi mettre dedans ?
+
+}
+
+class Merveille
+{
+    -nom : string
+    -cout_construction : Ressource*
+    -donne_piece : int
+    -bonus:Bonus_merveille*
+    +getNom()
+    +getCout()
+    +getBonus()
+    +getDonPiece()
+
+}
+
+class Bonus_merveille
+{   
+    -offre_ressource : Ressource*
+    -bonus_piece : int
+    -malus_piece : int
+    -point_de_victoire : int
+    -points_militaire : int
+    -supprime_carte : Couleur
+    -offre_jeton : bool
+    +getOffreRessource()
+    +getBonusPiece()
+    +getMalusPiece()
+    +getPointDeVictoire()
+    +getSupprimeCarte()
+    +getOffreJeton()
+    +getPointMilitaire()
+    +setOffreRessource()
+    +setBonusPiece(int bonus)
+    +setMalusPiece(int malus)
+    +setPointDeVictoire(int points)
+    +setSupprimeCarte(Couleur couleur)
+    +setOffreJeton(bool jeton)
+    +setPointMilitaire(int points)
+    -offre_jeton_progres()
+    +joue_le_bonus()
+}
+
+
+class Plateau
+{   //verif
+    -age : AGE
+    -cartesDisponibles : vector<Carte*> 
+    -positionConflit : int
+    -defausse : vector<Carte*>
+    -nb_carte_en_jeu : int
+    -plateau_militaire : Plateau_Militaire*
+    -cartes_en_jeu_et_disposition : Disposition_carte
+    -jeton_prog_total : vector<Jeton_Progres[10]>
+    -jetons_prog_en_jeu : vector<Jeton_Progres[5]>
+    -jetons_prog_defausse : vector<Jeton_Progres[5]>
+    -initialiserCartes() 
+    +getJetonsProgresdefausse()
+    +getPlateauMilitaire() 
+    +retirer_jeton_defausse()
+    +end_age()
+    +afficher_carte()
+}
+
+class Disposition_carte <<Struct>>
+{
+    cartes : vector<Carte*>
+    nb_cartes : int
+}
+
+class Plateau_Militaire
+{
+	-position: int(-9 : 9)
+	+deplacement()
+    +calcul_point_victoire_militaire()
+	+getPosition()
+}
+
+class Ressource
+{
+    -bois : int;
+    -fer : int;
+    -argile : int;
+    -verre: int;
+    -papyrus : int;
+    +ajouterRessources()
+    +retirerRessources()
+    +calculerCoutTotal()
+    +operator<<()
+    +getBois()
+    +getFer()
+    +getArgile()
+    +getVerre()
+    +getPapyrus()
+    +setBois()
+    +setFer()
+    +setArgile()
+    +setVerre()
+    +setPapyrus()
+
+}
+
+class Jeton_Progrès
+{	
+    -nom : string;
+}
+
+
+note top of Age: Itération par vecteur
+note top of Carte : jouer_carte est virtuelle pure , les surcharges sont dans les classes (pareil pour details())
+note top of Disposition_carte : Structure de donnée pour la disposition des cartes
+note top of Partie : singleton
+
+Symbol_Scientifique "1" --* Carte_Scientifique
+Symbol_Scientifique "*" --o Joueur
+Chainage_Scientifique "1..2" --* Carte_Scientifique
+Chainage_Commercial "1..2" --* Carte_Commerciales
+Chainage_Militaire "1..2" --* Carte_Militaire
+Chainage_Civil "1..2" --* Carte_Civil
+AGE "1" --* Age
+Couleur "1" --* Bonus_merveille
+Joueur "2" --* Partie : joue
+Partie *-- "1" Plateau : Reset
+Ressource "1" --* Merveille
+Carte *-- "1" Ressource
+Plateau *-- "1" Plateau_Militaire
+Joueur *-- "1" Ressource : possede
+Plateau *-- "1" Age
+Age *-- "*" Carte
+Plateau *-- "10" Jeton_Progrès
+Joueur o--"0..3" Jeton_Progrès : possède
+Joueur o-- Carte
+Joueur o-- "4" Merveille : Possède
+Joueur o-- "0..4" Merveille : Contruite
+Joueur "1" -- "1" Joueur : joue_contre
+Plateau *-- "1" Disposition_carte : est_disposé
+Bonus_merveille "1" --* Merveille : à-pour_bonus
+Bonus_merveille -- "1" Plateau : bonus_jeton_defausse
+@enduml
