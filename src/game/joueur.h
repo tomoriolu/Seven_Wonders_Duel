@@ -65,5 +65,7 @@ public:
     void ajouter_piece(int prix) { piece += prix; };
     void ajouterSymbolScientifique(Symbol_Scientifique symbol);
     bool possede_symbole_scientifique(Symbol_Scientifique symbole) const;
+    int nbCarteType(Type_Carte type);
+
 };
 

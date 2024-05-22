@@ -73,3 +73,51 @@ bool Joueur::possede_symbole_scientifique(Symbol_Scientifique symbole) const {
     return false;
 }
 
+
+int Joueur::nbCarteType(Type_Carte type) {
+    int count = 0;
+    for (Carte* carte : cartes) {
+        switch (type) {
+        case Type_Carte::MILITAIRE:
+            if (dynamic_cast<Carte_militaire*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+        case Type_Carte::SCIENTIFIQUE:
+            if (dynamic_cast<Carte_scientifique*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+        case Type_Carte::CIVIL:
+            if (dynamic_cast<Carte_civil*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+        case Type_Carte::COMMERCIAL:
+            if (dynamic_cast<Carte_commerciales*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+        case Type_Carte::RESSOURCES_MAN:
+            if (dynamic_cast<Carte_manufacture*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+        case Type_Carte::RESSOURCES_PRE:
+            if (dynamic_cast<Carte_matiere_premiere*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+        /*
+        case Type_Carte::GUILDE:
+            if (dynamic_cast<Carte_guilde*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+        */
+        }
+    }
+    return count;
+}
+
+
