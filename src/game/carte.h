@@ -255,7 +255,7 @@ public:
 
 //Eliot
 class Carte_commerciales : public Carte {
-private:
+protected:
     int points_victoire;
     Chainage chainage_offert;
     Chainage chainage_cout;
@@ -286,7 +286,7 @@ public:
 
 
 class Carte_commerciales_piece : public Carte_commerciales {
-protected:
+private:
     int pieces;
 public:     
     Carte_commerciales_piece(string n, int piece_offertes, Chainage offert, Chainage cout, int piece = 0, int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0) :
@@ -302,7 +302,7 @@ public:
 
 
 class Carte_commerciales_prix : public Carte_commerciales {
-protected:
+private:
     Ressource* discount;
 public:
     Carte_commerciales_prix(string n,Ressource* ressource_discount, Chainage offert, Chainage cout, int piece, int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0) :
@@ -318,7 +318,7 @@ public:
 
 
 class Carte_commerciales_ressources : public Carte_commerciales {
-protected:
+private:
     Ressource* ressource;
 public:
     Carte_commerciales_ressources(string n, Ressource* ressource_offertes, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire=0) :
@@ -333,7 +333,7 @@ public:
 
 
 class Carte_commerciales_bonus : public Carte_commerciales {
-protected:
+private:
     //type de carte : commerciale, metiere premiere, manufacturée, militaire ou merveille
 public:
     Carte_commerciales_bonus(string n,int tmp/*type de carte*/, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire) :
