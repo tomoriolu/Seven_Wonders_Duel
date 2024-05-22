@@ -157,3 +157,17 @@ Merveille::~Merveille(){
         delete cout_construction;
         delete bonus;
     }
+
+
+bool Merveille::construireMerveille(Joueur* j){
+    int cout_en_piece = j->getRessources()->calculerCoutTotal(*cout_construction, *j);
+    if (j->getPiece() >= cout_en_piece) {
+        j->setPiece(j->getPiece()-cout_en_piece);
+        j->ajouter_merveille(this);
+        return true;
+    }
+    else{
+        return false;
+    }
+
+}

@@ -79,11 +79,6 @@ public:
     void afficherCartes(AGE age) const;
     // Accesseurs ----- Methode à definir -----
     // std::vector<Jeton_Progres*> getJetonsProgresdefausse() const {return jeton_prog_defausse; }
-    // Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; }
-    
-// Methodes
-    // ----- Méthode à définir !!! -----
-    // void retirer_jeton_defausse(Jeton_Progres* j) {}
-    
+    // Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; }    
 
 };

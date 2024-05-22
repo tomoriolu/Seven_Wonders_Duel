@@ -77,5 +77,6 @@ public :
     Bonus_merveille* getBonus() const { return bonus; }
     int getDonPiece() const { return donne_piece; }
 
-    //methodes (Pas de methode propre)
+    // Renvoie True si il a pu construire la merveille sinon False
+    bool construireMerveille(Joueur* j );
 };
