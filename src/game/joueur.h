@@ -24,6 +24,7 @@ private:
     int pointsVictoire;
     Ressource* ressource;
     std::vector<Jeton_Progres*> jetons_progres_acquis;
+    std::vector<Merveille*> merveilles_possede;
     std::vector<Merveille*> merveilles_construites;
     int piece;
     std::vector<Carte*> cartes;
@@ -58,12 +59,12 @@ public:
     void ajouter_points_victoires(int points);
     void ajouterCarte(Carte* carte);
     void ajouterChainage(Chainage chainage);
-    void construireMerveille(Merveille* merveille);
     void ajouter_jeton_progres(Jeton_Progres* jeton);
     void ajouter_ressources_partielles(Ressource* ressource);
     void retirer_carte(Carte* c);
     void ajouter_piece(int prix) { piece += prix; };
     void ajouterSymbolScientifique(Symbol_Scientifique symbol);
     bool possede_symbole_scientifique(Symbol_Scientifique symbole) const;
+    void ajouter_merveille(Merveille* m);
 };
 

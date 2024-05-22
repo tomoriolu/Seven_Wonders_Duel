@@ -37,17 +37,6 @@ void Joueur::ajouterCarte(Carte* carte) {
 
 }
 
-// -----A revoir -----
-void Joueur::construireMerveille(Merveille* merveille) {
-    if (merveille->getCout()<ressource) {
-        ressource->retirerRessources(*merveille->getCout());
-        merveilles_construites.push_back(merveille);
-    }
-    else {
-        cout << "Le joueur ne peut pas construire la merveille." << endl;
-    }
-}
-
 void Joueur::ajouterSymbolScientifique(Symbol_Scientifique symbol) {
     symbol_scientifique.push_back(symbol);
 }
@@ -73,3 +62,6 @@ bool Joueur::possede_symbole_scientifique(Symbol_Scientifique symbole) const {
     return false;
 }
 
+void Joueur::ajouter_merveille(Merveille* m){
+    merveilles_construites.push_back(m);
+}
