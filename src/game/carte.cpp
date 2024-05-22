@@ -118,11 +118,22 @@ void Carte_matiere_premiere::jouer_carte(Joueur joueur_qui_joue_carte) {
 // -- Carte commerciales --
 
 
+//Accesseurs
+int Carte_commerciales::getPointsVictoire() const {
+    return points_victoire;
+}
+Chainage Carte_commerciales::getChainageOffert() const {
+    return chainage_offert;
+}
+Chainage Carte_commerciales::getChainageCout() const {
+    return chainage_cout;
+}
+
 //Accesseurs des differents type de cartes commerciales
 int Carte_commerciales_piece::getPiece() const { return pieces; }
 Ressource* Carte_commerciales_prix::getDiscount() const { return discount; }
 Ressource* Carte_commerciales_ressources::getRessource() const { return ressource; }
-//ajouter le getter pour acceder au type de la carte concerné 
+Type_Carte Carte_commerciales_bonus::getType()const{return type;}
 
 //jouer_carte pour les type de cartes commerciales
 
@@ -217,18 +228,35 @@ Chainage Carte_scientifique::getChainageScientifiqueCout() const {
     return chainage_cout;
 }
 
-//--Carte Commerciales
+//Cartes guildes
 
-//Accesseurs
-int Carte_commerciales::getPointsVictoire() const {
-    return points_victoire;
+//Acesseurs
+Type_Carte Carte_guilde::getType()const{return type;}
+void Carte_guilde::jouer_carte(Joueur joueur_qui_joue_carte) {
+    if (peut_construire(joueur_qui_joue_carte)) {
+            joueur_qui_joue_carte.ajouter_piece(-cout(joueur_qui_joue_carte));
+            joueur_qui_joue_carte.ajouterCarte(this);
+
+        if(type==Type_Carte::AUCUN){
+            if(joueur_qui_joue_carte.getPiece()>joueur_qui_joue_carte.getAdversaire().getPiece()){
+            joueur_qui_joue_carte.ajouter_piece(joueur_qui_joue_carte.getPiece);
+            }
+            else{
+                joueur_qui_joue_carte.ajouter_piece(joueur_qui_joue_carte.getAdversaire().getPiece());
+            }
+        }
+        else{
+            if(joueur_qui_joue_carte.nbCarteType(type)>joueur_qui_joue_carte.getAdversaire().nbCarteType(type)){
+            joueur_qui_joue_carte.ajouter_piece(joueur_qui_joue_carte.nbCarteType(type));
+            }
+            else{
+                joueur_qui_joue_carte.ajouter_piece(joueur_qui_joue_carte.getAdversaire().nbCarteType(type));
+            }
+        }
+    }
 }
-Chainage Carte_commerciales::getChainageOffert() const {
-    return chainage_offert;
-}
-Chainage Carte_commerciales::getChainageCout() const {
-    return chainage_cout;
-}
+
+
 
 
 
