@@ -166,7 +166,7 @@ void Carte_commerciales_bonus::jouer_carte(Joueur joueur_qui_joue_carte) {
         if (getChainageOffert() != Chainage::AUCUN) {
             joueur_qui_joue_carte.ajouterChainage(getChainageOffert());
         }
-        joueur_qui_joue_carte.ajouter_piece(/*nb de carte du type present dans les cartes du joueur*/0);
+        joueur_qui_joue_carte.ajouter_piece(joueur_qui_joue_carte.nbCarteType(this->type));
     }
 }
 

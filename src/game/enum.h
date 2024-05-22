@@ -45,6 +45,19 @@ enum class Chainage {
     LAMPE
 };
 
+
+//types de cartes 
+enum class Type_Carte {
+    RESSOURCES_PRE,
+    RESSOURCES_MAN,
+    MILITAIRE,
+    SCIENTIFIQUE,
+    CIVIL,
+    COMMERCIAL,
+    GUILDE
+};
+
+
 // Couleurs des cartes pour les différentes matières premières ou produits manufacturés
 enum class Couleur {
     AUCUN,
