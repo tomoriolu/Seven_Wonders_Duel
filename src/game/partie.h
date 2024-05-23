@@ -1,34 +1,40 @@
 #pragma once
-
 #include <iostream>
+#include <vector>
 #include "joueur.h"
+#include "carte.h"
 #include "plateau.h"
+
+// Déclaration avance
+class Merveille;
+class Joueur;
+class Carte;
+enum class AGE;
+class Plateau;
 
 class Partie {
 private:
-    // Attributs privés
-    Joueur* j1;
-    Joueur* j2;
-    int age;
+	// attributs priv�e
+	Joueur* j1;
+	Joueur* j2;
+    Joueur* actuel; //Joueur dont c'est le tour (baton de parole)
+	//  id partie � faire plus tard si syst�me de sauvegarde
+	AGE age;
     Plateau* plateau; // Composition entre plateau et partie
 
 public:
-    // Constructeur et destructeur
     Partie();
     ~Partie();
     Partie(const Partie& p) = delete;
     Partie& operator=(const Partie& p) = delete;
-    Partie& getInstance();
-
-    // Méthodes à définir
-    void nouvellePartie();
-    void distribuerMerveilles();
-    void finDePartie();
-    int calculerPoints(Joueur* j);
-    void jouerTour(Joueur* j);
-    void remiseAZero();
-    void construireMerveille(Joueur* j, Merveille* m);
-    void construireBatiment(Joueur* j, Carte* c);
-    void defausserCarte(Joueur* j, Carte* c);
+	[[nodiscard]] Plateau* getPlateau() const {return plateau;}
+	static Partie& getInstance();
+	// toute les m�thodes sont � d�finir
+	void nouvelle_partie(Partie* p);
+	void distribuer_merveille(Merveille* m);
+	void fin_de_partie(Partie* p);
+	int calculer_point(Partie* p);
+    void jouer_tour(Joueur* j,Plateau* plateau);
+    void changement_joueur(Joueur*j1,Joueur*j2);
+    void rejouer_tour(Joueur* j,Plateau* p);
 };
-
