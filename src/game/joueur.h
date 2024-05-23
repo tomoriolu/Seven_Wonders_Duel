@@ -66,5 +66,6 @@ public:
     void ajouterSymbolScientifique(Symbol_Scientifique symbol);
     bool possede_symbole_scientifique(Symbol_Scientifique symbole) const;
     void ajouter_merveille(Merveille* m);
+    void distribuer_merveille(Merveille* m);
 };
 

@@ -2,6 +2,8 @@
 #include "joueur.h"
 #include "partie.h"
 #include "cartes_data.h" // Inclure le fichier des données de cartes
+#include <algorithm>
+#include <random>
 
 int Plateau_militaire::calcul_point_victoire_militaire(Joueur* j1, Joueur* j2) {
 
@@ -60,4 +62,72 @@ void Plateau::afficherCartes(AGE age) const {
 Plateau::Plateau() {
     initialiserCartes();
     age = AGE::AGE1;
+}
+
+void Plateau::distribuer_set_4_merveilles(std::vector<Merveille*> set_a_distribuer, Joueur* joueur_1er_choix){
+    if (set_a_distribuer.size() != 4){
+        // exeption ?
+        std::cerr << "Erreur : Le set de merveille doit contenir 4 éléments." << std::endl;
+    }
+
+    // On affiche les merveilles
+    std::cout << "Merveilles disponibles:" << std::endl;
+    for (size_t i = 0; i < set_a_distribuer.size(); ++i) {
+        std::cout << i + 1 << ". \n" << *set_a_distribuer[i] << std::endl;
+    }
+
+    // Choi d'une merveille par le joueur 1
+    int choix;
+    std::cout << joueur_1er_choix->getNom()<<", choisissez une premiere merveille (1-4): ";
+    std::cin >> choix;
+    while (choix < 1 || choix > 4 ) {
+        std::cout << "Choix invalide. Veuillez choisir une merveille disponible (1-4): ";
+        std::cin >> choix;
+    }
+    // On ajoute la merveille choisis au joueur et on la met a nullptr dans le set pour les futur choi
+    Merveille* merveille_choisie = set_a_distribuer[choix - 1];
+    joueur_1er_choix->distribuer_merveille(merveille_choisie);
+    set_a_distribuer[choix - 1] = nullptr; 
+
+    // le joueur adverse choisit deux merveilles
+    Joueur* adversaire = joueur_1er_choix->getAdversaire();
+    for (int i = 0; i < 2; ++i) {
+        std::cout << adversaire->getNom() <<", choisissez une merveille (1-4): ";
+        std::cin >> choix;
+        while (choix < 1 || choix > 4 || set_a_distribuer[choix - 1] == nullptr) {
+            std::cout << "Choix invalide. Veuillez choisir une merveille disponible (1-4): ";
+            std::cin >> choix;
+        }
+        // On ajoute la merveille choisis au joueur et on la met a nullptr dans le set pour les futur choi
+        merveille_choisie = set_a_distribuer[choix - 1];
+        adversaire->distribuer_merveille(merveille_choisie);
+        set_a_distribuer[choix - 1] = nullptr; 
+    }
+
+    // on donne la derniere merveille au premier joueur
+    auto it = std::find(set_a_distribuer.begin(), set_a_distribuer.end(), nullptr);
+    merveille_choisie = *it;
+    joueur_1er_choix->distribuer_merveille(merveille_choisie);
+}
+
+void Plateau::distribuer_merveille(Joueur* premier_joueur){
+    // On melange les 12 merveilles
+    std::vector<Merveille*> merveille_a_distribuer = liste_merveilles;
+    std::random_device rd;
+    std::mt19937 g(rd());
+    std::shuffle(merveille_a_distribuer.begin(), merveille_a_distribuer.end(), g);
+
+    std::vector<Merveille*> set_1_merveille;
+    std::vector<Merveille*> set_2_merveille;
+    // On vérif que la liste est assez grande
+    if (liste_merveilles.size() >= 8) {
+        // On split la liste en 2 set de 4 merveilles
+        set_1_merveille.assign(liste_merveilles.begin(), liste_merveilles.begin() + 4);
+        set_2_merveille.assign(liste_merveilles.begin() + 4, liste_merveilles.begin() + 8);
+    } else {
+        // Peut etre utiliser les exeptions ?
+        std::cerr << "Erreur : liste_merveilles doit contenir au moins 8 éléments." << std::endl;
+    }
+    distribuer_set_4_merveilles(set_1_merveille, premier_joueur);
+    distribuer_set_4_merveilles(set_2_merveille, premier_joueur->getAdversaire());
 }

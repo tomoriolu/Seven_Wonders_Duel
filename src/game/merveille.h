@@ -65,18 +65,18 @@ private:
     string nom;
     Ressource* cout_construction;
     Bonus_merveille* bonus;
-    int donne_piece;
 
 public : 
-    Merveille(string n,Ressource* c,Bonus_merveille* b, int p):nom(n),cout_construction(c),bonus(b),donne_piece(p){}
+    Merveille(string n,Ressource* c,Bonus_merveille* b):nom(n),cout_construction(c),bonus(b){}
     ~Merveille();
 
     //Acesseurs
     string getNom() const { return nom; };
     Ressource* getCout() const { return cout_construction; }
     Bonus_merveille* getBonus() const { return bonus; }
-    int getDonPiece() const { return donne_piece; }
-
     // Renvoie True si il a pu construire la merveille sinon False
-    bool construireMerveille(Joueur* j );
+    void construireMerveille(Joueur* j );
+
 };
+
+std::ostream& operator<<(std::ostream& os, const Merveille& merveille);

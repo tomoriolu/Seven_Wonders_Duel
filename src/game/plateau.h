@@ -4,6 +4,7 @@
 #include "enum.h"
 #include "jeton.h"
 #include "joueur.h"
+#include "merveille.h"
 #include <vector>
 using namespace std;
 
@@ -11,6 +12,7 @@ using namespace std;
 class Joueur;
 class Partie;
 class Carte;
+class Merveille;
 
 class Plateau_militaire {
 private:
@@ -53,6 +55,8 @@ private:
     std::vector<Carte*> cartes_age_II;
     std::vector<Carte*> cartes_age_III;
 
+    std::vector<Merveille*> liste_merveilles;
+
     // Méthode pour initialiser les cartes
     void initialiserCartes();
 
@@ -79,6 +83,9 @@ public:
     void afficherCartes(AGE age) const;
     // Accesseurs ----- Methode à definir -----
     // std::vector<Jeton_Progres*> getJetonsProgresdefausse() const {return jeton_prog_defausse; }
-    // Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; }    
-
+    // Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; } 
+private:
+    void distribuer_set_4_merveilles(std::vector<Merveille*> set_a_distribuer, Joueur* joueur_1er_choix);
+public:
+    void distribuer_merveille(Joueur* premier_joueur);
 };

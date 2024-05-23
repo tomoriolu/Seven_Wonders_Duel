@@ -65,3 +65,7 @@ bool Joueur::possede_symbole_scientifique(Symbol_Scientifique symbole) const {
 void Joueur::ajouter_merveille(Merveille* m){
     merveilles_construites.push_back(m);
 }
+
+void Joueur::distribuer_merveille(Merveille* m){
+    merveilles_possede.push_back(m);
+}

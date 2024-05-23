@@ -10,6 +10,7 @@
 #include "joueur.h"
 #include "jeton.h"
 #include "carte.h"
+#include "enum.h"
 
 Bonus_merveille::~Bonus_merveille() {
         delete offre_ressource;
@@ -158,16 +159,46 @@ Merveille::~Merveille(){
         delete bonus;
     }
 
-
-bool Merveille::construireMerveille(Joueur* j){
+void Merveille::construireMerveille(Joueur* j){
     int cout_en_piece = j->getRessources()->calculerCoutTotal(*cout_construction, *j);
     if (j->getPiece() >= cout_en_piece) {
         j->setPiece(j->getPiece()-cout_en_piece);
         j->ajouter_merveille(this);
-        return true;
     }
     else{
-        return false;
+        // ----- On met l'attribut de joueur "DroitRejouer à vrai " -----
     }
 
 }
+
+std::ostream& operator<<(std::ostream& os, const Merveille& merveille) {
+        os<< "-------------------------\n";
+        os << "/ "<< merveille.getNom() << "\n";
+        os << "/ Cout de construction "<< *merveille.getCout() << "\n";
+        if (merveille.getBonus()->getBonusPiece()>0){
+            os << "/ "<< "Bonus de piece : " << merveille.getBonus()->getBonusPiece() << "\n";
+        }
+        if (merveille.getBonus()->getMalusPiece() > 0){
+            os << "/ "<< "Malus de piece : " << merveille.getBonus()->getMalusPiece() << "\n";
+        }
+        if (merveille.getBonus()->getPointDeVictoire() > 0){
+            os << "/ "<< "Point de victoire : " << merveille.getBonus()->getPointDeVictoire() << "\n";
+        }
+        if (merveille.getBonus()->getPointMilitaire()>0){
+            os << "/ "<< "Point militaire : " <<merveille.getBonus()->getPointMilitaire() << "\n";
+        }
+        if (merveille.getBonus()->getOffreJeton() == true){
+            os << "/ "<< "Offre un jeton progres : " << merveille.getBonus()->getOffreJeton() << "\n";
+        }
+        if (merveille.getBonus()->getOffreRessource() != nullptr){
+            os << "/ "<< "Offre une ressource parmis les suivante : " << *merveille.getBonus()->getOffreRessource() << "\n";
+        }
+        if (merveille.getBonus()->getSupprimeCarte() == Couleur::MARRON ){
+             os << "/ "<< "Permet de supprimer une carte marron de l'adverssaire" << "\n";
+        }
+        if (merveille.getBonus()->getSupprimeCarte() == Couleur::GRIS ){
+             os << "/ "<< "Permet de supprimer une carte gris de l'adverssaire" << "\n";
+        }   
+        os << "-------------------------\n";
+        return os;
+    }
