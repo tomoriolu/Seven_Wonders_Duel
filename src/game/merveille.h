@@ -59,23 +59,26 @@ public:
     void joue_le_bonus(Joueur* j);
 };
 
-
-class Merveille{
+class Merveille {
 private:
     string nom;
-    Ressource* cout_construction;
-    Bonus_merveille* bonus;
+    Ressource *cout_construction;
+    Bonus_merveille *bonus;
     int donne_piece;
 
-public : 
-    Merveille(string n,Ressource* c,Bonus_merveille* b, int p):nom(n),cout_construction(c),bonus(b),donne_piece(p){}
+public :
+    Merveille(string n, Ressource *c, Bonus_merveille *b, int p) : nom(n), cout_construction(c), bonus(b),
+                                                                   donne_piece(p) {}
+
     ~Merveille();
 
     //Acesseurs
     string getNom() const { return nom; };
-    Ressource* getCout() const { return cout_construction; }
-    Bonus_merveille* getBonus() const { return bonus; }
+
+    Ressource *getCout() const { return cout_construction; }
+
+    Bonus_merveille *getBonus() const { return bonus; }
+
     int getDonPiece() const { return donne_piece; }
 
-    //methodes (Pas de methode propre)
 };
