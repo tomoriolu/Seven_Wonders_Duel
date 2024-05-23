@@ -33,6 +33,7 @@ private:
     // ressources_partielles represente les ressources dit "un parmi plusieur" 
     // soit les cartes qui donnent une ressource parmis plusieurs proposé
     std::vector<Ressource*> ressources_partielles;
+    bool droitRejouer; // bool pour pouivoir rejouer
 
 public:
     Joueur(int id, std::string n);
@@ -50,12 +51,14 @@ public:
     const std::vector<Symbol_Scientifique>& getSymbolScientifique() const { return symbol_scientifique; }
     const std::vector<Merveille*>& getMerveillesConstruites() const { return merveilles_construites; }
     const std::vector<Ressource*>& getRessourcesPartielles() const { return ressources_partielles; }
+    bool peutRejouer() const {return droitRejouer;}
 
     void setPointsVictoire(int p) {pointsVictoire = p;}
     void setPiece(int p) {piece = p;}
-    
+    void setDroitRejouer(bool droit) {droitRejouer = droit;} // setter pour mettre le bool droitRejouer à true
+
     // Méthodes
-    void ajouter_points_victoires(int points);
+    void ajouter_points_victoires(Joueur* j, int points);
     void ajouterCarte(Carte* carte);
     void ajouterChainage(Chainage chainage);
     void construireMerveille(Merveille* merveille);

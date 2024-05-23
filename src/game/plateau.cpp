@@ -1,34 +1,35 @@
+#pragma once
 #include "plateau.h"
 #include "joueur.h"
 #include "partie.h"
 #include "cartes_data.h" // Inclure le fichier des données de cartes
 
-int Plateau_militaire::calcul_point_victoire_militaire(Joueur* j1, Joueur* j2) {
+// Méthode pour déplacer le pion sur la piste militaire
+void Plateau_militaire::deplacement(int force, Joueur* j1, Joueur* j2) {
+    Partie* partie = &Partie::getInstance();
+    position += force; // Ajoute la force militaire à la position actuelle
+    // Limite la position pour ne pas dépasser les extrémités de la piste
 
-        if (position >= 1) {
-            j1->ajouter_points_victoires(2);
-        } else if (position >= 3) {
-            j1->ajouter_points_victoires(5);
-        } else if (position >= 6) {
-            j1->ajouter_points_victoires(10);
-        }
-        else if (position >=9)
-        {
-            Partie::getInstance().fin_de_partie(&Partie::getInstance()); // fonction victoire pour associer la victoire au joueur ?
-        }
+   // GetPartie-> finDePartie()
+    if (position >= 1) {
+        j1->ajouter_points_victoires(j1,2);
+    } else if (position >= 3) {
+        j1->ajouter_points_victoires(j1,5);
+    } else if (position >= 6) {
+        j1->ajouter_points_victoires(j1,10);
+    } else if (position >= 9){ partie->fin_de_partie(partie);
+    }else{
         if (position <= -1) {
-            j2->ajouter_points_victoires(2);
+            j2->ajouter_points_victoires(j2,2);
         } else if (position <= -3) {
-            j2->ajouter_points_victoires(5);
+            j2->ajouter_points_victoires(j2,5);
         } else if (position <= -6) {
-            j2->ajouter_points_victoires(10);
-            return 0; // Retourne 0 si aucun joueur n'a atteint une victoire militaire
-        }
-        else if (position >=9)
-        {
-            Partie::getInstance().fin_de_partie(&Partie::getInstance());// fonction victoire pour associer la victoire au joueur ?
-        }
+            j2->ajouter_points_victoires(j2,10);
+            // Retourne 0 si aucun joueur n'a atteint une victoire militaire
+        } else if (position <= -9) partie->fin_de_partie(partie);
     }
+}
+
 
 void Plateau::initialiserCartes() {
     cartes_age_I = initialiserCartesAgeI();

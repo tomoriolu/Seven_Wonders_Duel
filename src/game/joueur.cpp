@@ -21,8 +21,8 @@ Joueur::~Joueur() {
     // rajouter pour les pièces aussi
 }
 
-void Joueur::ajouter_points_victoires(int points){
-    pointsVictoire+= points;
+void Joueur::ajouter_points_victoires(Joueur*j, int points){
+    j->pointsVictoire+= points;
 }
 
 

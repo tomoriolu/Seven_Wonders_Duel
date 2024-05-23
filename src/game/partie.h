@@ -36,4 +36,5 @@ public:
 	int calculer_point(Partie* p);
     void jouer_tour(Joueur* j,Plateau* plateau);
     void changement_joueur(Joueur*j1,Joueur*j2);
+    void rejouer_tour(Joueur* j,Plateau* p);
 };
