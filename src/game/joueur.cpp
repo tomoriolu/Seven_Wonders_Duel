@@ -1,4 +1,5 @@
 #include "joueur.h"
+class Exception;
 //-----------------------------------------
 
 Joueur::Joueur(int id, string n) : id_joueur(id), nom(n), pointsVictoire(0), ressource(new Ressource()), piece(0), adversaire(nullptr) {
@@ -57,7 +58,16 @@ void Joueur::ajouter_jeton_progres(Jeton_Progres* jeton) {
 }
 
 void Joueur::retirer_carte(Carte* c) {
-    // ----- A définir !!! -----
+    auto it = std::find(cartes.begin(), cartes.end(), c);
+    if (it != getCartes().end())
+    {
+        cartes.erase(it);
+    }
+    else
+    {
+        throw Exception("carte pas dans la main du joueur");
+    }
+        
 }
 
 void Joueur::ajouterChainage(Chainage c) {

@@ -3,11 +3,13 @@
 #include <vector>
 #include <string>
 #include <iostream>
+#include <algorithm>
 #include "ressources.h"
 #include "carte.h"
 #include "enum.h"
 #include "merveille.h"
 #include "jeton.h"
+#include "exception.h"
 
 // Déclaration avancé
 class Merveille;
