@@ -9,6 +9,14 @@
 #include "merveille.h"
 #include "jeton.h"
 
+// Déclaration avancé
+class Merveille;
+class Carte;
+
+// Déclaration avancé
+class Merveille;
+class Carte;
+
 class Joueur {
 private:
     int id_joueur;
@@ -20,7 +28,12 @@ private:
     int piece;
     std::vector<Carte*> cartes;
     Joueur* adversaire;
-    Symbol_Scientifique symbol_scientifique;
+    std::vector<Symbol_Scientifique> symbol_scientifique;
+    std::vector<Chainage> chainage;
+    // ressources_partielles represente les ressources dit "un parmi plusieur" 
+    // soit les cartes qui donnent une ressource parmis plusieurs proposé
+    std::vector<Ressource*> ressources_partielles;
+    bool droitRejouer; // bool pour pouivoir rejouer
 
 public:
     Joueur(int id, std::string n);
@@ -29,17 +42,31 @@ public:
     // Accesseurs
     std::string getNom() const { return nom; }
     int getPointsVictoire() const { return pointsVictoire; }
+    // getRessource n'est pas const car on doit pouvoir appeler la methode de ressource qui la modifie
     Ressource* getRessources() const { return ressource; }
     int getPiece() const { return piece; }
     Joueur* getAdversaire() const { return adversaire; }
     const std::vector<Carte*>& getCartes() const { return cartes; }
+    const std::vector<Chainage>& getChainage() const { return chainage; }
+    const std::vector<Symbol_Scientifique>& getSymbolScientifique() const { return symbol_scientifique; }
     const std::vector<Merveille*>& getMerveillesConstruites() const { return merveilles_construites; }
+    const std::vector<Ressource*>& getRessourcesPartielles() const { return ressources_partielles; }
+    bool peutRejouer() const {return droitRejouer;}
+
+    void setPointsVictoire(int p) {pointsVictoire = p;}
+    void setPiece(int p) {piece = p;}
+    void setDroitRejouer(bool droit) {droitRejouer = droit;} // setter pour mettre le bool droitRejouer à true
 
     // Méthodes
-    int ajouter_points_victoires(Joueur* j, int points);
+    void ajouter_points_victoires(Joueur* j, int points);
     void ajouterCarte(Carte* carte);
+    void ajouterChainage(Chainage chainage);
     void construireMerveille(Merveille* merveille);
     void ajouter_jeton_progres(Jeton_Progres* jeton);
-    void defausserCarte(Carte* c);
+    void ajouter_ressources_partielles(Ressource* ressource);
+    void retirer_carte(Carte* c);
+    void ajouter_piece(int prix) { piece += prix; };
+    void ajouterSymbolScientifique(Symbol_Scientifique symbol);
+    bool possede_symbole_scientifique(Symbol_Scientifique symbole) const;
 };
 
