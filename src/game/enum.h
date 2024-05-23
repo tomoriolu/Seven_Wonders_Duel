@@ -81,6 +81,9 @@ enum class AGE {
 // -- Chainage -- : 
 
 std::ostream& operator<<(std::ostream& flux, const Chainage& chainage);
+bool operator==(Chainage c1, Chainage c2);
+bool operator!=(Chainage c1, Chainage c2);
+
 
 
 

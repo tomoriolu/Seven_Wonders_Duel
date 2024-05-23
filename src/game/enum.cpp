@@ -65,6 +65,15 @@ std::ostream& operator<<(std::ostream& flux, const Chainage& chainage) {
     return flux;
 }
 
+bool operator==(Chainage c1, Chainage c2) {
+    return static_cast<int>(c1) == static_cast<int>(c2);
+}
+
+bool operator!=(Chainage c1, Chainage c2) {
+    return !(c1 == c2);
+}
+
+
 // -- symbole scientifique--
 std::ostream& operator<<(std::ostream& os, Symbol_Scientifique symbol) {
     switch (symbol) {

@@ -334,15 +334,14 @@ public:
 
 class Carte_commerciales_bonus : public Carte_commerciales {
 private:
-    //type de carte : commerciale, metiere premiere, manufacturée, militaire ou merveille
+    Type_Carte type;
 public:
-    Carte_commerciales_bonus(string n,int tmp/*type de carte*/, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire) :
+    Carte_commerciales_bonus(string n,Type_Carte t, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire) :
         Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout)
-        /*txpe de carte actualisé*/{}
+        type(t){}
 
     void jouer_carte(Joueur joueur_qui_joue_carte) override;
-
-    //getter pour le type de carte
-    //methode pour calculer le nombre de piece que ca donne
+    Type_Carte getType()const;
 };
+
 
