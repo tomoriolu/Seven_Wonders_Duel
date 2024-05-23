@@ -1,6 +1,7 @@
 #pragma once
 #include "ressources.h"
 #include "joueur.h"
+#include "carte.h"
 
 // M�thodes utilitaires
 void Ressource::ajouterRessources(const Ressource& gain) {
@@ -45,9 +46,34 @@ int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, Joueur& j, Carte
     // On commence par voir si il eiste un lien de chainage entre la carte à acheter et les cartes du joueur
     if (c != nullptr){
         // ----- A faire une fois que j'aurais le taffe d'amélie !! -----
-        // On verif si le chainage_cout de la carte est différent de "AUCUN"
-            // Ensuite on check si le chainage se trouve dans les chainages du joueurs
-                // Si il a le chainage, on return 0;
+        // On check si la carte "c" est de type "Carte_commercialles" ou "militaire" ou "civil" ou "scientifique"
+        Carte_commerciales* c_commerce = dynamic_cast<Carte_commerciales*>(c);
+        Carte_civil* c_civil = dynamic_cast<Carte_civil*>(c);
+        Carte_militaire* c_miliaire = dynamic_cast<Carte_militaire*>(c);
+        Carte_scientifique* c_scientifique = dynamic_cast<Carte_scientifique*>(c);
+        Chainage chainage_cout = Chainage::AUCUN;
+        if (c_commerce){
+            chainage_cout = c_commerce->getChainageCout();
+        }
+        else if (c_civil){
+            chainage_cout = c_civil->getChainageCivCout();
+        }
+        else if (c_miliaire) {
+            chainage_cout = c_miliaire->getChainageMilCout();
+        }
+        else if (c_scientifique) {
+            chainage_cout = c_scientifique->getChainageScientifiqueCout();
+        }
+        // Si oui, on check si son chainage (getChainage_cout) est différent de Chainage::AUCUN
+        if (chainage_cout != Chainage::AUCUN){
+            // Si oui on parcours les chainage du joueur, en verfiant l'egaliste avec le chainage cout
+            for (Chainage chainage_joueur : j.getChainage()){
+                // Si == alors on retourne 0 et la carte est gratuite 
+                if (chainage_joueur == chainage_cout){
+                    return 0;
+                }
+            }
+        }
     }
 
     // On compare au ressource du joueur qui appelle la methode
