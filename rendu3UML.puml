@@ -48,9 +48,9 @@ class Partie
     private :
     -Plateau : plateau* 
     -j2: Joueur* 
-    - j2: Joueur* 
+    -j2: Joueur* 
     -id_partie : int
-    -age : int;
+    -age : int
     +nouvelle_partie()
     +getInstance()
 	+distribuer_merveille()
@@ -149,7 +149,8 @@ class Carte_Guildes extends Carte
 	+bonus_fin_de_partie()
     +jouer_carte_guilde(Joueur)
 }
-//void ou override ?
+
+
 class Carte_Militaire extends Carte
 {
     -point_militaire : int
@@ -158,7 +159,7 @@ class Carte_Militaire extends Carte
 	-actualiser_le_plateau_militaire()
 	+symbol_chainage_offert : Chainage
     +symbol_chainage_cout : Chainage
-    +jouer_carte_militaire())
+    +jouer_carte_militaire()
     +Chainage getChainageOffert()
     +getChainageCout()
     +jouer_carte() override
@@ -242,7 +243,8 @@ class Bonus_merveille
 
 
 class Plateau
-{   //verif
+{   
+
     -age : AGE
     -cartesDisponibles : vector<Carte*> 
     -positionConflit : int
@@ -294,7 +296,6 @@ class Jeton_Progrès
 }
 
 
-note top of Age: Itération par vecteur
 note top of Carte : jouer_carte est virtuelle pure , les surcharges sont dans les classes (pareil pour details())
 note top of Disposition_carte : Structure de donnée pour la disposition des cartes
 note top of Partie : singleton
