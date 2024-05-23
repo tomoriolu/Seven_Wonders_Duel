@@ -8,10 +8,6 @@ Joueur::Joueur(int id, string n) : id_joueur(id), nom(n), pointsVictoire(0), res
     ressource->setArgile(0);
     ressource->setVerre(0);
     ressource->setPapyrus(0);
-    /*ressource->setPointsVictoire(0);
-    ressource->setPointsMilitaire(0);
-    ressource->setPointsCommerce(0);
-    ressource->setPointsScience;*/
 }
 
 Joueur::~Joueur() {
@@ -22,12 +18,13 @@ Joueur::~Joueur() {
     for (auto& merveille : merveilles_construites) {
         delete merveille; // Assurez-vous de libérer toutes les merveilles construites
     }
+    // rajouter pour les pièces aussi
 }
 
-int Joueur::ajouter_points_victoires(Joueur* j, int points){
-    j->pointsVictoire += points;
-    cout << nom << " a maintenant " << pointsVictoire << " points de victoire." << endl;
+void Joueur::ajouter_points_victoires(Joueur*j, int points){
+    j->pointsVictoire+= points;
 }
+
 
 void Joueur::ajouterCarte(Carte* carte) {
     if (carte->getCoutConstruction() != nullptr) {
@@ -40,15 +37,39 @@ void Joueur::ajouterCarte(Carte* carte) {
 
 }
 
+// -----A revoir -----
 void Joueur::construireMerveille(Merveille* merveille) {
-    merveilles_construites.push_back(merveille);
+    if (merveille->getCout()<ressource) {
+        ressource->retirerRessources(*merveille->getCout());
+        merveilles_construites.push_back(merveille);
+    }
+    else {
+        cout << "Le joueur ne peut pas construire la merveille." << endl;
+    }
+}
+
+void Joueur::ajouterSymbolScientifique(Symbol_Scientifique symbol) {
+    symbol_scientifique.push_back(symbol);
 }
 
 void Joueur::ajouter_jeton_progres(Jeton_Progres* jeton) {
    jetons_progres_acquis.push_back(jeton);
 }
 
-void defausserCarte(Carte* c){
-    // A définir
+void Joueur::retirer_carte(Carte* c) {
+    // ----- A définir !!! -----
 }
-//-----------------------------------------
+
+void Joueur::ajouterChainage(Chainage c) {
+    chainage.push_back(c);
+}
+
+bool Joueur::possede_symbole_scientifique(Symbol_Scientifique symbole) const {
+    for (const Symbol_Scientifique& sym : symbol_scientifique) {
+        if (sym == symbole) {
+            return true;
+        }
+    }
+    return false;
+}
+
