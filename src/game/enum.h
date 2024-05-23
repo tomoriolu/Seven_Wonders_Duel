@@ -48,6 +48,8 @@ enum class Chainage {
 
 //types de cartes 
 enum class Type_Carte {
+    AUCUN,
+    RESSOURCES,
     RESSOURCES_PRE,
     RESSOURCES_MAN,
     MILITAIRE,

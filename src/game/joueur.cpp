@@ -108,13 +108,18 @@ int Joueur::nbCarteType(Type_Carte type) {
                 count++;
             }
             break;
-        /*
+        case Type_Carte::RESSOURCES:
+            if (dynamic_cast<Carte_matiere_premiere*>(carte) != nullptr||dynamic_cast<Carte_manufacture*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+
         case Type_Carte::GUILDE:
             if (dynamic_cast<Carte_guilde*>(carte) != nullptr) {
                 count++;
             }
             break;
-        */
+        
         }
     }
     return count;
