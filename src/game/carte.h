@@ -336,7 +336,7 @@ private:
     Type_Carte type;
 public:
     Carte_commerciales_bonus(string n,Type_Carte t, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire) :
-        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout)
+        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout),
         type(t){}
 
     void jouer_carte(Joueur joueur_qui_joue_carte) override;
@@ -349,7 +349,7 @@ class Carte_guilde:public Carte{
 private:
     Type_Carte type;
 public:
-    Carte_guilde(string n, int piece, int bois, int fer, int argile, int verre, int papyrus) :
+    Carte_guilde(string n, Type_Carte t,int piece, int bois, int fer, int argile, int verre, int papyrus) :
         Carte(n, piece, bois, fer, argile, verre, papyrus),
         type(t){}
 
