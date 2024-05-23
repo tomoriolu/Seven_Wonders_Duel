@@ -16,6 +16,7 @@ Partie::Partie() {
 
     // Initialisation du plateau
     plateau = new Plateau();
+    plateau_m = new Plateau_militaire();
 
     age = AGE::AGE1; // Remplacez AGE1 par la valeur d'énumération correcte
 
@@ -33,29 +34,47 @@ Partie& Partie::getInstance() {
     return instance;
 }
 
-/*void Partie::nouvelle_partie(Partie* p){
-    Algo :
-    * random pour attribuer le joueur actuel (baton de parole)
-    * distribution_merveille()
-    * for i=1 in range(3) :  //3 ages
-    * while(plateau.end_age(AGE age) != True) :
-    *  jouer_tour(Joueur* actuel, AGE age)
-    *Calcul_point()
-    *actuel = gagnant
-              *Afficher actuel et ses stats
+void Partie::nouvelle_partie(Partie* p){
+    plateau = new Plateau();
+    plateau_m = new Plateau_militaire();
+    distribuer_merveille(); // A définir
+    for (int i = 0; i < 3; ++i) {
+        while (!plateau->end_age(age)) {
+            jouer_tour(actuel, plateau);
+        }
+        i++;
+        fin_de_partie(p); // il faudrait check un moyen de savoir s'il y a eu une suprématie militaire ou scientifique durant la partie
+    }
 
-}*/
-void Partie::distribuer_merveille(Merveille* m){
-    // ---- A definir !!! -----
 }
-void Partie::fin_de_partie(Partie* p){
-    // Test position militaire > 9 ou < -9
-    // Test 6 symboles scientifiques différents
-    // Si plus de cartes, calcul des points de victoire et celui qui a le plus gagne
-}
+
 int Partie::calculer_point(Partie* p){
     // ---- A definir !!! -----
     return 0;
+}
+
+void Partie::distribuer_merveille(){
+    // ---- A definir !!! -----
+}
+void Partie::fin_de_partie(Partie* p){
+    if (plateau_m->getPosition() >= 9) {
+        cout<<"Victoire par suprématie militaire du joueur 1 !! Bravo !"<<endl;
+        cout<<"Fin de partie !"<<endl;
+    } else if (plateau_m->getPosition() <= -9) {
+        cout<<"Victoire par suprématie militaire du joueur 2 !! Bravo !"<<endl;
+        cout<<"Fin de partie !"<<endl;}
+
+    if (j1->getSymbolScientifique().size()==6){
+        cout<<"Victoire par suprématie scientifique du joueur 1 !! Bravo !"<<endl;
+        cout<<"Fin de partie !"<<endl;
+    } else if (j2->getSymbolScientifique().size()==6){
+        cout<<"Victoire par suprématie scientifique du joueur 2 !! Bravo !"<<endl;
+        cout<<"Fin de partie !"<<endl;
+
+    }
+    cout<<"Pas de victoire par suprématie militaire ou scientifique, calcul des points de victoire !"<<endl;
+    calculer_point(this);
+    cout<<"Fin de partie !"<<endl;
 }
 
 
@@ -117,7 +136,7 @@ void Partie::jouer_tour(Joueur* j,Plateau* p) {
         {
             plateau->afficherCartes(age); //renvoyer cartes disponibles, peut être pas forcément utile
             std::cout << "Tour de " << j->getNom() << " (Âge 2)" << std::endl;
-            std::vector<Carte*> carte_jouableII = p->getCarteAGEI();
+            std::vector<Carte*> carte_jouableII = p->getCarteAGEII();
 
             for (int i = 0; i < carte_jouableII.size(); ++i) { // a modifier        {
                 std::cout << i << ": " << carte_jouableII[i] << std::endl;
@@ -152,7 +171,7 @@ void Partie::jouer_tour(Joueur* j,Plateau* p) {
             {
                 plateau->afficherCartes(age); //renvoyer cartes disponibles, peut être pas forcément utile
                 std::cout << "Tour de " << j->getNom() << " (Âge 3)" << std::endl;
-                std::vector<Carte*> carte_jouableIII = p->getCarteAGEI();
+                std::vector<Carte*> carte_jouableIII = p->getCarteAGEIII();
 
                 for (int i = 0; i < carte_jouableIII.size(); ++i) { // a modifier        {
                     std::cout << i << ": " << carte_jouableIII[i] << std::endl;

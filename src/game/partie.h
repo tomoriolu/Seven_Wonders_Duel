@@ -21,6 +21,7 @@ private:
 	//  id partie � faire plus tard si syst�me de sauvegarde
 	AGE age;
     Plateau* plateau; // Composition entre plateau et partie
+    Plateau_militaire* plateau_m;
 
 public:
     Partie();
@@ -31,7 +32,7 @@ public:
 	static Partie& getInstance();
 	// toute les m�thodes sont � d�finir
 	void nouvelle_partie(Partie* p);
-	void distribuer_merveille(Merveille* m);
+	void distribuer_merveille();
 	void fin_de_partie(Partie* p);
 	int calculer_point(Partie* p);
     void jouer_tour(Joueur* j,Plateau* plateau);

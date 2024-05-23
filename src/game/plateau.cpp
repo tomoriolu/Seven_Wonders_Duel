@@ -4,6 +4,51 @@
 #include "partie.h"
 #include "cartes_data.h" // Inclure le fichier des données de cartes
 
+
+Plateau::Plateau()
+    :     age(AGE::AGE1),
+          positionConflit(0),
+          nb_carte_en_jeu(0),
+          plateau_militaire(new Plateau_militaire())
+{
+    initialiserCartes();
+    // Initialize other members if necessary
+    std::cout << "Plateau initialisé." << std::endl;
+}
+
+// Destructor to handle dynamic memory
+Plateau::~Plateau() {
+    delete plateau_militaire;
+    // Clean up other dynamically allocated memory if necessary
+    for (auto carte : cartesDisponibles) {
+        delete carte;
+    }
+    for (auto carte : defausse) {
+        delete carte;
+    }
+    for (auto carte : cartes_age_I) {
+        delete carte;
+    }
+    for (auto carte : cartes_age_II) {
+        delete carte;
+    }
+    for (auto carte : cartes_age_III) {
+        delete carte;
+    }
+    for (auto jeton : jeton_prog_total) {
+        delete jeton;
+    }
+    for (auto jeton : jeton_prog_en_jeu) {
+        delete jeton;
+    }
+    for (auto jeton : jeton_prog_defausse) {
+        delete jeton;
+    }
+    for (auto merveilleItem : merveille) {
+        delete merveilleItem;
+    }
+}
+
 // Méthode pour déplacer le pion sur la piste militaire
 void Plateau_militaire::deplacement(int force, Joueur* j1, Joueur* j2) {
     Partie* partie = &Partie::getInstance();
@@ -12,23 +57,25 @@ void Plateau_militaire::deplacement(int force, Joueur* j1, Joueur* j2) {
 
    // GetPartie-> finDePartie()
     if (position >= 1) {
-        j1->ajouter_points_victoires(j1,2);
+        j1->ajouter_points_victoires(2);
     } else if (position >= 3) {
-        j1->ajouter_points_victoires(j1,5);
+        j1->ajouter_points_victoires(5);
     } else if (position >= 6) {
-        j1->ajouter_points_victoires(j1,10);
+        j1->ajouter_points_victoires(10);
     } else if (position >= 9){ partie->fin_de_partie(partie);
     }else{
         if (position <= -1) {
-            j2->ajouter_points_victoires(j2,2);
+            j2->ajouter_points_victoires(2);
         } else if (position <= -3) {
-            j2->ajouter_points_victoires(j2,5);
+            j2->ajouter_points_victoires(5);
         } else if (position <= -6) {
-            j2->ajouter_points_victoires(j2,10);
+            j2->ajouter_points_victoires(10);
             // Retourne 0 si aucun joueur n'a atteint une victoire militaire
         } else if (position <= -9) partie->fin_de_partie(partie);
     }
+        cout << "Position actuelle du pion: " << position << endl;
 }
+
 
 
 void Plateau::initialiserCartes() {
@@ -56,9 +103,3 @@ void Plateau::afficherCartes(AGE age) const {
     }
 }
 
-
-
-Plateau::Plateau() {
-    initialiserCartes();
-    age = AGE::AGE1;
-}

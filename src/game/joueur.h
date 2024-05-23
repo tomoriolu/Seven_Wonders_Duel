@@ -58,7 +58,7 @@ public:
     void setDroitRejouer(bool droit) {droitRejouer = droit;} // setter pour mettre le bool droitRejouer à true
 
     // Méthodes
-    void ajouter_points_victoires(Joueur* j, int points);
+    void ajouter_points_victoires(int points);
     void ajouterCarte(Carte* carte);
     void ajouterChainage(Chainage chainage);
     void construireMerveille(Merveille* merveille);

@@ -44,13 +44,15 @@ private:
     std::vector<Carte*> cartes_age_II;
     std::vector<Carte*> cartes_age_III;
 
+    std::vector<Merveille*> merveille;
+
     // Méthode pour initialiser les cartes
     void initialiserCartes();
 
 public:
     // ----- Constructeur et destructeur à définir !!! -----
     Plateau();
-    ~Plateau() = default;
+    ~Plateau();
     Plateau(const Plateau &p)=delete;
     Plateau &operator=(const Plateau &p)=delete;
     struct disposition { // comment on pourrait l'organiser ? 3 dispositions en fonction de l'AGE ? if (age == 1) disposition[1];
@@ -58,26 +60,18 @@ public:
         int nb_carte;
     };
 // Accesseurs
-    std::vector<Jeton_Progres*> getJetonsProgresdefausse() const {return jeton_prog_defausse; }
-    Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; }
-    std::vector<Carte*> getCarteAGEI() const {return cartes_age_I;}
-    std::vector<Carte*> getCarteAGEII() const {return cartes_age_II;}
-    std::vector<Carte*> getCarteAGEIII() const {return cartes_age_III;}
+    [[nodiscard]] std::vector<Jeton_Progres*> getJetonsProgresdefausse() const {return jeton_prog_defausse; }
+    [[nodiscard]] Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; }
+    [[nodiscard]] std::vector<Carte*> getCarteAGEI() const {return cartes_age_I;}
+    [[nodiscard]] std::vector<Carte*> getCarteAGEII() const {return cartes_age_II;}
+    [[nodiscard]] std::vector<Carte*> getCarteAGEIII() const {return cartes_age_III;}
 
 // Methodes
     // ----- Méthode à définir !!! -----
     void retirer_jeton_defausse(Jeton_Progres* j) {}
     bool end_age(AGE age); //Renvoie true quand l'age x est finit (plus de carte dans le vecteur cartes_age_x)
-
-    // Méthode pour afficher les cartes d'un âge
-    void afficherCartes(AGE age) const;
-    // Accesseurs ----- Methode à definir -----
-    // std::vector<Jeton_Progres*> getJetonsProgresdefausse() const {return jeton_prog_defausse; }
-    // Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; }
-    
-// Methodes
-    // ----- Méthode à définir !!! -----
-    // void retirer_jeton_defausse(Jeton_Progres* j) {}
+    void afficherCartes(AGE age) const; // Méthode pour afficher les cartes d'un âge
+    // void retirer_jeton_defausse(Jeton_Progres* j) {} // à définir
 
 
 };
