@@ -51,12 +51,41 @@ void Partie::distribuer_merveille(Merveille* m){
 void Partie::fin_de_partie(Partie* p){
     // ---- A definir !!! -----
 }
-int Partie::calculer_point(Partie* p){
+
+int Partie::calcul_point_victoire_militaire(const Joueur* j) const { // a revoir
+    int position = plateau->getPlateauMilitaire()->getPosition();
+    if (j == j1)
+    {
+        if (position >= 1) {
+            return 2;
+        }
+        else if (position >= 3) {
+            return 5;
+        }
+        else if (position >= 6) {
+            return 10;
+        }
+    }
+    if (j == j2)
+    {
+        if (position <= -1) {
+            return 2;
+        }
+        else if (position <= -3) {
+            return 5;
+        }
+        else if (position <= -6) {
+            return 10;
+
+        }
+    }
+    return 0;// Retourne 0 si aucun joueur n'a atteint une victoire militaire
+}
+
+int Partie::calculer_point(const Joueur& j) const{ // Augustin :a finir, ce serait ptetre mieux de passer un seul joueur en argument t de l'appeler pour chaque joueur
     // Joueur 1
-    int total_J1 = plateau->getPlateauMilitaire()->calcul_point_victoire_militaire(j1, j2) + j1->getPointsVictoire() + (j1->getPiece() / 3);
-    // Joueur 2
-    int total_J2 = plateau->getPlateauMilitaire()->calcul_point_victoire_militaire(j1, j2) + j2->getPointsVictoire() + (j2->getPiece() / 3);
-    return 0;
+    int total_Joueur = calcul_point_victoire_militaire(&j) + j.getPointsVictoire() + (j.getPiece() / 3);
+    return total_Joueur;
 }
 
 
