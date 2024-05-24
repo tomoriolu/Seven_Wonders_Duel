@@ -62,11 +62,13 @@ int main() {
 
     */
 
-    Plateau plateau;
-    plateau.afficherCartes(AGE::AGE1); // Afficher les cartes de l'âge I
+    //Plateau plateau;
+    //plateau.afficherCartes(AGE::AGE1); // Afficher les cartes de l'âge I
 
+    Partie partie;
+    partie.boucle_partie();
 
     return 0;
 
-    return 0;
+
 }

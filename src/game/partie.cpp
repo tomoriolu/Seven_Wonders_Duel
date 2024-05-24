@@ -1,4 +1,7 @@
 #include "partie.h"
+#include "joueur.h"
+#include "plateau.h"
+#include "carte.h"
 #include <vector>
 #include <random>
 #include <algorithm>
@@ -101,41 +104,107 @@ void Partie::changement_joueur(Joueur* j1, Joueur* j2) {
     */
 }
 
-void Partie::jouer_tour(Joueur* j,Plateau* p) {
-    /*
-     plateau->afficherCartes(age); // Afficher les cartes jouables
-     //getter des cartes jouabless
-        std::cout << "Cartes jouables :" << std::endl;
-        for (int i = 0; i < carte_jouable.size(); ++i) { // a modifier
-            std::cout << i << ": " << carte_jouable[i] << std::endl;
+void Partie::jouer_tour(Joueur* j, Plateau* p) {
+    AGE age = p->getAge(); // Assuming getAge() is a method in Plateau class
+    p->afficherCartes(age); // Display playable cards
+
+    std::cout << "Cartes jouables :" << std::endl;
+    int index = 0;
+    std::vector<Carte*> cartesJouables;
+    if (age == AGE::AGE1) {
+        for (auto& carte : p->getCartesAgeI()) {
+            if (carte->estJouable()) {
+                std::cout << index << ": " << carte->getNom() << std::endl;
+                cartesJouables.push_back(carte);
+                ++index;
+            }
         }
-        std::cout << "Choisissez une carte à jouer (par indice) : " << std::endl;
-        int choix; // indice de la carte à surcharger
-        std::cin >> choix;
-
-        // Valider que l'indice choisi est valide
-        if (choix < 0 || choix >= carte_jouable.size()) {
-            std::cout << "Indice invalide. Veuillez réessayer." << std::endl;
-            return;
+    } else if (age == AGE::AGE2) {
+        for (auto& carte : p->getCartesAgeII()) {
+            if (carte->estJouable()) {
+                std::cout << index << ": " << carte->getNom() << std::endl;
+                cartesJouables.push_back(carte);
+                ++index;
+            }
         }
-
-        std::cout << "Que voulez-vous faire avec cette carte ? (1) Défausser, (2) Construire, (3) Construire merveille"
-                  << std::endl;
-        int choix2;
-        std::cin >> choix2;
-
-        if (choix2 == 1) {
-            carte_jouable[choix]->defausser_carte(j, choix, age); // a définir
-        } else if (choix2 == 2) {
-            carte_jouable[choix]->jouer_carte(*j); // Construire à définir
-        } else if (choix2 == 3) {
-            Merveille::construire_merveille(j, choix); // Construire la merveille
-        } else {
-            std::cout << "Choix invalide. Veuillez réessayer." << std::endl;
+    } else if (age == AGE::AGE3) {
+        for (auto& carte : p->getCartesAgeIII()) {
+            if (carte->estJouable()) {
+                std::cout << index << ": " << carte->getNom() << std::endl;
+                cartesJouables.push_back(carte);
+                ++index;
+            }
         }
-
-        changement_joueur(j1, j2); // pour rejouer, méthode bool droitDeRejouer dans joueur ?
     }
 
-*/
+    std::cout << "Choisissez une carte à jouer (par indice) : " << std::endl;
+    int choix;
+    std::cin >> choix;
+
+    if (choix < 0 || choix >= cartesJouables.size()) {
+        std::cout << "Indice invalide. Veuillez réessayer." << std::endl;
+        return;
+    }
+
+    std::cout << "Que voulez-vous faire avec cette carte ? (1) Défausser, (2) Construire, (3) Construire merveille" << std::endl;
+    int choix2;
+    std::cin >> choix2;
+/*
+    if (choix2 == 1) {
+        j->defausser_carte(cartesJouables[choix]); // Assuming defausser_carte() is a method in Joueur class
+    } else if (choix2 == 2) {
+        j->construire_carte(cartesJouables[choix]); // Assuming construire_carte() is a method in Joueur class
+    } else if (choix2 == 3) {
+        j->construire_merveille(cartesJouables[choix]); // Assuming construire_merveille() is a method in Joueur class
+    } else {
+        std::cout << "Choix invalide. Veuillez réessayer." << std::endl;
+    }
+
+    changement_joueur(); // Assuming changement_joueur() is a method in Partie class */
+}
+
+void Partie::boucle_partie() {
+    // Boucle pour chaque âge
+    for (int i = 0; i < 3; ++i) {
+        // Définir l'âge actuel
+        age = static_cast<AGE>(i);
+
+        // Afficher les cartes de l'âge actuel
+        plateau->afficherCartes(age);
+
+        // Boucle pour chaque tour de l'âge actuel
+        while (!plateau->end_age(age)) {
+            // Jouer un tour pour chaque joueur
+            for (auto& joueur : {j1, j2}) {
+                jouer_tour(joueur, plateau);
+
+                // Vérifier si le joueur a atteint une victoire militaire ou scientifique
+                /*if (joueur->victoire_militaire() || joueur->victoire_scientifique()) {
+                    // Si oui, annoncer le joueur gagnant et sortir de la boucle de la partie
+                    std::cout << joueur->getNom() << " a gagné la partie par une victoire "
+                              << (joueur->victoire_militaire() ? "militaire" : "scientifique") << "!" << std::endl;
+                    return;
+                }*/
+            }
+        }
+
+        // Calculer les points à la fin de l'âge
+        int points_j1 = calculer_point(*j1);
+        int points_j2 = calculer_point(*j2);
+
+        // Afficher les points de chaque joueur
+        std::cout << "Points de " << j1->getNom() << ": " << points_j1 << std::endl;
+        std::cout << "Points de " << j2->getNom() << ": " << points_j2 << std::endl;
+    }
+
+    // Déterminer le gagnant à la fin de la partie
+    int points_j1 = calculer_point(*j1);
+    int points_j2 = calculer_point(*j2);
+    if (points_j1 > points_j2) {
+        std::cout << j1->getNom() << " a gagné la partie!" << std::endl;
+    } else if (points_j2 > points_j1) {
+        std::cout << j2->getNom() << " a gagné la partie!" << std::endl;
+    } else {
+        std::cout << "La partie est un match nul!" << std::endl;
+    }
 }

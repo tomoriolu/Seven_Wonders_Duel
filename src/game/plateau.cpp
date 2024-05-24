@@ -118,3 +118,15 @@ void Plateau::distribuer_merveille(Joueur* premier_joueur){
     distribuer_set_4_merveilles(set_1_merveille, premier_joueur);
     distribuer_set_4_merveilles(set_2_merveille, premier_joueur->getAdversaire());
 }
+
+bool Plateau::end_age(AGE age) {
+    if (age == AGE::AGE1) {
+        return cartes_age_I.empty();
+    } else if (age == AGE::AGE2) {
+        return cartes_age_II.empty();
+    } else if (age == AGE::AGE3) {
+        return cartes_age_III.empty();
+    } else {
+        return true;
+    }
+}

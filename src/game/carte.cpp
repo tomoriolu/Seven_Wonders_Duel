@@ -123,6 +123,8 @@ Chainage Carte_commerciales::getChainageCout() const {
     return chainage_cout;
 }
 
+void Carte_commerciales::jouer_carte(Joueur joueur_qui_joue_carte) {}
+
 //Accesseurs des differents type de cartes commerciales
 int Carte_commerciales_piece::getPiece() const { return pieces; }
 Ressource* Carte_commerciales_prix::getDiscount() const { return discount; }

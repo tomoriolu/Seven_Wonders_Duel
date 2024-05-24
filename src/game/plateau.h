@@ -33,7 +33,7 @@ public:
     int getPosition() const {
         return position;
     }
-    void Plateau_militaire::test_victoire_militaire(const Plateau_militaire& p) const;
+    void test_victoire_militaire(const Plateau_militaire& p) const;
 };
 
 
@@ -88,4 +88,23 @@ private:
     void distribuer_set_4_merveilles(std::vector<Merveille*> set_a_distribuer, Joueur* joueur_1er_choix);
 public:
     void distribuer_merveille(Joueur* premier_joueur);
+    // Getter for age
+    AGE getAge() const {
+        return age;
+    }
+
+    // Getter cartes_age_I
+    std::vector<Carte*> getCartesAgeI() const {
+        return cartes_age_I;
+    }
+
+    // Getter cartes_age_II
+    std::vector<Carte*> getCartesAgeII() const {
+        return cartes_age_II;
+    }
+
+    // Getter cartes_age_III
+    std::vector<Carte*> getCartesAgeIII() const {
+        return cartes_age_III;
+    }
 };
