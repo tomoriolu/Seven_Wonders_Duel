@@ -52,7 +52,10 @@ void Partie::fin_de_partie(Partie* p){
     // ---- A definir !!! -----
 }
 int Partie::calculer_point(Partie* p){
-    // ---- A definir !!! -----
+    // Joueur 1
+    int total_J1 = plateau->getPlateauMilitaire()->calcul_point_victoire_militaire(j1, j2) + j1->getPointsVictoire() + (j1->getPiece() / 3);
+    // Joueur 2
+    int total_J2 = plateau->getPlateauMilitaire()->calcul_point_victoire_militaire(j1, j2) + j2->getPointsVictoire() + (j2->getPiece() / 3);
     return 0;
 }
 
