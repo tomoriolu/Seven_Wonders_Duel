@@ -49,6 +49,7 @@ public:
     const std::vector<Chainage>& getChainage() const { return chainage; }
     const std::vector<Symbol_Scientifique>& getSymbolScientifique() const { return symbol_scientifique; }
     const std::vector<Merveille*>& getMerveillesConstruites() const { return merveilles_construites; }
+    const std::vector<Merveille*>& getMerveillesPossede() const { return merveilles_possede; }
     const std::vector<Ressource*>& getRessourcesPartielles() const { return ressources_partielles; }
 
     void setPointsVictoire(int p) {pointsVictoire = p;}
@@ -67,6 +68,8 @@ public:
     void ajouterSymbolScientifique(Symbol_Scientifique symbol);
     bool possede_symbole_scientifique(Symbol_Scientifique symbole) const;
     int nbCarteType(Type_Carte type);
-
+    // Permet au joueur qui appelle la methode de choisir un merveille parmi celles qu'il n'a pas 
+    // construite, pour la construire si il a les ressources
+    bool construire_merveille();
 };
 

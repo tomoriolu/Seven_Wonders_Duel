@@ -1,4 +1,5 @@
 #include "joueur.h"
+
 class Exception;
 //-----------------------------------------
 
@@ -130,4 +131,54 @@ void Joueur::ajouter_merveille(Merveille* m){
 
 void Joueur::distribuer_merveille(Merveille* m){
     merveilles_possede.push_back(m);
+}
+
+bool Joueur::construire_merveille(){
+    // Verifier qu'il n'y a pas deja 7 merveilles construites
+    size_t nb_merveille_construite_total = getMerveillesConstruites().size() + getAdversaire()->getMerveillesConstruites().size();
+    if (nb_merveille_construite_total < 7){
+        // Verifier qu'il n'a pas deja construit ses 4 merveilles
+        if(getMerveillesConstruites().size() < 4){
+            // Afficher les merveilles qu'il a pas construit dans la console et lui en faire choisir une 
+
+            std::vector<Merveille*> merveilles_construites_tmp = getMerveillesConstruites();
+            std::vector<Merveille*> merveilles_possede_tmp = getMerveillesPossede();
+            std::vector<Merveille*> merveilles_non_construites;
+
+            // On trie les copies vecteur temporaires pour pouvoir utiliser "set difference"
+            std::sort(merveilles_construites_tmp.begin(), merveilles_construites_tmp.end());
+            std::sort(merveilles_possede_tmp.begin(), merveilles_possede_tmp.end());
+
+            // set difference va comparer les deu vecteurs et ajouter dans le troisième les elements qui different
+            std::set_difference(merveilles_possede_tmp.begin(), merveilles_possede_tmp.end(),
+                merveilles_construites_tmp.begin(), merveilles_construites_tmp.end(),
+                std::inserter(merveilles_non_construites, merveilles_non_construites.end()));
+            
+            // Maintenant qu'on a les merveilles non construite, on les affiches dans la console pour l'utilisateur 
+            for (size_t i = 0; i < merveilles_non_construites.size(); ++i) {
+                std::cout << i + 1 << ". \n" << *merveilles_non_construites[i] << std::endl;
+            }
+
+            // On lui demande d'en choisir une
+            int choix;
+            std::cout << getNom()<<", choisissez une merveille (1-" << merveilles_non_construites.size() <<"): ";
+            std::cin >> choix;
+            while (choix < 1 || choix > merveilles_non_construites.size() ) {
+                std::cout << "Choix invalide. Veuillez choisir une merveille disponible (1-" << merveilles_non_construites.size() <<"): ";
+                std::cin >> choix;
+            }
+            Merveille* merveille_choisie = merveilles_non_construites[choix - 1];
+
+            // Appeler la methode de construction sur la merveille choisis, et on renvoie le resultat de la methode
+            // Si il a bien pu la constuire la verif est a true, sinon false
+            bool verif_construction = merveille_choisie->construireMerveille(this);
+            return verif_construction;
+        } 
+        else{
+            return false;
+        }
+    }
+    else {
+        return false;
+    }
 }
