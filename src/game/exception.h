@@ -7,7 +7,7 @@ mettre les instructions ou peuvent se produire des exceptions dans un bloc try{.
 
 inclure dans le try :
 	if *condition qui declenche une exception si vrai*
-		throw Exception("type d'exception déclenchée");
+		throw Exception("type d'exception dï¿½clenchï¿½e");
 
 
 A la suite du try :
@@ -15,8 +15,8 @@ A la suite du try :
 	catch(Exception e) {
 		cout<<e.get_info()<<"\n";
 		}
-	catch(...) { #gestionnaire d'exception générique
-		cout<<"erreur exception générique"<<"\n";
+	catch(...) { #gestionnaire d'exception gï¿½nï¿½rique
+		cout<<"erreur exception gï¿½nï¿½rique"<<"\n";
 	}
 	*/
 class Exception {
@@ -24,4 +24,4 @@ class Exception {
 public:
 	inline Exception(const string s) : info(s) {}
 	inline const string& get_info() const { return info; }
-}
+};

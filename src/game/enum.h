@@ -45,6 +45,21 @@ enum class Chainage {
     LAMPE
 };
 
+
+//types de cartes 
+enum class Type_Carte {
+    AUCUN,
+    RESSOURCES,
+    RESSOURCES_PRE,
+    RESSOURCES_MAN,
+    MILITAIRE,
+    SCIENTIFIQUE,
+    CIVIL,
+    COMMERCIAL,
+    GUILDE
+};
+
+
 // Couleurs des cartes pour les différentes matières premières ou produits manufacturés
 enum class Couleur {
     AUCUN,
@@ -68,6 +83,9 @@ enum class AGE {
 // -- Chainage -- : 
 
 std::ostream& operator<<(std::ostream& flux, const Chainage& chainage);
+bool operator==(Chainage c1, Chainage c2);
+bool operator!=(Chainage c1, Chainage c2);
+
 
 
 

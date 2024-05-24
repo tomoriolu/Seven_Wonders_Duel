@@ -3,17 +3,16 @@
 #include <vector>
 #include <string>
 #include <iostream>
+#include <algorithm>
 #include "ressources.h"
 #include "carte.h"
 #include "enum.h"
 #include "merveille.h"
 #include "jeton.h"
+#include "exception.h"
 
 // Déclaration avancé
-class Merveille;
-class Carte;
 
-// Déclaration avancé
 class Merveille;
 class Carte;
 
@@ -67,5 +66,7 @@ public:
     bool possede_symbole_scientifique(Symbol_Scientifique symbole) const;
     void ajouter_merveille(Merveille* m);
     void distribuer_merveille(Merveille* m);
+    int nbCarteType(Type_Carte type);
+
 };
 

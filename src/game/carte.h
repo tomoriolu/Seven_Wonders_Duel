@@ -12,6 +12,7 @@ using namespace std;
 class Ressource;
 class Joueur;
 
+//CLASSE MERE : CARTE 
 class Carte {
 public:
 
@@ -30,7 +31,6 @@ public:
     Ressource* getCoutConstruction() const;
     int getCoutPiece() const;
 
-    //Affichage des cartes Eliot
     virtual string details() const {
         stringstream ss;
         if (cout_construction) {
@@ -174,7 +174,6 @@ public:
 
     string details() const override;
 
-
 };
 
 // class Carte_manufacture (Bastien)
@@ -216,7 +215,7 @@ public:
 };
 
 
-//Eliot :
+//class Carte_Scientifique
 
 class Carte_scientifique : public Carte {
 private:
@@ -253,9 +252,9 @@ public:
 
 };
 
-//Eliot
+//class mere Carte_commerciales --> classes filles piece/prix/ressource/bonus
 class Carte_commerciales : public Carte {
-private:
+protected:
     int points_victoire;
     Chainage chainage_offert;
     Chainage chainage_cout;
@@ -286,7 +285,7 @@ public:
 
 
 class Carte_commerciales_piece : public Carte_commerciales {
-protected:
+private:
     int pieces;
 public:     
     Carte_commerciales_piece(string n, int piece_offertes, Chainage offert, Chainage cout, int piece = 0, int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0) :
@@ -302,7 +301,7 @@ public:
 
 
 class Carte_commerciales_prix : public Carte_commerciales {
-protected:
+private:
     Ressource* discount;
 public:
     Carte_commerciales_prix(string n,Ressource* ressource_discount, Chainage offert, Chainage cout, int piece, int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0) :
@@ -318,7 +317,7 @@ public:
 
 
 class Carte_commerciales_ressources : public Carte_commerciales {
-protected:
+private:
     Ressource* ressource;
 public:
     Carte_commerciales_ressources(string n, Ressource* ressource_offertes, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire=0) :
@@ -333,16 +332,27 @@ public:
 
 
 class Carte_commerciales_bonus : public Carte_commerciales {
-protected:
-    //type de carte : commerciale, metiere premiere, manufacturée, militaire ou merveille
+private:
+    Type_Carte type;
 public:
-    Carte_commerciales_bonus(string n,int tmp/*type de carte*/, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire) :
-        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout)
-        /*txpe de carte actualisé*/{}
+    Carte_commerciales_bonus(string n,Type_Carte t, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire) :
+        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout),
+        type(t){}
 
     void jouer_carte(Joueur joueur_qui_joue_carte) override;
-
-    //getter pour le type de carte
-    //methode pour calculer le nombre de piece que ca donne
+    Type_Carte getType()const;
 };
 
+
+
+class Carte_guilde:public Carte{
+private:
+    Type_Carte type;
+public:
+    Carte_guilde(string n, Type_Carte t,int piece, int bois, int fer, int argile, int verre, int papyrus) :
+        Carte(n, piece, bois, fer, argile, verre, papyrus),
+        type(t){}
+
+    void jouer_carte(Joueur joueur_qui_joue_carte) override;
+    Type_Carte getType()const;
+};

@@ -1,4 +1,5 @@
 #include "joueur.h"
+class Exception;
 //-----------------------------------------
 
 Joueur::Joueur(int id, string n) : id_joueur(id), nom(n), pointsVictoire(0), ressource(new Ressource()), piece(0), adversaire(nullptr) {
@@ -46,7 +47,16 @@ void Joueur::ajouter_jeton_progres(Jeton_Progres* jeton) {
 }
 
 void Joueur::retirer_carte(Carte* c) {
-    // ----- A définir !!! -----
+    auto it = std::find(cartes.begin(), cartes.end(), c);
+    if (it != getCartes().end())
+    {
+        cartes.erase(it);
+    }
+    else
+    {
+        throw Exception("carte pas dans la main du joueur");
+    }
+        
 }
 
 void Joueur::ajouterChainage(Chainage c) {
@@ -60,6 +70,58 @@ bool Joueur::possede_symbole_scientifique(Symbol_Scientifique symbole) const {
         }
     }
     return false;
+}
+
+
+int Joueur::nbCarteType(Type_Carte type) {
+    int count = 0;
+    for (Carte* carte : cartes) {
+        switch (type) {
+        case Type_Carte::MILITAIRE:
+            if (dynamic_cast<Carte_militaire*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+        case Type_Carte::SCIENTIFIQUE:
+            if (dynamic_cast<Carte_scientifique*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+        case Type_Carte::CIVIL:
+            if (dynamic_cast<Carte_civil*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+        case Type_Carte::COMMERCIAL:
+            if (dynamic_cast<Carte_commerciales*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+        case Type_Carte::RESSOURCES_MAN:
+            if (dynamic_cast<Carte_manufacture*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+        case Type_Carte::RESSOURCES_PRE:
+            if (dynamic_cast<Carte_matiere_premiere*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+        case Type_Carte::RESSOURCES:
+            if (dynamic_cast<Carte_matiere_premiere*>(carte) != nullptr||dynamic_cast<Carte_manufacture*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+
+        case Type_Carte::GUILDE:
+            if (dynamic_cast<Carte_guilde*>(carte) != nullptr) {
+                count++;
+            }
+            break;
+        
+        }
+    }
+    return count;
 }
 
 void Joueur::ajouter_merveille(Merveille* m){
