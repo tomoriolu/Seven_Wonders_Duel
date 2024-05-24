@@ -75,7 +75,7 @@ public :
     Ressource* getCout() const { return cout_construction; }
     Bonus_merveille* getBonus() const { return bonus; }
     // Renvoie True si il a pu construire la merveille sinon False
-    void construireMerveille(Joueur* j );
+    bool construireMerveille(Joueur* j );
 
 };
 
