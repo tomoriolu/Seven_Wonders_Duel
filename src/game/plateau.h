@@ -26,12 +26,12 @@ public:
         else if (position < -9) position = -9;
     }
 
-    // Calcule les points de victoire militaire en fin de partie
-    int calcul_point_victoire_militaire(Joueur* j1, Joueur* j2);
+    
     // Accesseur pour obtenir la position actuelle du pion
     int getPosition() const {
         return position;
     }
+    void Plateau_militaire::test_victoire_militaire(const Plateau_militaire& p) const;
 };
 
 
@@ -43,7 +43,7 @@ private:
     std::vector<Carte*> defausse;
     int nb_carte_en_jeu{};
 
-    Plateau_militaire* plateau_militaire{};
+    Plateau_militaire* plateau_militaire;
     std::vector<Jeton_Progres*> jeton_prog_total;
     std::vector<Jeton_Progres*> jeton_prog_en_jeu;
     std::vector<Jeton_Progres*> jeton_prog_defausse;
