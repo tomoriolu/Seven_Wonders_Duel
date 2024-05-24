@@ -53,6 +53,8 @@ public:
 
     void setPointsVictoire(int p) {pointsVictoire = p;}
     void setPiece(int p) {piece = p;}
+    void ajouter_merveille(Merveille* m);
+    void distribuer_merveille(Merveille* m);
     
     // Méthodes
     void ajouter_points_victoires(int points);
@@ -64,8 +66,6 @@ public:
     void ajouter_piece(int prix) { piece += prix; };
     void ajouterSymbolScientifique(Symbol_Scientifique symbol);
     bool possede_symbole_scientifique(Symbol_Scientifique symbole) const;
-    void ajouter_merveille(Merveille* m);
-    void distribuer_merveille(Merveille* m);
     int nbCarteType(Type_Carte type);
 
 };
