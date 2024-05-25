@@ -59,6 +59,18 @@ enum class AGE {
     AGE3
 };
 
+//types de cartes
+enum class Type_Carte {
+    AUCUN,
+    RESSOURCES,
+    RESSOURCES_PRE,
+    RESSOURCES_MAN,
+    MILITAIRE,
+    SCIENTIFIQUE,
+    CIVIL,
+    COMMERCIAL,
+    GUILDE
+};
 
 
 // Bastien : je l'ai fais pour les test mais, est-ce vraiment necessaire de pouvoir les afficher dans cout ? Pour l'affichage j'ai du les utiliser
