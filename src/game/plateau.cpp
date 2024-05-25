@@ -29,6 +29,12 @@ void Plateau::initialiserMerveilles(){
     liste_merveilles = initialiserMerveillesData();
 }
 
+Plateau::Plateau() {
+    initialiserCartes();
+    initialiserMerveilles();
+    age = AGE::AGE1;
+}
+
 void Plateau::afficherCartes(AGE age) const {
     const std::vector<Carte*>* cartes = nullptr;
     if (age == AGE::AGE1) {
@@ -49,11 +55,24 @@ void Plateau::afficherCartes(AGE age) const {
 }
 
 
-
-Plateau::Plateau() {
-    initialiserCartes();
-    initialiserMerveilles();
-    age = AGE::AGE1;
+void Plateau::retirer_jeton_defausse(Jeton_Progres* j){
+    auto it = std::find(jeton_prog_defausse.begin(), jeton_prog_defausse.end(), j);
+    if (it != jeton_prog_defausse.end()){
+        jeton_prog_defausse.erase(it);
+    }
+    else{
+        throw Exception("Le jeton a retirer de la defausse n'est pas dans la defausse");
+    }
+}
+    
+void Plateau::retirer_carte_defausse(Carte* c){   
+    auto it = std::find(defausse.begin(), defausse.end(), c);
+    if (it != defausse.end()){
+        defausse.erase(it);
+    }
+    else{
+        throw Exception("La carte a retirer de la defausse n'est pas dans la defausse");
+    }
 }
 
 void Plateau::distribuer_set_4_merveilles(std::vector<Merveille*> set_a_distribuer, Joueur* joueur_1er_choix){

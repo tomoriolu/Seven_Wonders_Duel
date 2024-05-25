@@ -79,22 +79,21 @@ public:
 
     
 // Methodes
-    // ----- Méthode à définir !!! -----
-    void retirer_jeton_defausse(Jeton_Progres* j) {}
-    // ----- Méthode à définir !!! -----
-    void retirer_carte_defausse(Carte* c) {}
-
-    bool end_age(AGE age); //Renvoie true quand l'age x est finit (plus de carte dans le vecteur cartes_age_x)
-
     // Méthode pour afficher les cartes d'un âge
     void afficherCartes(AGE age) const;
-    // Accesseurs ----- Methode à definir -----
-    // std::vector<Jeton_Progres*> getJetonsProgresdefausse() const {return jeton_prog_defausse; }
-    // Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; } 
+
+    // ----- Méthode à définir !!! -----
+    void retirer_jeton_defausse(Jeton_Progres* j);
+    // ----- Méthode à définir !!! -----
+    void retirer_carte_defausse(Carte* c);
+
 private:
     void distribuer_set_4_merveilles(std::vector<Merveille*> set_a_distribuer, Joueur* joueur_1er_choix);
 public:
     void distribuer_merveille(Joueur* premier_joueur);
+    
+    bool end_age(AGE age); //Renvoie true quand l'age x est finit (plus de carte dans le vecteur cartes_age_x)
+
     // Getter for age
     AGE getAge() const {
         return age;
