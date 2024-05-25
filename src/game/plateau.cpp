@@ -25,6 +25,10 @@ void Plateau::initialiserCartes() {
     cartes_age_III = initialiserCartesAgeIII();
 }
 
+void Plateau::initialiserMerveilles(){
+    liste_merveilles = initialiserMerveillesData();
+}
+
 void Plateau::afficherCartes(AGE age) const {
     const std::vector<Carte*>* cartes = nullptr;
     if (age == AGE::AGE1) {
@@ -48,6 +52,7 @@ void Plateau::afficherCartes(AGE age) const {
 
 Plateau::Plateau() {
     initialiserCartes();
+    initialiserMerveilles();
     age = AGE::AGE1;
 }
 

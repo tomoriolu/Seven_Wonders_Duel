@@ -10,11 +10,14 @@
 
 #include <vector>
 #include "Carte.h"
+#include "merveille.h"
 
 // Déclaration des fonctions pour initialiser les cartes de chaque âge
 std::vector<Carte*> initialiserCartesAgeI();
 std::vector<Carte*> initialiserCartesAgeII();
 std::vector<Carte*> initialiserCartesAgeIII();
+
+std::vector<Merveille*> initialiserMerveillesData();
 
 #endif // CARTES_DATA_H
 

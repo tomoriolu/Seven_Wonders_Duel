@@ -152,6 +152,37 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
     if (offre_jeton == true){
         offre_jeton_progres(j);
     }
+
+    // Permet de rejouer le tour
+    if (rejouer_tour == true){
+        // ----- A FAIRE : Comment permettre au joueur de rejouer ?? -----
+    }
+
+    // Permet au joueur de choisir une carte de la defausse et de la construire
+    if (choisis_defausse == true) {
+        std::vector<Carte*> defausse = Partie::getInstance().getPlateau()->getDefausse();
+        std::cout << "Cartes disponibles dans la defausse : " << std::endl;
+        for (size_t i = 0; i < defausse.size(); ++i) {
+            std::cout << i + 1 << ". \n" << *defausse[i] << std::endl;
+        }
+
+        // Choi d'une des carte de la defausse
+        int choix;
+        std::cout << j->getNom()<<", choisissez une des cartes ci-dessus (1-"<< defausse.size() <<"): ";
+        std::cin >> choix;
+        while (choix < 1 || choix > 4 ) {
+            std::cout << "Choix invalide. Veuillez choisir une carte disponible (1-"<< defausse.size() <<"): ";
+            std::cin >> choix;
+        }
+        // On ajoute la carte au joueur sans regarder son cout
+        // Pour ce faire on lui ajoute 10 de chaques ressources pour qu'il puisse la construire puis on lui enleve
+        Carte* carte_choisie = defausse[choix - 1];
+        Ressource* permet_acheter = new Ressource(10, 10, 10, 10, 10);
+        j->getRessources()->ajouterRessources(*permet_acheter);
+        carte_choisie->jouer_carte(*j);
+        j->getRessources()->retirerRessources(*permet_acheter);
+        delete permet_acheter;
+    }
 }
 
 Merveille::~Merveille(){

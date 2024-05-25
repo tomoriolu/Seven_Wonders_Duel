@@ -59,13 +59,15 @@ private:
 
     // Méthode pour initialiser les cartes
     void initialiserCartes();
+    // Methode pour initialiser les merveilles
+    void initialiserMerveilles();
 
 public:
     // ----- Constructeur et destructeur à définir !!! -----
     Plateau();
     ~Plateau() = default;
-    Plateau(const Plateau &p);
-    Plateau &operator=(const Plateau &p);
+    Plateau(const Plateau &p) = delete;
+    Plateau &operator=(const Plateau &p) = default;
     struct disposition { // comment on pourrait l'organiser ? 3 dispositions en fonction de l'AGE ? if (age == 1) disposition[1];
         std::vector<Carte*> cartes;
         int nb_carte;
@@ -73,10 +75,15 @@ public:
 // Accesseurs
     std::vector<Jeton_Progres*> getJetonsProgresdefausse() const {return jeton_prog_defausse; }
     Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; }
+    std::vector<Carte*> getDefausse() const { return defausse; }
+
     
 // Methodes
     // ----- Méthode à définir !!! -----
     void retirer_jeton_defausse(Jeton_Progres* j) {}
+    // ----- Méthode à définir !!! -----
+    void retirer_carte_defausse(Carte* c) {}
+
     bool end_age(AGE age); //Renvoie true quand l'age x est finit (plus de carte dans le vecteur cartes_age_x)
 
     // Méthode pour afficher les cartes d'un âge

@@ -246,3 +246,56 @@ std::vector<Carte*> initialiserCartesAgeIII() {
 
     return cartes;
 }
+
+std::vector<Merveille*> initialiserMerveillesData(){
+    std::vector<Merveille*> listeMerveilles;
+    listeMerveilles.push_back(new Merveille("Le Circus Maximus",
+     new Ressource(1, 2, 0, 1, 0),
+      new Bonus_merveille(nullptr, 0, 0, 3, Couleur::GRIS, false, 1, false)));
+
+    listeMerveilles.push_back(new Merveille("Le Colosse",
+     new Ressource(0, 0, 3, 1, 0),
+      new Bonus_merveille(nullptr, 0, 0, 3, Couleur::AUCUN, false, 2, false)));
+
+    listeMerveilles.push_back(new Merveille("Le Grand Phare",
+     new Ressource(1, 1, 0, 0, 2),
+      new Bonus_merveille(new Ressource(1, 1, 1), 0, 0, 4, Couleur::AUCUN, false, 0, false)));
+
+    listeMerveilles.push_back(new Merveille("Les Jardins Suspendus",
+     new Ressource(2, 0, 0, 1, 1),
+      new Bonus_merveille(nullptr, 6, 0, 3, Couleur::AUCUN, false, 0, true)));
+
+    listeMerveilles.push_back(new Merveille("La Grande Bibliotheque",
+     new Ressource(3, 0, 0, 1, 1),
+      new Bonus_merveille(nullptr, 0, 0, 4, Couleur::AUCUN, true, 0, false)));
+
+    listeMerveilles.push_back(new Merveille("Le Mausolée",
+     new Ressource(0, 0, 2, 2, 1),
+      new Bonus_merveille(nullptr, 0, 0, 2, Couleur::AUCUN, false, 0, false, true)));
+
+    listeMerveilles.push_back(new Merveille("Le Pirée",
+     new Ressource(2, 1, 1, 0, 0),
+      new Bonus_merveille(new Ressource(0,0,0,1,1), 0, 0, 2, Couleur::AUCUN, false, 0, true, false)));
+
+    listeMerveilles.push_back(new Merveille("Les pyramides",
+     new Ressource(0, 3, 0, 0, 1),
+      new Bonus_merveille(nullptr, 0, 0, 9, Couleur::AUCUN, false, 0)));
+
+    listeMerveilles.push_back(new Merveille("Le Sphinx",
+     new Ressource(0, 1, 1, 2, 0),
+      new Bonus_merveille(nullptr, 0, 0, 6, Couleur::AUCUN, false, 0, true)));
+
+    listeMerveilles.push_back(new Merveille("La Statue de Zeus",
+     new Ressource(1, 1, 1, 0, 2),
+      new Bonus_merveille(nullptr, 0, 0, 3, Couleur::MARRON, false, 1)));
+
+    listeMerveilles.push_back(new Merveille("Le Temple d'Artemis",
+     new Ressource(1, 1, 0, 1, 1),
+      new Bonus_merveille(nullptr, 12, 0, 0, Couleur::AUCUN, false, 0, true)));
+
+    listeMerveilles.push_back(new Merveille("La Via Apia",
+     new Ressource(0, 2, 2, 0, 1),
+      new Bonus_merveille(nullptr, 3, 3, 3, Couleur::AUCUN, false, 0, true)));
+    
+    return listeMerveilles;
+}

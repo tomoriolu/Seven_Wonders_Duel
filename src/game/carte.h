@@ -67,6 +67,7 @@ public:
     bool estJouable() const;
 
 
+    virtual void jouer_carte(Joueur joueur_qui_joue_carte) = 0;
 protected:
     std::string nom;
     Ressource* cout_construction;
@@ -78,7 +79,6 @@ protected:
 
 
     // Méthode jouer_carte virtuel pure il faudra surcharger cette méthode dans les classes dérivées
-    virtual void jouer_carte(Joueur joueur_qui_joue_carte) = 0;
     bool peut_construire(Joueur joueur_qui_joue_carte);
     int cout(Joueur joueur_qui_joue_carte);
 
