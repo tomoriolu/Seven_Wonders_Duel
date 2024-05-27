@@ -102,11 +102,7 @@ void Plateau::distribuer_set_4_merveilles(std::vector<Merveille*> set_a_distribu
             merveille_choisie = merveille;
         }
     }
-
     joueur_1er_choix->distribuer_merveille(merveille_choisie);
-    for (Merveille* m : joueur_1er_choix->getMerveillesPossede()){
-        std::cout<< *m << std::endl;
-    }
 }
 
 void Plateau::distribuer_merveille(Joueur* premier_joueur){
@@ -119,10 +115,10 @@ void Plateau::distribuer_merveille(Joueur* premier_joueur){
     std::vector<Merveille*> set_1_merveille;
     std::vector<Merveille*> set_2_merveille;
     // On vérif que la liste est assez grande
-    if (liste_merveilles.size() >= 8) {
+    if (merveille_a_distribuer.size() >= 8) {
         // On split la liste en 2 set de 4 merveilles
-        set_1_merveille.assign(liste_merveilles.begin(), liste_merveilles.begin() + 4);
-        set_2_merveille.assign(liste_merveilles.begin() + 4, liste_merveilles.begin() + 8);
+        set_1_merveille.assign(merveille_a_distribuer.begin(), merveille_a_distribuer.begin() + 4);
+        set_2_merveille.assign(merveille_a_distribuer.begin() + 4, merveille_a_distribuer.begin() + 8);
     } else {
         // Peut etre utiliser les exeptions ?
         std::cerr << "Erreur : liste_merveilles doit contenir au moins 8 éléments." << std::endl;
