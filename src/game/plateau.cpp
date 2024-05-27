@@ -128,7 +128,7 @@ void Plateau::distribuer_merveille(Joueur* premier_joueur){
         std::cerr << "Erreur : liste_merveilles doit contenir au moins 8 éléments." << std::endl;
     }
     distribuer_set_4_merveilles(set_1_merveille, premier_joueur);
-    distribuer_set_4_merveilles(set_2_merveille, premier_joueur->getAdversaire());
+    //distribuer_set_4_merveilles(set_2_merveille, premier_joueur->getAdversaire());
 }
 
 bool Plateau::end_age(AGE age) {
