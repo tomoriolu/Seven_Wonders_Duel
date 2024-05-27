@@ -166,6 +166,7 @@ void Partie::jouer_tour(Joueur* j, Plateau* p) {
 void Partie::boucle_partie() {
     // Distribuer Merveille
     j1->setAdversaire(j2);
+    j2->setAdversaire(j1);
     actuel = j1;
 
     plateau->distribuer_merveille(actuel);
