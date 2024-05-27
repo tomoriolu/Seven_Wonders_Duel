@@ -72,5 +72,7 @@ public:
     // Permet au joueur qui appelle la methode de choisir un merveille parmi celles qu'il n'a pas 
     // construite, pour la construire si il a les ressources
     bool construire_merveille();
+    std::vector<Merveille*> getPlayableWonders();
+
 };
 

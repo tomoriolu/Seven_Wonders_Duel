@@ -104,15 +104,17 @@ void Partie::changement_joueur(Joueur* j1, Joueur* j2) {
     */
 }
 
-void Partie::jouer_tour(Joueur* j, Plateau* p) {
-    AGE age = p->getAge(); // Assuming getAge() is a method in Plateau class
-    p->afficherCartes(age); // Display playable cards
+
+
+void Partie::jouer_tour(Joueur* j) {
+    AGE age = plateau->getAge(); // Assuming getAge() is a method in Plateau class
+    plateau->afficherCartes(age); // Display playable cards
 
     std::cout << "Cartes jouables :" << std::endl;
     int index = 0;
     std::vector<Carte*> cartesJouables;
     if (age == AGE::AGE1) {
-        for (auto& carte : p->getCartesAgeI()) {
+        for (auto& carte : plateau->getCartesAgeI()) {
             if (carte->estJouable()) {
                 std::cout << index << ": " << carte->getNom() << std::endl;
                 cartesJouables.push_back(carte);
@@ -120,7 +122,7 @@ void Partie::jouer_tour(Joueur* j, Plateau* p) {
             }
         }
     } else if (age == AGE::AGE2) {
-        for (auto& carte : p->getCartesAgeII()) {
+        for (auto& carte : plateau->getCartesAgeII()) {
             if (carte->estJouable()) {
                 std::cout << index << ": " << carte->getNom() << std::endl;
                 cartesJouables.push_back(carte);
@@ -128,13 +130,23 @@ void Partie::jouer_tour(Joueur* j, Plateau* p) {
             }
         }
     } else if (age == AGE::AGE3) {
-        for (auto& carte : p->getCartesAgeIII()) {
+        for (auto& carte : plateau->getCartesAgeIII()) {
             if (carte->estJouable()) {
                 std::cout << index << ": " << carte->getNom() << std::endl;
                 cartesJouables.push_back(carte);
                 ++index;
             }
         }
+    }
+
+    std::cout << "Player 1's playable wonders:\n";
+    for (auto& wonder : j1->getPlayableWonders()) {
+        std::cout << wonder->getNom() << "\n";
+    }
+
+    std::cout << "Player 2's playable wonders:\n";
+    for (auto& wonder : j2->getPlayableWonders()) {
+        std::cout << wonder->getNom() << "\n";
     }
 
     std::cout << "Choisissez une carte à jouer (par indice) : " << std::endl;
@@ -165,6 +177,7 @@ void Partie::jouer_tour(Joueur* j, Plateau* p) {
 
 void Partie::boucle_partie() {
     // Distribuer Merveille
+    //Faire une méthode assignation adversaire dans partie pour éviter de le faire dans le main
     j1->setAdversaire(j2);
     j2->setAdversaire(j1);
     actuel = j1;
@@ -182,7 +195,7 @@ void Partie::boucle_partie() {
         while (!plateau->end_age(age)) {
             // Jouer un tour pour chaque joueur
             for (auto& joueur : {j1, j2}) {
-                jouer_tour(joueur, plateau);
+                jouer_tour(joueur);
 
                 //  Vérifier si le joueur a atteint une victoire militaire ou scientifique
                 /*if (joueur->victoire_militaire() || joueur->victoire_scientifique()) {
