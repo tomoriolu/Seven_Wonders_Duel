@@ -182,3 +182,8 @@ bool Joueur::construire_merveille(){
         return false;
     }
 }
+
+//Set Adversaire
+void Joueur::setAdversaire(Joueur* adv) {
+    adversaire = adv;
+}

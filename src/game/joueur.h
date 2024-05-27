@@ -56,6 +56,7 @@ public:
     void setPiece(int p) {piece = p;}
     void ajouter_merveille(Merveille* m);
     void distribuer_merveille(Merveille* m);
+    void setAdversaire(Joueur* adv);
     
     // Méthodes
     void ajouter_points_victoires(int points);

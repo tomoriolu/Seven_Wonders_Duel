@@ -149,21 +149,26 @@ void Partie::jouer_tour(Joueur* j, Plateau* p) {
     std::cout << "Que voulez-vous faire avec cette carte ? (1) Défausser, (2) Construire, (3) Construire merveille" << std::endl;
     int choix2;
     std::cin >> choix2;
-/*
+
     if (choix2 == 1) {
-        j->defausser_carte(cartesJouables[choix]); // Assuming defausser_carte() is a method in Joueur class
+        //j->defausser_carte(cartesJouables[choix]); // Assuming defausser_carte() is a method in Joueur class
     } else if (choix2 == 2) {
-        j->construire_carte(cartesJouables[choix]); // Assuming construire_carte() is a method in Joueur class
+        cartesJouables[choix]->jouer_carte(*actuel); // Assuming construire_carte() is a method in Joueur class
     } else if (choix2 == 3) {
-        j->construire_merveille(cartesJouables[choix]); // Assuming construire_merveille() is a method in Joueur class
+        j->construire_merveille(); // Assuming construire_merveille() is a method in Joueur class
     } else {
         std::cout << "Choix invalide. Veuillez réessayer." << std::endl;
     }
 
-    changement_joueur(); // Assuming changement_joueur() is a method in Partie class */
+    //changement_joueur(); // Assuming changement_joueur() is a method in Partie class */
 }
 
 void Partie::boucle_partie() {
+    // Distribuer Merveille
+    j1->setAdversaire(j2);
+    actuel = j1;
+
+    plateau->distribuer_merveille(actuel);
     // Boucle pour chaque âge
     for (int i = 0; i < 3; ++i) {
         // Définir l'âge actuel
@@ -178,7 +183,7 @@ void Partie::boucle_partie() {
             for (auto& joueur : {j1, j2}) {
                 jouer_tour(joueur, plateau);
 
-                // Vérifier si le joueur a atteint une victoire militaire ou scientifique
+                //  Vérifier si le joueur a atteint une victoire militaire ou scientifique
                 /*if (joueur->victoire_militaire() || joueur->victoire_scientifique()) {
                     // Si oui, annoncer le joueur gagnant et sortir de la boucle de la partie
                     std::cout << joueur->getNom() << " a gagné la partie par une victoire "
