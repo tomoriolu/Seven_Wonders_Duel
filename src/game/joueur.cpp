@@ -187,3 +187,17 @@ bool Joueur::construire_merveille(){
 void Joueur::setAdversaire(Joueur* adv) {
     adversaire = adv;
 }
+
+std::vector<Merveille*> Joueur::getPlayableWonders() {
+    std::vector<Merveille*> playableWonders;
+    std::vector<Merveille*> allWonders = this->getMerveillesPossede();
+    std::vector<Merveille*> builtWonders = this->getMerveillesConstruites();
+
+    for (auto& wonder : allWonders) {
+        if (std::find(builtWonders.begin(), builtWonders.end(), wonder) == builtWonders.end()) {
+            playableWonders.push_back(wonder);
+        }
+    }
+
+    return playableWonders;
+}
