@@ -114,4 +114,7 @@ public:
     std::vector<Carte*> getCartesAgeIII() const {
         return cartes_age_III;
     }
+
+    void retirer_carte(AGE age, Carte* carte);
+
 };

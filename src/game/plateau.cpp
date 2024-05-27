@@ -138,3 +138,14 @@ bool Plateau::end_age(AGE age) {
         return true;
     }
 }
+
+void Plateau::retirer_carte(AGE age, Carte *carte) {
+    if (age == AGE::AGE1) {
+        cartes_age_I.erase(std::remove(cartes_age_I.begin(), cartes_age_I.end(), carte), cartes_age_I.end());
+    } else if (age == AGE::AGE2) {
+        cartes_age_II.erase(std::remove(cartes_age_II.begin(), cartes_age_II.end(), carte), cartes_age_II.end());
+    } else if (age == AGE::AGE3) {
+        cartes_age_III.erase(std::remove(cartes_age_III.begin(), cartes_age_III.end(), carte), cartes_age_III.end());
+    }
+
+}

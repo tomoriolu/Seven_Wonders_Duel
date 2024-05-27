@@ -108,7 +108,7 @@ void Partie::changement_joueur(Joueur* j1, Joueur* j2) {
 
 void Partie::jouer_tour(Joueur* j) {
     AGE age = plateau->getAge(); // Assuming getAge() is a method in Plateau class
-    plateau->afficherCartes(age); // Display playable cards
+    //plateau->afficherCartes(age); // Display playable cards
 
     std::cout << "Cartes jouables :" << std::endl;
     int index = 0;
@@ -139,14 +139,18 @@ void Partie::jouer_tour(Joueur* j) {
         }
     }
 
-    std::cout << "Player 1's playable wonders:\n";
+    int i=0;
+    std::cout << "Joueur 1, merveilles jouables:\n";
     for (auto& wonder : j1->getPlayableWonders()) {
-        std::cout << wonder->getNom() << "\n";
+        std::cout <<i<<": "<< wonder->getNom() << "\n";
+        ++i;
     }
 
-    std::cout << "Player 2's playable wonders:\n";
+    std::cout << "Joueur 2, merveilles jouables:\n";
+    i=0;
     for (auto& wonder : j2->getPlayableWonders()) {
-        std::cout << wonder->getNom() << "\n";
+        std::cout <<i<<": "<< wonder->getNom() << "\n";
+        ++i;
     }
 
     std::cout << "Choisissez une carte à jouer (par indice) : " << std::endl;
@@ -167,7 +171,15 @@ void Partie::jouer_tour(Joueur* j) {
     } else if (choix2 == 2) {
         cartesJouables[choix]->jouer_carte(*actuel); // Assuming construire_carte() is a method in Joueur class
     } else if (choix2 == 3) {
-        j->construire_merveille(); // Assuming construire_merveille() is a method in Joueur class
+        bool test = actuel->construire_merveille(); // Assuming construire_merveille() is a method in Joueur class
+        if(!test){
+            //On retire la carte des cartes jouables
+            cout << "Merveille construite" << endl;
+
+            //On retire la carte du plateau, elle ne sera plus jamais jouable (c'est plus simple comme ça) et on dit qu'elle est detenu
+            cartesJouables[choix]->setDetenu(true);
+            plateau->retirer_carte(age, cartesJouables[choix]);
+        }
     } else {
         std::cout << "Choix invalide. Veuillez réessayer." << std::endl;
     }

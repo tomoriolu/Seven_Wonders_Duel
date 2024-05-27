@@ -198,6 +198,7 @@ bool Merveille::construireMerveille(Joueur* j){
         return true;
     }
     else{
+        std::cout << "Vous n'avez pas assez de piece pour construire cette merveille" << std::endl<< std::endl;
         return false;
     }
 
