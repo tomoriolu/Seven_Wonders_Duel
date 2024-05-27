@@ -97,9 +97,16 @@ void Plateau::distribuer_set_4_merveilles(std::vector<Merveille*> set_a_distribu
     }
 
     // on donne la derniere merveille au premier joueur
-    auto it = std::find(set_a_distribuer.begin(), set_a_distribuer.end(), nullptr);
-    merveille_choisie = *it;
+    for (Merveille* merveille : set_a_distribuer) {
+        if (merveille) {
+            merveille_choisie = merveille;
+        }
+    }
+
     joueur_1er_choix->distribuer_merveille(merveille_choisie);
+    for (Merveille* m : joueur_1er_choix->getMerveillesPossede()){
+        std::cout<< *m << std::endl;
+    }
 }
 
 void Plateau::distribuer_merveille(Joueur* premier_joueur){
@@ -121,7 +128,7 @@ void Plateau::distribuer_merveille(Joueur* premier_joueur){
         std::cerr << "Erreur : liste_merveilles doit contenir au moins 8 éléments." << std::endl;
     }
     distribuer_set_4_merveilles(set_1_merveille, premier_joueur);
-    //distribuer_set_4_merveilles(set_2_merveille, premier_joueur->getAdversaire());
+    distribuer_set_4_merveilles(set_2_merveille, premier_joueur->getAdversaire());
 }
 
 bool Plateau::end_age(AGE age) {
