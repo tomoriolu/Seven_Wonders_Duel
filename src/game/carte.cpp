@@ -27,12 +27,18 @@ Carte::~Carte() {
     delete cout_construction; //Pas sur pour le & dans le delete // effctivement, pas besoin 
 }
 
+//Setters
+void Carte::setDetenu(bool estDetenu) {
+    this->detenu = estDetenu;
+}
+
 // Accesseurs
 std::string Carte::getNom() const { return nom; }
 Ressource* Carte::getCoutConstruction() const {
     return cout_construction; // Retourne un pointeur vers Ressource
 }
 int Carte::getCoutPiece() const { return cout_piece; }
+
 
 //methode verification du cout de construction
 //les return sont temporaire il faut finir cout_construction
@@ -283,7 +289,13 @@ bool Carte::estCachee() const {
 
 // Méthode pour vérifier si une carte est jouable
 bool Carte::estJouable() const {
-    return fils.empty(); //Renvoie true si le vecteur fils est vide
+    //On test si ses fils sont detenu, si les deux sont detenu alors la carte est jouable
+    for (Carte* carte : fils) {
+        if (!carte->detenu) {
+            return false;
+        }
+    }
+    return true;
 }
 
 

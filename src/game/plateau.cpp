@@ -116,8 +116,11 @@ void Plateau::distribuer_set_4_merveilles(std::vector<Merveille*> set_a_distribu
     }
 
     // on donne la derniere merveille au premier joueur
-    auto it = std::find(set_a_distribuer.begin(), set_a_distribuer.end(), nullptr);
-    merveille_choisie = *it;
+    for (Merveille* merveille : set_a_distribuer) {
+        if (merveille) {
+            merveille_choisie = merveille;
+        }
+    }
     joueur_1er_choix->distribuer_merveille(merveille_choisie);
 }
 
@@ -131,16 +134,16 @@ void Plateau::distribuer_merveille(Joueur* premier_joueur){
     std::vector<Merveille*> set_1_merveille;
     std::vector<Merveille*> set_2_merveille;
     // On vérif que la liste est assez grande
-    if (liste_merveilles.size() >= 8) {
+    if (merveille_a_distribuer.size() >= 8) {
         // On split la liste en 2 set de 4 merveilles
-        set_1_merveille.assign(liste_merveilles.begin(), liste_merveilles.begin() + 4);
-        set_2_merveille.assign(liste_merveilles.begin() + 4, liste_merveilles.begin() + 8);
+        set_1_merveille.assign(merveille_a_distribuer.begin(), merveille_a_distribuer.begin() + 4);
+        set_2_merveille.assign(merveille_a_distribuer.begin() + 4, merveille_a_distribuer.begin() + 8);
     } else {
         // Peut etre utiliser les exeptions ?
         std::cerr << "Erreur : liste_merveilles doit contenir au moins 8 éléments." << std::endl;
     }
     distribuer_set_4_merveilles(set_1_merveille, premier_joueur);
-    distribuer_set_4_merveilles(set_2_merveille, premier_joueur->getAdversaire());
+    //distribuer_set_4_merveilles(set_2_merveille, premier_joueur->getAdversaire());
 }
 
 bool Plateau::end_age(AGE age) {
@@ -153,4 +156,15 @@ bool Plateau::end_age(AGE age) {
     } else {
         return true;
     }
+}
+
+void Plateau::retirer_carte(AGE age, Carte *carte) {
+    if (age == AGE::AGE1) {
+        cartes_age_I.erase(std::remove(cartes_age_I.begin(), cartes_age_I.end(), carte), cartes_age_I.end());
+    } else if (age == AGE::AGE2) {
+        cartes_age_II.erase(std::remove(cartes_age_II.begin(), cartes_age_II.end(), carte), cartes_age_II.end());
+    } else if (age == AGE::AGE3) {
+        cartes_age_III.erase(std::remove(cartes_age_III.begin(), cartes_age_III.end(), carte), cartes_age_III.end());
+    }
+
 }
