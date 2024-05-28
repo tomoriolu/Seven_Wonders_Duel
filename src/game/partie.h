@@ -11,6 +11,7 @@ class Joueur;
 class Carte;
 enum class AGE;
 class Plateau;
+class Plateau_militaire;
 
 class Partie {
 private:
@@ -19,8 +20,8 @@ private:
 	Joueur* j2;
     Joueur* actuel; //Joueur dont c'est le tour (baton de parole)
 	//  id partie � faire plus tard si syst�me de sauvegarde
-	AGE age;
     Plateau* plateau; // Composition entre plateau et partie
+    Plateau_militaire* plateau_militaire;
 
 public:
     Partie();

@@ -19,8 +19,8 @@ Partie::Partie() {
 
     // Initialisation du plateau
     plateau = new Plateau();
+    plateau_militaire = new Plateau_militaire();
 
-    age = AGE::AGE1; // Remplacez AGE1 par la valeur d'énumération correcte
 
     // Vous pouvez ajouter d'autres initialisations ici si nécessaire
 }
@@ -29,6 +29,7 @@ Partie::~Partie() {
     delete j1;
     delete j2;
     delete plateau;
+    delete plateau_militaire;
 }
 
 Partie& Partie::getInstance() {
@@ -56,7 +57,7 @@ void Partie::fin_de_partie(Partie* p){
 }
 
 int Partie::calcul_point_victoire_militaire(const Joueur* j) const { // a revoir
-    int position = plateau->getPlateauMilitaire()->getPosition();
+    int position = plateau_militaire->getPosition();
     if (j == j1)
     {
         if (position >= 1) {
@@ -107,21 +108,22 @@ void Partie::changement_joueur(Joueur* j1, Joueur* j2) {
 
 
 void Partie::jouer_tour(Joueur* j) {
-    AGE age = plateau->getAge(); // Assuming getAge() is a method in Plateau class
-    //plateau->afficherCartes(age); // Display playable cards
+    plateau->afficherCartes(plateau->getAge()); // Display playable cards
 
     std::cout << "Cartes jouables :" << std::endl;
     int index = 0;
     std::vector<Carte*> cartesJouables;
-    if (age == AGE::AGE1) {
+    if (plateau->getAge() == AGE::AGE1) {
+        cout << "Age: 1" << endl;
         for (auto& carte : plateau->getCartesAgeI()) {
             if (carte->estJouable()) {
-                std::cout << index << ": " << carte->getNom() << std::endl;
+                std::cout << index << ": " << carte->getNom() <<  std::endl;
                 cartesJouables.push_back(carte);
                 ++index;
             }
         }
-    } else if (age == AGE::AGE2) {
+    } else if (plateau->getAge() == AGE::AGE2) {
+        cout << "Age: 2" << endl;
         for (auto& carte : plateau->getCartesAgeII()) {
             if (carte->estJouable()) {
                 std::cout << index << ": " << carte->getNom() << std::endl;
@@ -129,7 +131,7 @@ void Partie::jouer_tour(Joueur* j) {
                 ++index;
             }
         }
-    } else if (age == AGE::AGE3) {
+    } else if (plateau->getAge()  == AGE::AGE3) {
         for (auto& carte : plateau->getCartesAgeIII()) {
             if (carte->estJouable()) {
                 std::cout << index << ": " << carte->getNom() << std::endl;
@@ -178,7 +180,7 @@ void Partie::jouer_tour(Joueur* j) {
 
             //On retire la carte du plateau, elle ne sera plus jamais jouable (c'est plus simple comme ça) et on dit qu'elle est detenu
             cartesJouables[choix]->setDetenu(true);
-            plateau->retirer_carte(age, cartesJouables[choix]);
+            plateau->retirer_carte(plateau->getAge(), cartesJouables[choix]);
         }
     } else {
         std::cout << "Choix invalide. Veuillez réessayer." << std::endl;
@@ -198,16 +200,15 @@ void Partie::boucle_partie() {
     // Boucle pour chaque âge
     for (int i = 0; i < 3; ++i) {
         // Définir l'âge actuel
-        age = static_cast<AGE>(i);
 
         // Afficher les cartes de l'âge actuel
-        plateau->afficherCartes(age);
+        plateau->afficherCartes(plateau->getAge());
 
-        // Boucle pour chaque tour de l'âge actuel
-        while (!plateau->end_age(age)) {
+        // Boucle pour faire toute la partie
+        while (!plateau->end_age(AGE::AGE3)) {
             // Jouer un tour pour chaque joueur
-            for (auto& joueur : {j1, j2}) {
-                jouer_tour(joueur);
+
+            jouer_tour(actuel);
 
                 //  Vérifier si le joueur a atteint une victoire militaire ou scientifique
                 /*if (joueur->victoire_militaire() || joueur->victoire_scientifique()) {
@@ -216,7 +217,7 @@ void Partie::boucle_partie() {
                               << (joueur->victoire_militaire() ? "militaire" : "scientifique") << "!" << std::endl;
                     return;
                 }*/
-            }
+
         }
 
         // Calculer les points à la fin de l'âge
