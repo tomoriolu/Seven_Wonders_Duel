@@ -172,6 +172,9 @@ protected:
     Carte_ressource(string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
         int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert);
 
+    ~Carte_ressource() {
+        delete ressource_offerte;
+    }
     virtual bool jouer_carte(Joueur joueur_qui_joue_carte) = 0;
 
 public:
@@ -317,6 +320,9 @@ public:
     Carte_commerciales_prix(string n,Ressource* ressource_discount, Chainage offert, Chainage cout, int piece, int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0) :
         Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire,offert, cout),
         discount(ressource_discount){}
+    ~Carte_commerciales_prix() {
+        delete discount;
+    }
 
     bool jouer_carte(Joueur joueur_qui_joue_carte) override;
 
@@ -333,6 +339,9 @@ public:
     Carte_commerciales_ressources(string n, Ressource* ressource_offertes, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire=0) :
         Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout),
         ressource(ressource_offertes) {}
+    ~Carte_commerciales_ressources() {
+        delete ressource;
+    }
 
     bool jouer_carte(Joueur joueur_qui_joue_carte) override;
 
