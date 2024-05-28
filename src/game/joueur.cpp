@@ -180,6 +180,7 @@ bool Joueur::construire_merveille(){
 
             // Appeler la methode de construction sur la merveille choisis, et on renvoie le resultat de la methode
             // Si il a bien pu la constuire la verif est a true, sinon false
+<<<<<<< HEAD
             if (possede_jeton_progres("Théologie")) {
                 Ressource* rTemp = new Ressource(1, 1, 1, 1, 1);
                 ajouter_ressources_partielles(rTemp);
@@ -192,6 +193,11 @@ bool Joueur::construire_merveille(){
                 bool verif_construction = merveille_choisie->construireMerveille(this);
                 return verif_construction;
             }
+=======
+            bool verif_construction = merveille_choisie->construireMerveille(this);
+            //cout << "verif_construction : " << verif_construction << endl;
+            return verif_construction;
+>>>>>>> main
         } 
         else{
             return false;
@@ -200,4 +206,23 @@ bool Joueur::construire_merveille(){
     else {
         return false;
     }
+}
+
+//Set Adversaire
+void Joueur::setAdversaire(Joueur* adv) {
+    adversaire = adv;
+}
+
+std::vector<Merveille*> Joueur::getPlayableWonders() {
+    std::vector<Merveille*> playableWonders;
+    std::vector<Merveille*> allWonders = this->getMerveillesPossede();
+    std::vector<Merveille*> builtWonders = this->getMerveillesConstruites();
+
+    for (auto& wonder : allWonders) {
+        if (std::find(builtWonders.begin(), builtWonders.end(), wonder) == builtWonders.end()) {
+            playableWonders.push_back(wonder);
+        }
+    }
+
+    return playableWonders;
 }

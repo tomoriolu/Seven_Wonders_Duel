@@ -57,6 +57,7 @@ public:
     void setPiece(int p) {piece = p;}
     void ajouter_merveille(Merveille* m);
     void distribuer_merveille(Merveille* m);
+    void setAdversaire(Joueur* adv);
     
     // Méthodes
     void ajouter_points_victoires(int points);
@@ -73,5 +74,7 @@ public:
     // Permet au joueur qui appelle la methode de choisir un merveille parmi celles qu'il n'a pas 
     // construite, pour la construire si il a les ressources
     bool construire_merveille();
+    std::vector<Merveille*> getPlayableWonders();
+
 };
 

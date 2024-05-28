@@ -63,6 +63,7 @@ public:
     void ajouterFils(Carte* carte);
     void retirerFils(Carte* carte);
     void setCachee(bool estCachee);
+    void setDetenu(bool estDetenu);
     bool estCachee() const;
     bool estJouable() const;
 
@@ -76,6 +77,7 @@ protected:
     //Disposition pour le plateau (Eliot)
     bool cachee;
     std::vector<Carte*> fils; //Si fils vide alors la carte est jouable
+    bool detenu = false;
 
 
     // Méthode jouer_carte virtuel pure il faudra surcharger cette méthode dans les classes dérivées
