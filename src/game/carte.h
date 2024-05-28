@@ -194,6 +194,9 @@ public:
         int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert) :
         Carte_ressource(n, piece, bois, fer, argile, verre, papyrus,
             bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert) {}
+    ~Carte_manufacture() {
+        delete ressource_offerte;
+    }
 
     bool jouer_carte(Joueur joueur_qui_joue_carte) override;
     Type_Carte getTypeCarte()const override;
@@ -220,6 +223,10 @@ public:
         int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert) :
         Carte_ressource(n, piece, bois, fer, argile, verre, papyrus,
             bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert) {}
+
+    ~Carte_matiere_premiere() {
+        delete ressource_offerte;
+    }
 
     bool jouer_carte(Joueur joueur_qui_joue_carte) override;
     Type_Carte getTypeCarte()const override;

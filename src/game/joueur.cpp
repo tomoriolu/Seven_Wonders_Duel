@@ -83,6 +83,12 @@ bool Joueur::possede_jeton_progres(string nomJeton) const {
     return false;
 }
 
+//verifier si c'est bon
+void Joueur::ajouter_ressources_partielles(Ressource* ressource) {
+    ressources_partielles.push_back(ressource);
+}
+
+
 int Joueur::nbCarteType(Type_Carte type) {
     int count = 0;
     for (Carte* carte : cartes) {

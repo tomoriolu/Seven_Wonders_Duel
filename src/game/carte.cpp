@@ -43,11 +43,11 @@ int Carte::getCoutPiece() const { return cout_piece; }
 //methode verification du cout de construction
 //les return sont temporaire il faut finir cout_construction
 int Carte::cout(Joueur joueur_qui_joue_carte) {
-    return 0;// joueur_qui_joue_carte.getRessources()->calculerCoutTotal(cout_construction, joueur_qui_joue_carte.getAdversaire(), this);
+    return joueur_qui_joue_carte.getRessources()->calculerCoutTotal(*cout_construction, *joueur_qui_joue_carte.getAdversaire(), this);
 }
 
 bool Carte::peut_construire(Joueur joueur_qui_joue_carte) {
-    return true;  //cout(joueur_qui_joue_carte)<= joueur_qui_joue_carte.getPiece();
+    return cout(joueur_qui_joue_carte)<= joueur_qui_joue_carte.getPiece();
 }
 
 
@@ -275,6 +275,9 @@ bool Carte_civil::jouer_carte(Joueur joueur_qui_joue_carte) {
             joueur_qui_joue_carte.ajouterChainage(getChainageCivOffert());
         }
         joueur_qui_joue_carte.ajouter_points_victoires(points_victoire);
+        if (rTemp) {
+            delete rTemp;
+        }
         return true;
     }
     else {
