@@ -38,6 +38,6 @@ public:
 	int calcul_point_victoire_militaire(const Joueur* j) const;
     void jouer_tour(Joueur* j,Plateau* plateau);
     void changement_joueur(Joueur*j1,Joueur*j2);
-
+	void premier_tour_Age();
     void boucle_partie();
 };

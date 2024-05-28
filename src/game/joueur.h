@@ -50,7 +50,8 @@ public:
     const std::vector<Symbol_Scientifique>& getSymbolScientifique() const { return symbol_scientifique; }
     const std::vector<Merveille*>& getMerveillesConstruites() const { return merveilles_construites; }
     const std::vector<Merveille*>& getMerveillesPossede() const { return merveilles_possede; }
-    const std::vector<Ressource*>& getRessourcesPartielles() const { return ressources_partielles; }
+    std::vector<Jeton_Progres*>& getJetonsProgres() { return jetons_progres_acquis; }
+    std::vector<Ressource*>& getRessourcesPartielles() { return ressources_partielles; }
 
     void setPointsVictoire(int p) {pointsVictoire = p;}
     void setPiece(int p) {piece = p;}
@@ -67,6 +68,7 @@ public:
     void ajouter_piece(int prix) { piece += prix; };
     void ajouterSymbolScientifique(Symbol_Scientifique symbol);
     bool possede_symbole_scientifique(Symbol_Scientifique symbole) const;
+    bool possede_jeton_progres(string nomJeton) const;
     int nbCarteType(Type_Carte type);
     // Permet au joueur qui appelle la methode de choisir un merveille parmi celles qu'il n'a pas 
     // construite, pour la construire si il a les ressources

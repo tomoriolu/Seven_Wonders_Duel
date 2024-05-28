@@ -55,6 +55,30 @@ void Partie::fin_de_partie(Partie* p){
     // ---- A definir !!! -----
 }
 
+void Partie::premier_tour_Age() {
+    if (plateau->getPlateauMilitaire()->getPosition() < 0) {
+        // jouer_tour(joueur1);
+    }
+    if (plateau->getPlateauMilitaire()->getPosition() > 0) {
+        // jouer_tour(joueur1);
+    }
+    else {
+        int choix;
+        std::cout << "Joueur " <</*dernier joueur<<*/" choisissez quel joueur commence :\n";
+        std::cout << "1. Joueur 1 \n 2. Joueur 2";
+        std::cin >> choix;
+        if (choix == 1) {
+            //jouer_tour(joueur1)
+        }
+        if (choix == 2) {
+            //jouer_tour(joueur2)
+        }
+        else {
+            std::cout << "choix invalide";
+        }
+    }
+}
+
 int Partie::calcul_point_victoire_militaire(const Joueur* j) const { // a revoir
     int position = plateau->getPlateauMilitaire()->getPosition();
     if (j == j1)

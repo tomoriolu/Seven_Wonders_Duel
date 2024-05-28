@@ -74,6 +74,15 @@ bool Joueur::possede_symbole_scientifique(Symbol_Scientifique symbole) const {
 }
 
 
+bool Joueur::possede_jeton_progres(string nomJeton) const {
+    for (Jeton_Progres* j : jetons_progres_acquis) {
+        if (j->getNom() == nomJeton) {
+            return true;
+        }
+    }
+    return false;
+}
+
 int Joueur::nbCarteType(Type_Carte type) {
     int count = 0;
     for (Carte* carte : cartes) {
@@ -171,8 +180,18 @@ bool Joueur::construire_merveille(){
 
             // Appeler la methode de construction sur la merveille choisis, et on renvoie le resultat de la methode
             // Si il a bien pu la constuire la verif est a true, sinon false
-            bool verif_construction = merveille_choisie->construireMerveille(this);
-            return verif_construction;
+            if (possede_jeton_progres("Théologie")) {
+                Ressource* rTemp = new Ressource(1, 1, 1, 1, 1);
+                ajouter_ressources_partielles(rTemp);
+                bool verif_construction = merveille_choisie->construireMerveille(this); 
+                ressources_partielles.pop_back();
+                delete rTemp;
+                return verif_construction;
+            }
+            else {
+                bool verif_construction = merveille_choisie->construireMerveille(this);
+                return verif_construction;
+            }
         } 
         else{
             return false;

@@ -70,6 +70,9 @@ int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, Joueur& j, Carte
             for (Chainage chainage_joueur : j.getChainage()){
                 // Si == alors on retourne 0 et la carte est gratuite 
                 if (chainage_joueur == chainage_cout){
+                    if (j.possede_jeton_progres("Urbanisme")) {
+                        j.ajouter_piece(4);
+                    }
                     return 0;
                 }
             }
@@ -150,6 +153,7 @@ int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, Joueur& j, Carte
         // cout le plus cher)
         std::vector<Ressource*> ressource_partielles_joueur = j.getRessourcesPartielles();
         if (ressource_partielles_joueur.size() != 0){
+ 
             // Boucle qui parcours toutes les ressources partielles du joueur
             for (Ressource* ressource_partielle : ressource_partielles_joueur){
                 Ressource* tmp_ressource_en_commun = new Ressource();

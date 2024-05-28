@@ -73,6 +73,7 @@ public:
         int nb_carte;
     };
 // Accesseurs
+    std::vector<Jeton_Progres*> getJetonsProgresenjeu() const { return jeton_prog_en_jeu; }
     std::vector<Jeton_Progres*> getJetonsProgresdefausse() const {return jeton_prog_defausse; }
     Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; }
     std::vector<Carte*> getDefausse() const { return defausse; }
