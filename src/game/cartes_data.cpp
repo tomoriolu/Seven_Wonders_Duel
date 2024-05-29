@@ -132,7 +132,7 @@ std::vector<Carte*> initialiserCartesAgeI() {
 
 
     // Ajouter les cartes au vecteur
-    /*cartes.push_back(c1);
+    cartes.push_back(c1);
     cartes.push_back(c2);
     cartes.push_back(c3);
     cartes.push_back(c4);
@@ -157,7 +157,7 @@ std::vector<Carte*> initialiserCartesAgeI() {
     cartes.push_back(c23);
     cartes.push_back(c24);
     cartes.push_back(c25);
-    cartes.push_back(c26);*/
+    cartes.push_back(c26);
     cartes.push_back(c27);
 
 
@@ -167,10 +167,10 @@ std::vector<Carte*> initialiserCartesAgeI() {
     std::shuffle(cartes.begin(), cartes.end(), g);
 
     //On veut 20 cartes pour l'âge 1, on enlève les 7 dernières du vecteur après mélange.
-    cartes.resize(1);
+    cartes.resize(20);
 
     // Attribue les relations de parenté en fonction de leur position après le mélange
-    /*cartes[6]->ajouterFils(cartes[0]);
+    cartes[6]->ajouterFils(cartes[0]);
     cartes[6]->ajouterFils(cartes[1]);
     cartes[7]->ajouterFils(cartes[1]);
     cartes[7]->ajouterFils(cartes[2]);
@@ -211,7 +211,7 @@ std::vector<Carte*> initialiserCartesAgeI() {
 
     cartes[15]->setCachee(true);
     cartes[16]->setCachee(true);
-    cartes[17]->setCachee(true);*/
+    cartes[17]->setCachee(true);
 
 
 
@@ -266,7 +266,7 @@ std::vector<Carte*> initialiserCartesAgeII() {
 
     // Ajouter les cartes au vecteur
     cartes.push_back(c2);
-    /*cartes.push_back(c1);
+    cartes.push_back(c1);
     cartes.push_back(c3);
     cartes.push_back(c4);
     cartes.push_back(c5);
@@ -290,7 +290,7 @@ std::vector<Carte*> initialiserCartesAgeII() {
     cartes.push_back(c23);
     cartes.push_back(c24);
     cartes.push_back(c25);
-    cartes.push_back(c26);*/
+    cartes.push_back(c26);
     cartes.push_back(c27);
 
 
@@ -300,10 +300,10 @@ std::vector<Carte*> initialiserCartesAgeII() {
     std::shuffle(cartes.begin(), cartes.end(), g);
 
     //On veut 20 cartes pour l'âge 1, on enlève les 7 dernières du vecteur après mélange.
-    cartes.resize(2);
+    cartes.resize(20);
 
     // Attribue les relations de parenté en fonction de leur position après le mélange
-    /*cartes[6]->ajouterFils(cartes[0]);
+    cartes[6]->ajouterFils(cartes[0]);
     cartes[6]->ajouterFils(cartes[1]);
     cartes[7]->ajouterFils(cartes[1]);
     cartes[7]->ajouterFils(cartes[2]);
@@ -344,7 +344,7 @@ std::vector<Carte*> initialiserCartesAgeII() {
 
     cartes[15]->setCachee(true);
     cartes[16]->setCachee(true);
-    cartes[17]->setCachee(true);*/
+    cartes[17]->setCachee(true);
 
 
 
