@@ -147,22 +147,26 @@ void Plateau::distribuer_merveille(Joueur* premier_joueur){
 }
 
 bool Plateau::end_age(AGE age) {
-    if (age == AGE::AGE1) {
-        return cartes_age_I.empty();
-    } else if (age == AGE::AGE2) {
-        return cartes_age_II.empty();
-    } else if (age == AGE::AGE3) {
-        return cartes_age_III.empty();
-    } else {
-        return true;
+    if (age == AGE::AGE3) {
+        if (cartes_age_III.empty()) {
+            return true;
+        }
     }
 }
 
 void Plateau::retirer_carte(AGE age, Carte *carte) {
     if (age == AGE::AGE1) {
         cartes_age_I.erase(std::remove(cartes_age_I.begin(), cartes_age_I.end(), carte), cartes_age_I.end());
+        //si carte_age_I est vide, on passe à l'age suivant
+        if (cartes_age_I.empty()) {
+            this->age = AGE::AGE2;
+        }
     } else if (age == AGE::AGE2) {
         cartes_age_II.erase(std::remove(cartes_age_II.begin(), cartes_age_II.end(), carte), cartes_age_II.end());
+        //si carte_age_II est vide, on passe à l'age suivant
+        if (cartes_age_II.empty()) {
+            this->age = AGE::AGE3;
+        }
     } else if (age == AGE::AGE3) {
         cartes_age_III.erase(std::remove(cartes_age_III.begin(), cartes_age_III.end(), carte), cartes_age_III.end());
     }

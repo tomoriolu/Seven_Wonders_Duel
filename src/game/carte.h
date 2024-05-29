@@ -30,6 +30,8 @@ public:
     string getNom() const;
     Ressource* getCoutConstruction() const;
     int getCoutPiece() const;
+    bool getDetenu() const;
+
 
     virtual string details() const {
         stringstream ss;
@@ -42,6 +44,7 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const Carte& carte) {
         os << "-------------------------\n";
         os << "/ " << carte.nom << "\n";
+        carte.afficherFils();
         os << "/ " << "Coût en pièces: " << carte.cout_piece << "\n";
         if (carte.estCachee()) {
             os << "/ " << "Cette carte est cachée\n";
@@ -66,6 +69,8 @@ public:
     void setDetenu(bool estDetenu);
     bool estCachee() const;
     bool estJouable() const;
+
+    void afficherFils() const;
 
 
     virtual void jouer_carte(Joueur* joueur_qui_joue_carte) = 0;

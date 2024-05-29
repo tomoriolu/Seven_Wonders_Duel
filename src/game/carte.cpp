@@ -57,6 +57,19 @@ bool Carte::peut_construire(Joueur* j, Carte* c) {
     }
 }
 
+void Carte::afficherFils() const {
+    for (const auto& carte : fils) {
+        //si pas detenu : afficher nom
+        if (!carte->detenu) {
+            std::cout << carte->getNom() << ", ";
+        }
+    }
+}
+
+bool Carte::getDetenu() const {
+    return detenu;
+}
+
 
 // -- Carte militaire --
 
