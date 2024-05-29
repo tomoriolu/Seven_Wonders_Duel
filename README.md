@@ -71,3 +71,6 @@ Pour cloner directement le projet d'une branche vous pouvez faire la commande su
 *git clone -b (Le nom de la branche) --single-branch [https://gitlab.utc.fr/lamyleo/lo21-td2-groupe1.git](https://gitlab.utc.fr/lamyleo/lo21-td2-groupe1.git)*
 Exemple :
 *git clone -b Bastien --single-branch [https://gitlab.utc.fr/lamyleo/lo21-td2-groupe1.git](https://gitlab.utc.fr/lamyleo/lo21-td2-groupe1.git)*
+
+### Clone une branche spécifique
+Vidéo pour installation de Qt creator : https://www.youtube.com/watch?v=OoVNt-KJ96w&t=312s
