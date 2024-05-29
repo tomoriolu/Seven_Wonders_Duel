@@ -224,6 +224,7 @@ std::vector<Carte*> initialiserCartesAgeII() {
     std::vector<Carte*> cartes;
 
     // age1
+    // Cartes militaire
     Carte* c1 = new Carte_militaire("Caserne", 0, 0, 0, 1, 0, 0, 1, Chainage::EPEE, Chainage::AUCUN);
     Carte* c2 = new Carte_militaire("Tour de garde", 0, 0, 0, 0, 0, 0, 1, Chainage::AUCUN, Chainage::AUCUN);
     Carte* c3 = new Carte_militaire("Palissade", 2, 0, 0, 0, 0, 0, 1, Chainage::TOUR, Chainage::AUCUN);
@@ -264,8 +265,8 @@ std::vector<Carte*> initialiserCartesAgeII() {
 
 
     // Ajouter les cartes au vecteur
-    /*cartes.push_back(c1);
     cartes.push_back(c2);
+    /*cartes.push_back(c1);
     cartes.push_back(c3);
     cartes.push_back(c4);
     cartes.push_back(c5);
@@ -299,7 +300,7 @@ std::vector<Carte*> initialiserCartesAgeII() {
     std::shuffle(cartes.begin(), cartes.end(), g);
 
     //On veut 20 cartes pour l'âge 1, on enlève les 7 dernières du vecteur après mélange.
-    cartes.resize(1);
+    cartes.resize(2);
 
     // Attribue les relations de parenté en fonction de leur position après le mélange
     /*cartes[6]->ajouterFils(cartes[0]);

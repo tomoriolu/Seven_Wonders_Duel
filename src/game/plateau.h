@@ -22,10 +22,14 @@ public:
 
     // Méthode pour déplacer le pion sur la piste militaire
     void deplacement(int force) {
-        position += force; // Ajoute la force militaire à la position actuelle
+        position = position + force; // Ajoute la force militaire à la position actuelle
         // Limite la position pour ne pas dépasser les extrémités de la piste
-        if (position > 9) position = 9;
-        else if (position < -9) position = -9;
+        if (position > 9) {
+            position = 9;
+        }
+        else if (position < -9){
+            position = -9;
+        }
     }
 
     

@@ -33,6 +33,7 @@ Plateau::Plateau() {
     initialiserCartes();
     initialiserMerveilles();
     age = AGE::AGE1;
+    plateau_militaire = new Plateau_militaire();
 }
 
 void Plateau::afficherCartes(AGE age) const {
@@ -152,6 +153,8 @@ bool Plateau::end_age(AGE age) {
             return true;
         }
     }
+    // Pas sur mais aucune val n'ete retourne
+    return false;
 }
 
 void Plateau::retirer_carte(AGE age, Carte *carte) {
