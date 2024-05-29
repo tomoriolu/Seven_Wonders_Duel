@@ -69,16 +69,10 @@ public:
     void setDetenu(bool estDetenu);
     bool estCachee() const;
     bool estJouable() const;
+    void afficherFils()const;
 
-<<<<<<< HEAD
     virtual Type_Carte getTypeCarte()const = 0;
     virtual bool jouer_carte(Joueur joueur_qui_joue_carte) = 0;
-=======
-    void afficherFils() const;
-
-
-    virtual void jouer_carte(Joueur joueur_qui_joue_carte) = 0;
->>>>>>> main
 protected:
     std::string nom;
     Ressource* cout_construction;
