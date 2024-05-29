@@ -21,7 +21,6 @@ Partie::Partie() {
 
     // Initialisation du plateau
     plateau = new Plateau();
-    plateau_militaire = new Plateau_militaire();
 
 
     // Vous pouvez ajouter d'autres initialisations ici si nécessaire
@@ -31,7 +30,6 @@ Partie::~Partie() {
     delete j1;
     delete j2;
     delete plateau;
-    delete plateau_militaire;
 }
 
 Partie& Partie::getInstance() {
@@ -58,7 +56,7 @@ void Partie::fin_de_partie(Partie* p){
 }
 
 int Partie::calcul_point_victoire_militaire(const Joueur* j) const { // a revoir
-    int position = plateau_militaire->getPosition();
+    int position = getPlateau()->getPlateauMilitaire()->getPosition();
     if (j == j1)
     {
         if (position >= 1) {
@@ -210,19 +208,13 @@ void Partie::jouer_tour() {
 void Partie::boucle_partie() {
     // Distribuer Merveille
     plateau->distribuer_merveille(actuel);
-    // Boucle pour chaque âge
-    for (int i = 0; i < 3; ++i) {
-        // Définir l'âge actuel
+    // Afficher les cartes de l'âge actuel
+    plateau->afficherCartes(plateau->getAge());
 
-        // Afficher les cartes de l'âge actuel
-        plateau->afficherCartes(plateau->getAge());
-
-        // Boucle pour faire toute la partie
-        while (!plateau->end_age(AGE::AGE3)) {
-            // Jouer un tour pour chaque joueur
-
-            jouer_tour();
-
+    // Boucle pour faire toute la partie
+    while (!plateau->end_age(AGE::AGE3)) {
+        // Jouer un tour pour chaque joueur
+        jouer_tour();
                 //  Vérifier si le joueur a atteint une victoire militaire ou scientifique
                 /*if (joueur->victoire_militaire() || joueur->victoire_scientifique()) {
                     // Si oui, annoncer le joueur gagnant et sortir de la boucle de la partie
@@ -230,17 +222,13 @@ void Partie::boucle_partie() {
                               << (joueur->victoire_militaire() ? "militaire" : "scientifique") << "!" << std::endl;
                     return;
                 }*/
-
-        }
-
-        // Calculer les points à la fin de l'âge
-        int points_j1 = calculer_point(*j1);
-        int points_j2 = calculer_point(*j2);
-
-        // Afficher les points de chaque joueur
-        std::cout << "Points de " << j1->getNom() << ": " << points_j1 << std::endl;
-        std::cout << "Points de " << j2->getNom() << ": " << points_j2 << std::endl;
     }
+    // Calculer les points à la fin de l'âge
+    int points_j1 = calculer_point(*j1);
+    int points_j2 = calculer_point(*j2);
+    // Afficher les points de chaque joueur
+    std::cout << "Points de " << j1->getNom() << ": " << points_j1 << std::endl;
+    std::cout << "Points de " << j2->getNom() << ": " << points_j2 << std::endl;
 
     // Déterminer le gagnant à la fin de la partie
     int points_j1 = calculer_point(*j1);

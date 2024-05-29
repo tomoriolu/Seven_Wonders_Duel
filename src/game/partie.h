@@ -21,7 +21,6 @@ private:
     Joueur* actuel; //Joueur dont c'est le tour (baton de parole)
 	//  id partie � faire plus tard si syst�me de sauvegarde
     Plateau* plateau; // Composition entre plateau et partie
-    Plateau_militaire* plateau_militaire;
 
 public:
     Partie();
