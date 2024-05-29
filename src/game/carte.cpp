@@ -50,6 +50,19 @@ bool Carte::peut_construire(Joueur joueur_qui_joue_carte) {
     return cout(joueur_qui_joue_carte)<= joueur_qui_joue_carte.getPiece();
 }
 
+void Carte::afficherFils() const {
+    for (const auto& carte : fils) {
+        //si pas detenu : afficher nom
+        if (!carte->detenu) {
+            std::cout << carte->getNom() << ", ";
+        }
+    }
+}
+
+bool Carte::getDetenu() const {
+    return detenu;
+}
+
 
 // -- Carte militaire --
 

@@ -104,3 +104,14 @@ std::ostream& operator<<(std::ostream& os, Symbol_Scientifique symbol) {
     }
     return os;
 }
+
+std::ostream& operator<<(std::ostream& os, const AGE& age) {
+    switch (age) {
+        case AGE::AGE1: os << "AGE1"; break;
+        case AGE::AGE2: os << "AGE2"; break;
+        case AGE::AGE3: os << "AGE3"; break;
+            // Add more cases if there are more AGE values
+        default: os << "Unknown AGE"; break;
+    }
+    return os;
+}
