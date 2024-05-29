@@ -1,0 +1,3 @@
+C:/Users/Augustin/Desktop/Projet LO21/src/build/Desktop_Qt_6_7_1_MinGW_64_bit-Debug/CMakeFiles/SevenWondersDuel.dir
+C:/Users/Augustin/Desktop/Projet LO21/src/build/Desktop_Qt_6_7_1_MinGW_64_bit-Debug/CMakeFiles/edit_cache.dir
+C:/Users/Augustin/Desktop/Projet LO21/src/build/Desktop_Qt_6_7_1_MinGW_64_bit-Debug/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,15 @@
+# ninja log v5
+23	229	7387116695697362	CMakeFiles/SevenWondersDuel.dir/game/jeton.cpp.obj	ed367b55e17f6a94
+61	238	7387116695707388	CMakeFiles/SevenWondersDuel.dir/vuejoueur.cpp.obj	25ca44542d747605
+68	261	7387116696047243	CMakeFiles/SevenWondersDuel.dir/vuepartie.cpp.obj	445b9a95a9263286
+6	620	7387116699710423	CMakeFiles/SevenWondersDuel.dir/game/enum.cpp.obj	45d638edfb3cdaa7
+28	1077	7387116704271293	CMakeFiles/SevenWondersDuel.dir/tests/gametests.cpp.obj	17f9cff419e5a3e2
+74	1267	7387116706176201	CMakeFiles/SevenWondersDuel.dir/main.cpp.obj	c99fb619790b0885
+1	1431	7387116707815075	CMakeFiles/SevenWondersDuel.dir/game/carte.cpp.obj	99dd9b9124a97a75
+43	1437	7387116707854996	CMakeFiles/SevenWondersDuel.dir/game/ressource.cpp.obj	de1e4e56ded40028
+9	1681	7387116710306026	CMakeFiles/SevenWondersDuel.dir/game/cartes_data.cpp.obj	e1eeb3269600d2e4
+18	1708	7387116710571475	CMakeFiles/SevenWondersDuel.dir/game/joueur.cpp.obj	dc8ae9bf2bfa1921
+47	1744	7387116710945869	CMakeFiles/SevenWondersDuel.dir/game/partie.cpp.obj	2e47e5f1e035039a
+13	1769	7387116711194649	CMakeFiles/SevenWondersDuel.dir/game/merveille.cpp.obj	a1a2431d29716aeb
+34	1812	7387116711619699	CMakeFiles/SevenWondersDuel.dir/game/plateau.cpp.obj	81276b0fa01bdae1
+1813	2290	7387116716366506	SevenWondersDuel.exe	a16ca545fdcf51c9
