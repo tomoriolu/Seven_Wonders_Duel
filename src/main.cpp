@@ -14,6 +14,14 @@ int main() {
     Carte_manufacture carte_man("Soufflerie", 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
     Carte_matiere_premiere carte_mat_pre("Scierie", 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0);
 
+    // --- Test jouer_carte() ---
+    // std::cout<< "Test / Debug" << std::endl;
+    // Joueur* j_test = new Joueur(1, "Joueur test");
+    // std::cout<< "Creation joueur" << std::endl;
+    // carte_civil.jouer_carte(j_test);
+    // std::cout<< "FIN ----- Test / Debug" << std::endl;
+
+
     // Cartes information, ça affiche toute la carte mtn, on peut aussi demander d'afficher une ressource
 
     /*std::cout << "infos de la carte: " << "\n" << maCarte << std::endl;

@@ -169,7 +169,8 @@ void Partie::jouer_tour(Joueur* j) {
     if (choix2 == 1) {
         //j->defausser_carte(cartesJouables[choix]); // Assuming defausser_carte() is a method in Joueur class
     } else if (choix2 == 2) {
-        cartesJouables[choix]->jouer_carte(*actuel); // Assuming construire_carte() is a method in Joueur class
+        cartesJouables[choix]->jouer_carte(actuel);
+        // Assuming construire_carte() is a method in Joueur class
     } else if (choix2 == 3) {
         bool test = actuel->construire_merveille(); // Assuming construire_merveille() is a method in Joueur class
         if(!test){

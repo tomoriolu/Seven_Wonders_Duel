@@ -179,7 +179,7 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
         Carte* carte_choisie = defausse[choix - 1];
         Ressource* permet_acheter = new Ressource(10, 10, 10, 10, 10);
         j->getRessources()->ajouterRessources(*permet_acheter);
-        carte_choisie->jouer_carte(*j);
+        carte_choisie->jouer_carte(j);
         j->getRessources()->retirerRessources(*permet_acheter);
         delete permet_acheter;
     }
