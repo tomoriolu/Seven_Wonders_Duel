@@ -37,7 +37,7 @@ public:
 	// Calcule les points de victoire militaire en fin de partie
 	int calcul_point_victoire_militaire(const Joueur* j) const;
 
-    void jouer_tour(Joueur* j);
+    void jouer_tour();
     void changement_joueur();
 
     void boucle_partie();

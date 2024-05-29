@@ -72,6 +72,8 @@ public:
     void ajouter_piece(int prix) { piece += prix; };
     void ajouterSymbolScientifique(Symbol_Scientifique symbol);
     bool possede_symbole_scientifique(Symbol_Scientifique symbole) const;
+    // S'occupe uniquement de donner les piece lors de la defausse
+    void piece_de_defausse(Carte* c);
     int nbCarteType(Type_Carte type);
     // Permet au joueur qui appelle la methode de choisir un merveille parmi celles qu'il n'a pas 
     // construite, pour la construire si il a les ressources

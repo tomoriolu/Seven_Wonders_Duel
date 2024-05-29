@@ -82,9 +82,7 @@ public:
     // Méthode pour afficher les cartes d'un âge
     void afficherCartes(AGE age) const;
 
-    // ----- Méthode à définir !!! -----
     void retirer_jeton_defausse(Jeton_Progres* j);
-    // ----- Méthode à définir !!! -----
     void retirer_carte_defausse(Carte* c);
 
 private:
@@ -115,5 +113,7 @@ public:
     }
 
     void retirer_carte(AGE age, Carte* carte);
+
+    void ajouter_carte_defausse(Carte* c);
 
 };

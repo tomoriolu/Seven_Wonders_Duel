@@ -73,7 +73,7 @@ public:
     void afficherFils() const;
 
 
-    virtual void jouer_carte(Joueur* joueur_qui_joue_carte) = 0;
+    virtual bool jouer_carte(Joueur* joueur_qui_joue_carte) = 0;
 protected:
     std::string nom;
     Ressource* cout_construction;
@@ -112,7 +112,7 @@ public:
     Chainage getChainageMilOffert() const;
     Chainage getChainageMilCout() const;
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     string details() const override {
         stringstream ss;
@@ -147,7 +147,7 @@ public:
     Chainage getChainageCivOffert() const;
     Chainage getChainageCivCout() const;
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     string details() const override {
         stringstream ss;
@@ -174,7 +174,7 @@ protected:
     Carte_ressource(string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
         int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert);
 
-    virtual void jouer_carte(Joueur* joueur_qui_joue_carte) = 0;
+    virtual bool jouer_carte(Joueur* joueur_qui_joue_carte) = 0;
 
 public:
     Ressource* getRessource_offerte() const;
@@ -194,7 +194,7 @@ public:
         Carte_ressource(n, piece, bois, fer, argile, verre, papyrus,
             bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert) {}
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     string details() const override {
         stringstream ss;
@@ -218,7 +218,7 @@ public:
         Carte_ressource(n, piece, bois, fer, argile, verre, papyrus,
             bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert) {}
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 };
 
 
@@ -243,7 +243,7 @@ public:
     Chainage getChainageScientifiqueOffert() const;
     Chainage getChainageScientifiqueCout() const;
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     string details() const override {
         stringstream ss;
@@ -277,7 +277,7 @@ public:
     Chainage getChainageOffert() const;
     Chainage getChainageCout() const;
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     string details() const override {
         stringstream ss;
@@ -299,7 +299,7 @@ public:
         Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus,pt_victoire,offert,cout),
         pieces(piece_offertes) {}
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     int getPiece() const;
 
@@ -315,7 +315,7 @@ public:
         Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire,offert, cout),
         discount(ressource_discount){}
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     Ressource* getDiscount() const;
 
@@ -331,7 +331,7 @@ public:
         Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout),
         ressource(ressource_offertes) {}
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     Ressource* getRessource() const;
 };
@@ -346,7 +346,7 @@ public:
         Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout),
         type(t){}
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
     Type_Carte getType()const;
 };
 
@@ -360,6 +360,6 @@ public:
         Carte(n, piece, bois, fer, argile, verre, papyrus),
         type(t){}
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
     Type_Carte getType()const;
 };

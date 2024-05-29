@@ -172,3 +172,7 @@ void Plateau::retirer_carte(AGE age, Carte *carte) {
     }
 
 }
+
+void Plateau::ajouter_carte_defausse(Carte* c){
+    defausse.push_back(c);
+}
