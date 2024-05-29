@@ -155,7 +155,7 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
 
     // Permet de rejouer le tour
     if (rejouer_tour == true){
-        // ----- A FAIRE : Comment permettre au joueur de rejouer ?? -----
+        j->setPeutRejouer(true);
     }
 
     // Permet au joueur de choisir une carte de la defausse et de la construire

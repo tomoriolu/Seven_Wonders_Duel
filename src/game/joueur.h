@@ -33,6 +33,8 @@ private:
     // ressources_partielles represente les ressources dit "un parmi plusieur" 
     // soit les cartes qui donnent une ressource parmis plusieurs proposé
     std::vector<Ressource*> ressources_partielles;
+    // Flag pour check si le joueur peut rejouer après son tour
+    bool peut_rejouer = false;
 
 public:
     Joueur(int id, std::string n);
@@ -51,12 +53,14 @@ public:
     const std::vector<Merveille*>& getMerveillesConstruites() const { return merveilles_construites; }
     const std::vector<Merveille*>& getMerveillesPossede() const { return merveilles_possede; }
     const std::vector<Ressource*>& getRessourcesPartielles() const { return ressources_partielles; }
+    const bool getPeutRejouer() const { return peut_rejouer; }
 
     void setPointsVictoire(int p) {pointsVictoire = p;}
     void setPiece(int p) {piece = p;}
     void ajouter_merveille(Merveille* m);
     void distribuer_merveille(Merveille* m);
     void setAdversaire(Joueur* adv);
+    void setPeutRejouer(bool peuu_rejouer);
     
     // Méthodes
     void ajouter_points_victoires(int points);

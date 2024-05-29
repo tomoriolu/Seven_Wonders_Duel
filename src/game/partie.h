@@ -32,14 +32,13 @@ public:
 	static Partie& getInstance();
 	// toute les m�thodes sont � d�finir
 	void nouvelle_partie(Partie* p);
-	void distribuer_merveille(Merveille* m);
 	void fin_de_partie(Partie* p);
 	int calculer_point(const Joueur& j) const;
 	// Calcule les points de victoire militaire en fin de partie
 	int calcul_point_victoire_militaire(const Joueur* j) const;
 
     void jouer_tour(Joueur* j);
-    void changement_joueur(Joueur*j1,Joueur*j2);
+    void changement_joueur();
 
     void boucle_partie();
 };

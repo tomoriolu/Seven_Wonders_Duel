@@ -11,6 +11,8 @@ using namespace std;
 Partie::Partie() {
     j1 = new Joueur(1,"id1");
     j2 = new Joueur(2,"id2");
+    j1->setAdversaire(j2);
+    j2->setAdversaire(j1);
     std::vector<Joueur*> joueurs = { j1, j2 };
     std::random_device rd;
     std::mt19937 g(rd());
@@ -37,7 +39,8 @@ Partie& Partie::getInstance() {
     return instance;
 }
 
-/*void Partie::nouvelle_partie(Partie* p){
+void Partie::nouvelle_partie(Partie* p){
+    /*
     Algo :
     * random pour attribuer le joueur actuel (baton de parole)
     * distribution_merveille()
@@ -47,11 +50,9 @@ Partie& Partie::getInstance() {
     *Calcul_point()
     *actuel = gagnant
               *Afficher actuel et ses stats
-
-}*/
-void Partie::distribuer_merveille(Merveille* m){
-    // ---- A definir !!! -----
+*/
 }
+
 void Partie::fin_de_partie(Partie* p){
     // ---- A definir !!! -----
 }
@@ -93,16 +94,10 @@ int Partie::calculer_point(const Joueur& j) const{ // Augustin :a finir, ce sera
 }
 
 
-void Partie::changement_joueur(Joueur* j1, Joueur* j2) {
-    /*
-    if (actuel->peutRejouer()) { // a définir dans joueur
-        // Si le joueur actuel peut rejouer, on ne change pas de joueur
-        actuel->setDroitRejouer(false); // a définir dans joueur
-    } else {
-        // Sinon, on alterne entre les joueurs
-        actuel = (actuel == j1) ? j2 : j1;
+void Partie::changement_joueur() {
+    if (actuel->getPeutRejouer() == false){
+        actuel = actuel->getAdversaire();
     }
-    */
 }
 
 
@@ -169,13 +164,13 @@ void Partie::jouer_tour(Joueur* j) {
     std::cin >> choix2;
 
     if (choix2 == 1) {
-        //j->defausser_carte(cartesJouables[choix]); // Assuming defausser_carte() is a method in Joueur class
+        //j->defausser_carte(cartesJouables[choix]); 
     } else if (choix2 == 2) {
         cartesJouables[choix]->jouer_carte(actuel);
         // Assuming construire_carte() is a method in Joueur class
     } else if (choix2 == 3) {
-        bool test = actuel->construire_merveille(); // Assuming construire_merveille() is a method in Joueur class
-        if(!test){
+        bool test = actuel->construire_merveille(); 
+        if(test){
             //On retire la carte des cartes jouables
             cout << "Merveille construite" << endl;
 
@@ -183,18 +178,22 @@ void Partie::jouer_tour(Joueur* j) {
             cartesJouables[choix]->setDetenu(true);
             plateau->retirer_carte(plateau->getAge(), cartesJouables[choix]);
         }
-    } else {
+        else {
+            j->setPeutRejouer(true);
+            std::cout << "Choix invalide. Veuillez réessayer." << std::endl;
+        }
+    } 
+    else {
+        j->setPeutRejouer(true);
         std::cout << "Choix invalide. Veuillez réessayer." << std::endl;
     }
 
-    //changement_joueur(); // Assuming changement_joueur() is a method in Partie class */
+    changement_joueur(); 
 }
 
 void Partie::boucle_partie() {
     // Distribuer Merveille
     //Faire une méthode assignation adversaire dans partie pour éviter de le faire dans le main
-    j1->setAdversaire(j2);
-    j2->setAdversaire(j1);
     actuel = j1;
 
     plateau->distribuer_merveille(actuel);

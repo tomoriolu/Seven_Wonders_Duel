@@ -189,6 +189,10 @@ void Joueur::setAdversaire(Joueur* adv) {
     adversaire = adv;
 }
 
+void Joueur::setPeutRejouer(bool rejoue){
+    peut_rejouer = rejoue;
+}
+
 std::vector<Merveille*> Joueur::getPlayableWonders() {
     std::vector<Merveille*> playableWonders;
     std::vector<Merveille*> allWonders = this->getMerveillesPossede();
