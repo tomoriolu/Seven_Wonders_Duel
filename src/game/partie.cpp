@@ -167,6 +167,8 @@ void Partie::jouer_tour() {
         getPlateau()->ajouter_carte_defausse(cartesJouables[choix]);
         cout << "Carte Construite !" << endl;
         //On retire la carte du plateau, elle ne sera plus jamais jouable (c'est plus simple comme ça) et on dit qu'elle est detenu
+        // On la set detenu pour verifier que la carte du dessus est jouable
+        cartesJouables[choix]->setDetenu(true);
         plateau->retirer_carte(plateau->getAge(), cartesJouables[choix]);
 
     // Choi construction de la carte
