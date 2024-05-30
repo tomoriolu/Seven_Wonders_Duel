@@ -230,9 +230,6 @@ void Partie::boucle_partie() {
     std::cout << "Points de " << j1->getNom() << ": " << points_j1 << std::endl;
     std::cout << "Points de " << j2->getNom() << ": " << points_j2 << std::endl;
 
-    // Déterminer le gagnant à la fin de la partie
-    int points_j1 = calculer_point(*j1);
-    int points_j2 = calculer_point(*j2);
     if (points_j1 > points_j2) {
         std::cout << j1->getNom() << " a gagné la partie!" << std::endl;
     } else if (points_j2 > points_j1) {
