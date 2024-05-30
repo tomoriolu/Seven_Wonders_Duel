@@ -11,6 +11,8 @@ using namespace std;
 Partie::Partie() {
     j1 = new Joueur(1,"id1");
     j2 = new Joueur(2,"id2");
+    j1->setAdversaire(j2);
+    j2->setAdversaire(j1);
     std::vector<Joueur*> joueurs = { j1, j2 };
     std::random_device rd;
     std::mt19937 g(rd());
@@ -19,7 +21,6 @@ Partie::Partie() {
 
     // Initialisation du plateau
     plateau = new Plateau();
-    plateau_militaire = new Plateau_militaire();
 
 
     // Vous pouvez ajouter d'autres initialisations ici si nécessaire
@@ -29,7 +30,6 @@ Partie::~Partie() {
     delete j1;
     delete j2;
     delete plateau;
-    delete plateau_militaire;
 }
 
 Partie& Partie::getInstance() {
@@ -37,7 +37,8 @@ Partie& Partie::getInstance() {
     return instance;
 }
 
-/*void Partie::nouvelle_partie(Partie* p){
+void Partie::nouvelle_partie(Partie* p){
+    /*
     Algo :
     * random pour attribuer le joueur actuel (baton de parole)
     * distribution_merveille()
@@ -47,17 +48,15 @@ Partie& Partie::getInstance() {
     *Calcul_point()
     *actuel = gagnant
               *Afficher actuel et ses stats
-
-}*/
-void Partie::distribuer_merveille(Merveille* m){
-    // ---- A definir !!! -----
+*/
 }
+
 void Partie::fin_de_partie(Partie* p){
     // ---- A definir !!! -----
 }
 
 int Partie::calcul_point_victoire_militaire(const Joueur* j) const { // a revoir
-    int position = plateau_militaire->getPosition();
+    int position = getPlateau()->getPlateauMilitaire()->getPosition();
     if (j == j1)
     {
         if (position >= 1) {
@@ -93,21 +92,13 @@ int Partie::calculer_point(const Joueur& j) const{ // Augustin :a finir, ce sera
 }
 
 
-void Partie::changement_joueur(Joueur* j1, Joueur* j2) {
-    /*
-    if (actuel->peutRejouer()) { // a définir dans joueur
-        // Si le joueur actuel peut rejouer, on ne change pas de joueur
-        actuel->setDroitRejouer(false); // a définir dans joueur
-    } else {
-        // Sinon, on alterne entre les joueurs
-        actuel = (actuel == j1) ? j2 : j1;
+void Partie::changement_joueur() {
+    if (actuel->getPeutRejouer() == false){
+        actuel = actuel->getAdversaire();
     }
-    */
 }
 
-
-
-void Partie::jouer_tour(Joueur* j) {
+void Partie::jouer_tour() {
     plateau->afficherCartes(plateau->getAge()); // Display playable cards
 
     std::cout << "Cartes jouables :" << std::endl;
@@ -155,7 +146,7 @@ void Partie::jouer_tour(Joueur* j) {
         ++i;
     }
 
-    std::cout << "Choisissez une carte à jouer (par indice) : " << std::endl;
+    std::cout  << actuel->getNom() << " : Choisissez une carte à jouer (par indice) : " << std::endl;
     int choix;
     std::cin >> choix;
 
@@ -164,53 +155,66 @@ void Partie::jouer_tour(Joueur* j) {
         return;
     }
 
-    std::cout << "Que voulez-vous faire avec cette carte ? (1) Défausser, (2) Construire, (3) Construire merveille" << std::endl;
+    std::cout << actuel->getNom() << " : Que voulez-vous faire avec cette carte ? (1) Défausser, (2) Construire, (3) Construire merveille" << std::endl;
     int choix2;
     std::cin >> choix2;
 
+    // Choi de la defausse
     if (choix2 == 1) {
-        //j->defausser_carte(cartesJouables[choix]); // Assuming defausser_carte() is a method in Joueur class
-    } else if (choix2 == 2) {
-        cartesJouables[choix]->jouer_carte(actuel);
-        // Assuming construire_carte() is a method in Joueur class
-    } else if (choix2 == 3) {
-        bool test = actuel->construire_merveille(); // Assuming construire_merveille() is a method in Joueur class
-        if(!test){
-            //On retire la carte des cartes jouables
-            cout << "Merveille construite" << endl;
+        actuel->piece_de_defausse(cartesJouables[choix]); 
+        getPlateau()->ajouter_carte_defausse(cartesJouables[choix]);
+        cout << "Carte Construite !" << endl;
+        //On retire la carte du plateau, elle ne sera plus jamais jouable (c'est plus simple comme ça) et on dit qu'elle est detenu
+        // On la set detenu pour verifier que la carte du dessus est jouable
+        cartesJouables[choix]->setDetenu(true);
+        plateau->retirer_carte(plateau->getAge(), cartesJouables[choix]);
 
-            //On retire la carte du plateau, elle ne sera plus jamais jouable (c'est plus simple comme ça) et on dit qu'elle est detenu
+    // Choi construction de la carte
+    } else if (choix2 == 2) {
+        bool test = cartesJouables[choix]->jouer_carte(actuel);
+        if (test){
+            cout << "Carte Construite !" << endl;
+            //On retire la carte du plateau,comme dans la defausse
             cartesJouables[choix]->setDetenu(true);
             plateau->retirer_carte(plateau->getAge(), cartesJouables[choix]);
         }
-    } else {
+        else{
+            actuel->setPeutRejouer(true);
+            std::cout << "Pas assez de ressources/piece pour la construire, veuillez rejouer." << std::endl;
+        }
+
+    // Choi construire une merveille avec la carte (on rapelle que la carte ne va pas a la defausse lors de la creation d'une merveille)   
+    } else if (choix2 == 3) {
+        bool test = actuel->construire_merveille(); 
+        if(test){
+            cout << "Merveille construite" << endl;
+            //On retire la carte du plateau,comme dans la defausse
+            cartesJouables[choix]->setDetenu(true);
+            plateau->retirer_carte(plateau->getAge(), cartesJouables[choix]);
+        }
+        else {
+            actuel->setPeutRejouer(true);
+            std::cout << "Choix invalide. Veuillez réessayer." << std::endl;
+        }
+    } 
+    else {
+        actuel->setPeutRejouer(true);
         std::cout << "Choix invalide. Veuillez réessayer." << std::endl;
     }
 
-    //changement_joueur(); // Assuming changement_joueur() is a method in Partie class */
+    changement_joueur(); 
 }
 
 void Partie::boucle_partie() {
     // Distribuer Merveille
-    //Faire une méthode assignation adversaire dans partie pour éviter de le faire dans le main
-    j1->setAdversaire(j2);
-    j2->setAdversaire(j1);
-    actuel = j1;
-
     plateau->distribuer_merveille(actuel);
-    // Boucle pour chaque âge
-    for (int i = 0; i < 3; ++i) {
-        // Définir l'âge actuel
+    // Afficher les cartes de l'âge actuel
+    plateau->afficherCartes(plateau->getAge());
 
-        // Afficher les cartes de l'âge actuel
-        plateau->afficherCartes(plateau->getAge());
-
-        // Boucle pour faire toute la partie
-        while (!plateau->end_age(AGE::AGE3)) {
-            // Jouer un tour pour chaque joueur
-
-            jouer_tour(actuel);
-
+    // Boucle pour faire toute la partie
+    while (!plateau->end_age(AGE::AGE3)) {
+        // Jouer un tour pour chaque joueur
+        jouer_tour();
                 //  Vérifier si le joueur a atteint une victoire militaire ou scientifique
                 /*if (joueur->victoire_militaire() || joueur->victoire_scientifique()) {
                     // Si oui, annoncer le joueur gagnant et sortir de la boucle de la partie
@@ -218,17 +222,13 @@ void Partie::boucle_partie() {
                               << (joueur->victoire_militaire() ? "militaire" : "scientifique") << "!" << std::endl;
                     return;
                 }*/
-
-        }
-
-        // Calculer les points à la fin de l'âge
-        int points_j1 = calculer_point(*j1);
-        int points_j2 = calculer_point(*j2);
-
-        // Afficher les points de chaque joueur
-        std::cout << "Points de " << j1->getNom() << ": " << points_j1 << std::endl;
-        std::cout << "Points de " << j2->getNom() << ": " << points_j2 << std::endl;
     }
+    // Calculer les points à la fin de l'âge
+    int points_j1 = calculer_point(*j1);
+    int points_j2 = calculer_point(*j2);
+    // Afficher les points de chaque joueur
+    std::cout << "Points de " << j1->getNom() << ": " << points_j1 << std::endl;
+    std::cout << "Points de " << j2->getNom() << ": " << points_j2 << std::endl;
 
     // Déterminer le gagnant à la fin de la partie
     int points_j1 = calculer_point(*j1);

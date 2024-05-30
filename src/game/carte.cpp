@@ -74,7 +74,7 @@ bool Carte::getDetenu() const {
 
 // -- Carte militaire --
 
-void Carte_militaire::jouer_carte(Joueur* joueur_qui_joue_carte) {
+bool Carte_militaire::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         Partie::getInstance().getPlateau()->getPlateauMilitaire()->deplacement(point_militaire);
@@ -82,6 +82,10 @@ void Carte_militaire::jouer_carte(Joueur* joueur_qui_joue_carte) {
         if (getChainageMilOffert() != Chainage::AUCUN) {
             joueur_qui_joue_carte->ajouterChainage(getChainageMilOffert());
         }
+        return true;
+    }
+    else{
+        return false;
     }
 }
 
@@ -118,22 +122,28 @@ string Carte_ressource::details() const {
 // -- Carte manufacture --
 
 
-void Carte_manufacture::jouer_carte(Joueur* joueur_qui_joue_carte) {
+bool Carte_manufacture::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         joueur_qui_joue_carte->ajouterCarte(this);
         joueur_qui_joue_carte->getRessources()->ajouterRessources(*ressource_offerte);
+        return true;
+    }
+    else{
+        return false;
     }
 }
 
 // -- Carte matière_première --
 
-void Carte_matiere_premiere::jouer_carte(Joueur* joueur_qui_joue_carte) {
+bool Carte_matiere_premiere::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(cout(joueur_qui_joue_carte, this));
         joueur_qui_joue_carte->ajouterCarte(this);
         joueur_qui_joue_carte->getRessources()->ajouterRessources(*ressource_offerte);
+        return true;
     }
+    return false;
 }
 
 // -- Carte commerciales --
@@ -150,7 +160,7 @@ Chainage Carte_commerciales::getChainageCout() const {
     return chainage_cout;
 }
 
-void Carte_commerciales::jouer_carte(Joueur* joueur_qui_joue_carte) {}
+// bool Carte_commerciales::jouer_carte(Joueur* joueur_qui_joue_carte) {}
 
 //Accesseurs des differents type de cartes commerciales
 int Carte_commerciales_piece::getPiece() const { return pieces; }
@@ -160,7 +170,7 @@ Type_Carte Carte_commerciales_bonus::getType()const{return type;}
 
 //jouer_carte pour les type de cartes commerciales
 
-void Carte_commerciales_piece::jouer_carte(Joueur* joueur_qui_joue_carte) {
+bool Carte_commerciales_piece::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         joueur_qui_joue_carte->ajouterCarte(this);
@@ -168,32 +178,43 @@ void Carte_commerciales_piece::jouer_carte(Joueur* joueur_qui_joue_carte) {
             joueur_qui_joue_carte->ajouterChainage(getChainageOffert());
         }
         joueur_qui_joue_carte->ajouter_piece(pieces);
+        return true;
+    }
+    else{
+        return false;
     }
 }
 
-void Carte_commerciales_prix::jouer_carte(Joueur* joueur_qui_joue_carte) {
+bool Carte_commerciales_prix::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         joueur_qui_joue_carte->ajouterCarte(this);
         if (getChainageOffert() != Chainage::AUCUN) {
             joueur_qui_joue_carte->ajouterChainage(getChainageOffert());
         }
+        return true;
+    }
+    else{
+        return false;
     }
 }
 
-void Carte_commerciales_ressources::jouer_carte(Joueur* joueur_qui_joue_carte) {
+bool Carte_commerciales_ressources::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         joueur_qui_joue_carte->ajouterCarte(this);
         if (getChainageOffert() != Chainage::AUCUN) {
             joueur_qui_joue_carte->ajouterChainage(getChainageOffert());
         }
-        //ajouter des demi ressources ? voir avec Bastien
-        //joueur_qui_joue_carte.getRessources()->ajouterRessources(ressource);
+        joueur_qui_joue_carte->ajouter_ressources_partielles(getRessource());
+        return true;
+    }
+    else{
+        return false;
     }
 }
 
-void Carte_commerciales_bonus::jouer_carte(Joueur* joueur_qui_joue_carte) {
+bool Carte_commerciales_bonus::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         joueur_qui_joue_carte->ajouterCarte(this);
@@ -201,12 +222,16 @@ void Carte_commerciales_bonus::jouer_carte(Joueur* joueur_qui_joue_carte) {
             joueur_qui_joue_carte->ajouterChainage(getChainageOffert());
         }
         joueur_qui_joue_carte->ajouter_piece(joueur_qui_joue_carte->nbCarteType(this->type));
+        return true;
+    }
+    else {
+        return false;
     }
 }
 
 // -- Carte civil --
 
-void Carte_civil::jouer_carte(Joueur* joueur_qui_joue_carte) {
+bool Carte_civil::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         int cout_en_pice = cout(joueur_qui_joue_carte, this);
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
@@ -215,8 +240,11 @@ void Carte_civil::jouer_carte(Joueur* joueur_qui_joue_carte) {
             joueur_qui_joue_carte->ajouterChainage(getChainageCivOffert());
         }
         joueur_qui_joue_carte->ajouter_points_victoires(points_victoire);
+        return true;
     }
-    std::cout<< "Fin jouer carte" << std::endl;
+    else{
+        return false;
+    }
 }
 
 // Accesseurs
@@ -226,7 +254,7 @@ Chainage Carte_civil::getChainageCivCout() const { return chainage_cout; }
 
 //--Carte Scientifique (Eliot) à finir
 
-void Carte_scientifique::jouer_carte(Joueur* joueur_qui_joue_carte) {
+bool Carte_scientifique::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         joueur_qui_joue_carte->ajouterCarte(this);
@@ -242,6 +270,10 @@ void Carte_scientifique::jouer_carte(Joueur* joueur_qui_joue_carte) {
         if (joueur_qui_joue_carte->getSymbolScientifique().size() >= 6) {
             //victoire scientifique
         }
+        return true;
+    }
+    else{
+        return false;
     }
 }
 
@@ -258,7 +290,7 @@ Chainage Carte_scientifique::getChainageScientifiqueCout() const {
 //Acesseurs
 Type_Carte Carte_guilde::getType()const{return type;}
 
-void Carte_guilde::jouer_carte(Joueur* joueur_qui_joue_carte) {
+bool Carte_guilde::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
             joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
             joueur_qui_joue_carte->ajouterCarte(this);
@@ -279,7 +311,12 @@ void Carte_guilde::jouer_carte(Joueur* joueur_qui_joue_carte) {
                 joueur_qui_joue_carte->ajouter_piece(joueur_qui_joue_carte->getAdversaire()->nbCarteType(type));
             }
         }
+        return true;
     }
+    else{
+        return false;
+    }
+
 }
 
 

@@ -27,10 +27,10 @@ void Bonus_merveille::offre_jeton_progres(Joueur* j) {
     Plateau *plateau = Partie::getInstance().getPlateau();
 
     // ----- Methode getjetondefausse a def, elle doit renvoyer un vecteur qui contient 
-    // les jetons de la defausses !!!! -----
+    // les jetons de la defausses -----
     std::vector<Jeton_Progres*> jetons_defausee = plateau->getJetonsProgresdefausse();
 
-    // Mélanger les jetons, mt19937 est un generateur de nombre aléatoire utile pour le melange des jetons
+    // Mélanger les jetons, mt19937 est un generateur de nombre aléatoire
     std::random_device rd;
     std::mt19937 g(rd());
     std::shuffle(jetons_defausee.begin(), jetons_defausee.end(), g);
@@ -59,7 +59,6 @@ void Bonus_merveille::offre_jeton_progres(Joueur* j) {
 
 
     // On retire le jeton de la défausse pour ne plus pourvoir le recuperer
-    // ---- Faire la methode ci dessous dans plateau !!!! -----
     plateau->retirer_jeton_defausse(jeton_choisis);
 }
 
@@ -69,6 +68,9 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
     // vérifie chaque attribut du bonus et les donnes au joueur qui appelle la fonction
     
     //      Offre_ressource : (on attend de modeliser le un parmi plusieur)
+    if (getOffreRessource() != nullptr) {
+        j->ajouter_ressources_partielles(getOffreRessource());
+    }
 
     //      Bonus piece
     if (bonus_piece > 0){
@@ -93,9 +95,8 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
     // Points militaire
 
     if (point_militaire > 0){
-        // ----- Faire le getteur de plateau militaire -----
         Plateau_militaire* plateau_militaire = Partie::getInstance().getPlateau()->getPlateauMilitaire();
-        // ----- Faire une méthode dans plateau militaire pour modifier l'avancement
+        plateau_militaire->deplacement(getPointMilitaire());
     }
 
     // Supprimer Une carte de l'adversaire
@@ -155,7 +156,7 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
 
     // Permet de rejouer le tour
     if (rejouer_tour == true){
-        // ----- A FAIRE : Comment permettre au joueur de rejouer ?? -----
+        j->setPeutRejouer(true);
     }
 
     // Permet au joueur de choisir une carte de la defausse et de la construire

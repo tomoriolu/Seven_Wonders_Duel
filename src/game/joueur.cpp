@@ -47,6 +47,10 @@ void Joueur::ajouter_jeton_progres(Jeton_Progres* jeton) {
    jetons_progres_acquis.push_back(jeton);
 }
 
+void Joueur::ajouter_ressources_partielles(Ressource* ressource){
+    ressources_partielles.push_back(ressource);
+}
+
 void Joueur::retirer_carte(Carte* c) {
     auto it = std::find(cartes.begin(), cartes.end(), c);
     if (it != getCartes().end())
@@ -125,6 +129,12 @@ int Joueur::nbCarteType(Type_Carte type) {
     return count;
 }
 
+
+void Joueur::piece_de_defausse(Carte* c){
+    int nb_carte_jaune = nbCarteType(Type_Carte::COMMERCIAL);
+    setPiece(getPiece() + 2 + nb_carte_jaune);
+}
+
 void Joueur::ajouter_merveille(Merveille* m){
     merveilles_construites.push_back(m);
 }
@@ -187,6 +197,10 @@ bool Joueur::construire_merveille(){
 //Set Adversaire
 void Joueur::setAdversaire(Joueur* adv) {
     adversaire = adv;
+}
+
+void Joueur::setPeutRejouer(bool rejoue){
+    peut_rejouer = rejoue;
 }
 
 std::vector<Merveille*> Joueur::getPlayableWonders() {

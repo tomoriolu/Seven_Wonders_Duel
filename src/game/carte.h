@@ -14,15 +14,26 @@ class Joueur;
 
 //CLASSE MERE : CARTE 
 class Carte {
+
+protected:
+    std::string nom;
+    Ressource* cout_construction;
+    int cout_piece;
+
+    //Disposition pour le plateau (Eliot)
+    bool cachee;
+    std::vector<Carte*> fils; //Si fils vide alors la carte est jouable
+    bool detenu = false;
+
+
+    // Méthode jouer_carte virtuel pure il faudra surcharger cette méthode dans les classes dérivées
+    bool peut_construire(Joueur* j, Carte* c);
+    int cout(Joueur* j, Carte* c);
+
 public:
-
     Carte(string n, int piece, int bois, int fer, int argile, int verre, int papyrus);
-
     // Constructeur surchargé qui prend un objet ressource
-    // Bastien : Je pense pas que construire une carte à partir d'une autre ressource soit une bonne idée car on pert le principe de composition et on ne gère
-    //           pas la destruction de la ressource initiale
     Carte(const std::string& n, const Ressource* r, int p);
-
     // Destructeur virtuel
     virtual ~Carte(); //On alloue dynamiquement pour les ressources, il faut le modifier pour libérer la mémoire cout_construction
 
@@ -31,7 +42,6 @@ public:
     Ressource* getCoutConstruction() const;
     int getCoutPiece() const;
     bool getDetenu() const;
-
 
     virtual string details() const {
         stringstream ss;
@@ -55,12 +65,14 @@ public:
             os << "/ " << "Cette carte n'est pas jouable\n";
         }
         if (!carte.estCachee()) {
-            os << "/ " << carte.details();  // Utilisez ceci si details() est défini correctement
+            os << "/ " << carte.details(); 
         }
         os << "-------------------------\n";
         return os;
     }
 
+    // Méthode virtuelle pure qui doit être surcharge dans toute les classes filles ! 
+    virtual bool jouer_carte(Joueur* joueur_qui_joue_carte) = 0;
 
     //Disposition pour le plateau
     void ajouterFils(Carte* carte);
@@ -71,24 +83,6 @@ public:
     bool estJouable() const;
 
     void afficherFils() const;
-
-
-    virtual void jouer_carte(Joueur* joueur_qui_joue_carte) = 0;
-protected:
-    std::string nom;
-    Ressource* cout_construction;
-    int cout_piece;
-
-    //Disposition pour le plateau (Eliot)
-    bool cachee;
-    std::vector<Carte*> fils; //Si fils vide alors la carte est jouable
-    bool detenu = false;
-
-
-    // Méthode jouer_carte virtuel pure il faudra surcharger cette méthode dans les classes dérivées
-    bool peut_construire(Joueur* j, Carte* c);
-    int cout(Joueur* j, Carte* c);
-
 };
 
 
@@ -112,7 +106,7 @@ public:
     Chainage getChainageMilOffert() const;
     Chainage getChainageMilCout() const;
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     string details() const override {
         stringstream ss;
@@ -147,7 +141,7 @@ public:
     Chainage getChainageCivOffert() const;
     Chainage getChainageCivCout() const;
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     string details() const override {
         stringstream ss;
@@ -174,7 +168,7 @@ protected:
     Carte_ressource(string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
         int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert);
 
-    virtual void jouer_carte(Joueur* joueur_qui_joue_carte) = 0;
+    virtual bool jouer_carte(Joueur* joueur_qui_joue_carte) = 0;
 
 public:
     Ressource* getRessource_offerte() const;
@@ -194,7 +188,7 @@ public:
         Carte_ressource(n, piece, bois, fer, argile, verre, papyrus,
             bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert) {}
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     string details() const override {
         stringstream ss;
@@ -218,7 +212,7 @@ public:
         Carte_ressource(n, piece, bois, fer, argile, verre, papyrus,
             bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert) {}
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 };
 
 
@@ -243,7 +237,7 @@ public:
     Chainage getChainageScientifiqueOffert() const;
     Chainage getChainageScientifiqueCout() const;
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     string details() const override {
         stringstream ss;
@@ -277,7 +271,7 @@ public:
     Chainage getChainageOffert() const;
     Chainage getChainageCout() const;
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     string details() const override {
         stringstream ss;
@@ -299,7 +293,7 @@ public:
         Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus,pt_victoire,offert,cout),
         pieces(piece_offertes) {}
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     int getPiece() const;
 
@@ -315,7 +309,7 @@ public:
         Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire,offert, cout),
         discount(ressource_discount){}
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     Ressource* getDiscount() const;
 
@@ -331,7 +325,7 @@ public:
         Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout),
         ressource(ressource_offertes) {}
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     Ressource* getRessource() const;
 };
@@ -346,7 +340,7 @@ public:
         Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout),
         type(t){}
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
     Type_Carte getType()const;
 };
 
@@ -360,6 +354,6 @@ public:
         Carte(n, piece, bois, fer, argile, verre, papyrus),
         type(t){}
 
-    void jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
     Type_Carte getType()const;
 };

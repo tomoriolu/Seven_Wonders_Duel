@@ -22,10 +22,14 @@ public:
 
     // Méthode pour déplacer le pion sur la piste militaire
     void deplacement(int force) {
-        position += force; // Ajoute la force militaire à la position actuelle
+        position = position + force; // Ajoute la force militaire à la position actuelle
         // Limite la position pour ne pas dépasser les extrémités de la piste
-        if (position > 9) position = 9;
-        else if (position < -9) position = -9;
+        if (position > 9) {
+            position = 9;
+        }
+        else if (position < -9){
+            position = -9;
+        }
     }
 
     
@@ -82,9 +86,7 @@ public:
     // Méthode pour afficher les cartes d'un âge
     void afficherCartes(AGE age) const;
 
-    // ----- Méthode à définir !!! -----
     void retirer_jeton_defausse(Jeton_Progres* j);
-    // ----- Méthode à définir !!! -----
     void retirer_carte_defausse(Carte* c);
 
 private:
@@ -115,5 +117,7 @@ public:
     }
 
     void retirer_carte(AGE age, Carte* carte);
+
+    void ajouter_carte_defausse(Carte* c);
 
 };
