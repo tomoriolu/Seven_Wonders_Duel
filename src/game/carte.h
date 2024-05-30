@@ -271,8 +271,6 @@ public:
     Chainage getChainageOffert() const;
     Chainage getChainageCout() const;
 
-    bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
-
     string details() const override {
         stringstream ss;
         ss << Carte::details();
