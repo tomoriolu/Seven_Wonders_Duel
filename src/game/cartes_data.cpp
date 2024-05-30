@@ -16,14 +16,17 @@ Carte_militaire ecurie("Écurie", 0, 1, 0, 0, 0, 0, 1, Chainage_Militaire::FER, 
 Carte_civil theatre("Théâtre",0,0,0,0,0,0,3,Chainage_Civil::MASQUE,Chainage_Civil::AUCUN);
 Carte_civil autel("Autel",0,0,0,0,0,0,3,Chainage_Civil::LUNE,Chainage_Civil::AUCUN);
 Carte_civil bains("Bains",0,0,1,0,0,0,3,Chainage_Civil::GOUTTE,Chainage_Civil::AUCUN);
+
 Carte_matiere_premiere bassin_argileux("Bassin argileux",0,0,0,0,0,0,0,0,1,0,0);
 Carte_matiere_premiere exploitation("Exploitation",1,0,0,0,0,0,1,0,0,0,0);
 Carte_matiere_premiere chantier("Chantier",0,0,0,0,0,0,1,0,0,0,0);
 Carte_matiere_premiere cavite("Cavité",1,0,0,0,0,0,0,0,1,0,0);
 Carte_matiere_premiere gisement("Gisement",0,0,0,0,0,0,0,0,1,0,0);
 Carte_matiere_premiere mine("Mine",1,0,0,0,0,0,0,1,0,0,0);
+
 Carte_manufacture presse("Presse",1,0,0,0,0,0,0,0,0,0,1);
 Carte_manufacture verrerie("Verrerie",1,0,0,0,0,0,0,0,0,1,0);
+
 Carte_scientifique scriptorium ("Scriptorium",2,0,0,0,0,0,Symbol_Scientifique::PLUME,0,Chainage_Scientifique::LIVRE,Chainage_Scientifique::AUCUN);
 Carte_scientifique officine ("Officine",2,0,0,0,0,0,Symbol_Scientifique::BOL,0,Chainage_Scientifique::ENGRENAGE,Chainage_Scientifique::AUCUN);
 Carte_scientifique atelier ("Atelier",0,0,0,0,0,1,Symbol_Scientifique::COMPAS,1,Chainage_Scientifique::AUCUN,Chainage_Scientifique::AUCUN);
@@ -120,16 +123,11 @@ std::vector<Carte*> initialiserCartesAgeI() {
     Carte* c18 = new Carte_scientifique("Atelier", 0, 0, 0, 0, 0, 1, Symbol_Scientifique::COMPAS, 1, Chainage::AUCUN, Chainage::AUCUN);
     Carte* c19 = new Carte_scientifique("Apoticaire", 0, 0, 0, 0, 1, 0, Symbol_Scientifique::ROUE, 1, Chainage::AUCUN, Chainage::AUCUN);
 
-    //Cartes supplémentaires en attendant les vraies pour avoir les 27
-    Carte* c20 = new Carte_matiere_premiere("Bassin argileux", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
-    Carte* c21 = new Carte_matiere_premiere("Exploitation", 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0);
-    Carte* c22 = new Carte_matiere_premiere("Chantier", 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0);
-    Carte* c23 = new Carte_matiere_premiere("Cavité", 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
-    Carte* c24 = new Carte_matiere_premiere("Gisement", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
-    Carte* c25 = new Carte_matiere_premiere("Mine", 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0);
-    Carte* c26 = new Carte_matiere_premiere("Gisement", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
-    Carte* c27 = new Carte_matiere_premiere("Mine", 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0);
-
+    // Cartes commerciales
+  Carte* c20 = new Carte_commerciales_piece("Taverne", 4, Chainage::AMPHORE, Chainage::AUCUN, 0, 0, 0, 0, 0, 0, 0);
+  Carte* c21 = new Carte_commerciales_prix("Dépôt de pierre", new Ressource(0, 1, 0, 0, 0),Chainage::AUCUN,Chainage::AUCUN, 3, 0, 0, 0, 0, 0, 0);
+  Carte* c22 = new Carte_commerciales_prix("Dépôt de bois", new Ressource(1, 0, 0, 0, 0),Chainage::AUCUN,Chainage::AUCUN, 3, 0, 0, 0, 0, 0, 0);
+  Carte* c23 = new Carte_commerciales_prix("Dépôt d'argile", new Ressource(0, 0, 1, 0, 0),Chainage::AUCUN,Chainage::AUCUN, 3, 0, 0, 0, 0, 0, 0);
 
     // Ajouter les cartes au vecteur
     cartes.push_back(c1);
@@ -155,18 +153,13 @@ std::vector<Carte*> initialiserCartesAgeI() {
     cartes.push_back(c21);
     cartes.push_back(c22);
     cartes.push_back(c23);
-    cartes.push_back(c24);
-    cartes.push_back(c25);
-    cartes.push_back(c26);
-    cartes.push_back(c27);
-
 
     // Mélanger les cartes
     std::random_device rd;
     std::mt19937 g(rd());
     std::shuffle(cartes.begin(), cartes.end(), g);
 
-    //On veut 20 cartes pour l'âge 1, on enlève les 7 dernières du vecteur après mélange.
+    //On veut 20 cartes pour l'âge 1, on enlève les 3 dernières du vecteur après mélange.
     cartes.resize(20);
 
     // Attribue les relations de parenté en fonction de leur position après le mélange
