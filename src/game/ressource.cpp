@@ -248,10 +248,17 @@ int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, Joueur& j, Carte
         }
         // On retourne le nombre de piece
         delete tmp_reste_a_payer;
-        return piece_a_payer;
+        if (c != nullptr){
+            piece_a_payer = piece_a_payer + c->getCoutPiece();
         }
+        return piece_a_payer;
+    }
     else {
-        return 0;
+        int piece_a_payer = 0;
+        if (c != nullptr){
+            piece_a_payer = piece_a_payer + c->getCoutPiece();
+        }
+        return piece_a_payer;
     }
 
 
