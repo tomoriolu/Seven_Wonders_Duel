@@ -3,6 +3,7 @@
 #include <algorithm> // Pour std::find
 #include "ressources.h"
 // -- Carte --
+//test QT
 
 // Constructeur classique
 Carte::Carte(std::string n, int piece, int bois, int fer, int argile, int verre, int papyrus)
