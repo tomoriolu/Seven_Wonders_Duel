@@ -155,6 +155,7 @@ bool Carte_matiere_premiere::jouer_carte(Joueur joueur_qui_joue_carte) {
         }
         joueur_qui_joue_carte.ajouterCarte(this);
         joueur_qui_joue_carte.getRessources()->ajouterRessources(*ressource_offerte);
+        std::cout<<"construite";
         return true;
     }
     else {
