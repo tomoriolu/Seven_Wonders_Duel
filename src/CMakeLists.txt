@@ -7,15 +7,22 @@ project(SevenWondersDuel VERSION 1.0 DESCRIPTION "7 Wonders Duel Game Simulation
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
+
 # Add directories to the list of paths to search for include files
 include_directories(${PROJECT_SOURCE_DIR}/game)
+include_directories(${PROJECT_SOURCE_DIR}/gui)
 
 # Collect all the sources
-file(GLOB SOURCES "game/*.cpp")
+file(GLOB SOURCES "game/*.cpp" "gui/*.cpp")
+file(GLOB HEADERS "game/*.h" "gui/*.h")
+
+
 
 # Define the executable with all sources files and the main test file
 add_executable(SevenWondersDuel ${SOURCES} tests/gametests.cpp
         main.cpp
+        game/carte.h game/cartes_data.h game/enum.h game/exception.h game/jeton.h game/joueur.h game/merveille.h game/partie.h game/plateau.h game/ressources.h
+        gui/vuecarte.cpp gui/vuecarte.h gui/vuejoueur.cpp gui/vuejoueur.h gui/vuemerveille.cpp gui/vuemerveille.h gui/vuepartie.cpp gui/vuepartie.h gui/vueplateau.cpp gui/vueplateau.h gui/vueressource.cpp gui/vueressource.h
 )
 
 
