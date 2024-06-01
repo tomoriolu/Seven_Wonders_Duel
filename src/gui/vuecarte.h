@@ -1,17 +1,23 @@
 #ifndef VUECARTE_H
 #define VUECARTE_H
 
-#include <QWidget>
-#include <QPainter>
+#include <QPushButton>
+#include "carte.h"
 
-class VueCarte {
+class VueCarte : public QPushButton {
+    Q_OBJECT
+
 public:
-    VueCarte(const QString& nom, const QPixmap& image);
-    void draw(QPainter *painter, int x, int y) const;
+    explicit VueCarte(Carte* carte, QWidget *parent = nullptr);
+
+signals:
+    void carteCliquee(Carte* carte);  // Déclaration du signal
+
+private slots:
+    void handleButtonClick();  // Déclaration du slot
 
 private:
-    QString nom;
-    QPixmap image;
+    Carte* carte;
 };
 
 #endif // VUECARTE_H

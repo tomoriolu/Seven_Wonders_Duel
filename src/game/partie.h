@@ -40,4 +40,6 @@ public:
     void changement_joueur();
 
     void boucle_partie();
+
+    Joueur* getActuel() const {return actuel;}
 };

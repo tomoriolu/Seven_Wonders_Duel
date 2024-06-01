@@ -4,7 +4,9 @@
 #include <iostream>
 #include "game/joueur.h" // Make sure this path is correct
 
-int main() {
+#include <QApplication>
+
+/*int main() {
     // Create resources for the cards
     Ressource ressource(5, 3, 2, 1, 0);
 
@@ -68,7 +70,7 @@ int main() {
     std::cout << "  Verre: " << joueur1.getRessources()->getVerre() << std::endl;
     std::cout << "  Papyrus: " << joueur1.getRessources()->getPapyrus() << std::endl;
 
-    */
+
 
     //Plateau plateau;
     //plateau.afficherCartes(AGE::AGE1); // Afficher les cartes de l'âge I
@@ -79,4 +81,23 @@ int main() {
     return 0;
 
 
+} */
+
+#include <QApplication>
+#include "vuepartie.h"
+
+int main(int argc, char *argv[])
+{
+    QApplication app(argc, argv);
+
+    // Créer une instance de Partie
+    Partie partie;
+
+    // Créer une instance de VuePartie
+    VuePartie vuePartie(&partie);
+    vuePartie.show();
+    vuePartie.showMaximized();
+
+    // Démarrer la boucle d'événements
+    return app.exec();
 }
