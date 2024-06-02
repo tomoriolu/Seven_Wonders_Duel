@@ -297,9 +297,7 @@ std::vector<Carte*> initialiserCartesAgeIII() {
     cartes.push_back(c18);
     cartes.push_back(c19);
     cartes.push_back(c20);
-    cartes.push_back(c21);
-    cartes.push_back(c22);
-    cartes.push_back(c23);
+
 
     guildes.push_back(g1);
     guildes.push_back(g2);
