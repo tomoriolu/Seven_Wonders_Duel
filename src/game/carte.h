@@ -79,7 +79,7 @@ protected:
     int cout_piece;
 
     //Disposition pour le plateau (Eliot)
-    bool cachee;
+    bool cachee = false;
     std::vector<Carte*> fils; //Si fils vide alors la carte est jouable
     bool detenu = false;
 

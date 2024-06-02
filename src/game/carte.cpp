@@ -11,6 +11,7 @@ Carte::Carte(std::string n, int piece, int bois, int fer, int argile, int verre,
     cout_construction(new Ressource(bois, fer, argile, verre, papyrus))
 {}
 
+/*
 // Constructeur de recopie //Eliot : J'ai modifié, on recopiait sur le même pointeur de ressources //Bastien : Pas de necessité d'un constructeur de recopie ?
 Carte::Carte(const std::string& n, const Ressource* r, int p)
     : nom(n), cout_piece(p) {
@@ -21,7 +22,7 @@ Carte::Carte(const std::string& n, const Ressource* r, int p)
         cout_construction = nullptr;  // Gère le cas où r est nullptr, peut-être mettre une erreur ici? 
     }
 }
-
+*/
 // Destructeur virtuel
 Carte::~Carte() {
     delete cout_construction; //Pas sur pour le & dans le delete // effctivement, pas besoin 
@@ -347,6 +348,12 @@ bool Carte_scientifique::jouer_carte(Joueur joueur_qui_joue_carte) {
                 }
                 else if (jeton_choisi->getNom() == "Urbanisme") {
                     joueur_qui_joue_carte.ajouter_piece(6);
+                }
+                else if (jeton_choisi->getNom() == "Theologie") {
+                    std::vector<Merveille*> merveilles = joueur_qui_joue_carte.getMerveillesPossede();
+                    for (Merveille* m : merveilles) {
+                        m->getBonus()->setRejouerTour(true);
+                    }
                 }
             }
             else {
