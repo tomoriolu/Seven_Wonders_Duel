@@ -56,7 +56,8 @@ enum class Type_Carte {
     SCIENTIFIQUE,
     CIVIL,
     COMMERCIAL,
-    GUILDE
+    GUILDE,
+    MERVEILE
 };
 
 
