@@ -96,6 +96,9 @@ void Partie::changement_joueur() {
     if (actuel->getPeutRejouer() == false){
         actuel = actuel->getAdversaire();
     }
+    else {
+        actuel->setPeutRejouer(false);
+    }
 }
 
 void Partie::jouer_tour() {
