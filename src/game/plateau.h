@@ -66,6 +66,8 @@ private:
     // Methode pour initialiser les merveilles
     void initialiserMerveilles();
 
+    friend class VuePlateau;
+
 public:
     // ----- Constructeur et destructeur à définir !!! -----
     Plateau();
@@ -80,6 +82,7 @@ public:
     std::vector<Jeton_Progres*> getJetonsProgresdefausse() const {return jeton_prog_defausse; }
     Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; }
     std::vector<Carte*> getDefausse() const { return defausse; }
+    std::vector<Merveille*> getListe_merveilles() const {return liste_merveilles;}
 
     
 // Methodes

@@ -30,6 +30,8 @@ add_executable(SevenWondersDuel ${SOURCES} tests/gametests.cpp
         gui/vuedefausse.cpp
         gui/choixdialogue.h
         gui/choixdialogue.cpp
+        gui/merveillesdialogue.h
+        gui/merveillesdialogue.cpp
 )
 
 

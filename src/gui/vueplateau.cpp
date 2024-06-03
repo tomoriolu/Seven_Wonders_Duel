@@ -2,8 +2,8 @@
 #include <QPaintEvent>
 #include "partie.h"
 
-VuePlateau::VuePlateau(Partie* partie, QWidget *parent)
-    : QWidget(parent), plateau(nullptr), partie(partie)
+VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
+    : QWidget(parent), plateau(plateau), partie(partie)
 {
     // Création du QLabel pour le nom du plateau militaire
     QLabel *nomMilitaire = new QLabel("Plateau Militaire", this);

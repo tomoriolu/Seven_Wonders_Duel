@@ -1,6 +1,8 @@
 #include "vuepartie.h"
 #include "partie.h"
 
+#include "merveillesdialogue.h"
+
 
 VuePartie::VuePartie(Partie* partie, QWidget *parent)
     : QWidget(parent), partie(partie)
@@ -72,7 +74,13 @@ VuePartie::VuePartie(Partie* partie, QWidget *parent)
     // Create instances of VueJoueur
     vueJoueur1 = new VueJoueur(nomJoueur1,this);
     vueJoueur2 = new VueJoueur(nomJoueur2,this);
-    plateau = new VuePlateau(partie, this);
+
+    // Distribution des merveilles
+    std::vector<Merveille*> merveilles = partie->getPlateau()->getListe_merveilles();
+    MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles, this);
+    dialogue.exec();
+
+    plateau = new VuePlateau(partie, partie->getPlateau(), this);
 
     plateau->afficherCartesAge(partie->getPlateau(), AGE::AGE1);
 

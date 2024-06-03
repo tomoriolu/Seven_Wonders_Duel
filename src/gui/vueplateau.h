@@ -19,7 +19,7 @@ class VuePlateau : public QWidget {
     Q_OBJECT
 
 public:
-    explicit VuePlateau(Partie* partie, QWidget *parent = nullptr);
+    explicit VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent = nullptr);
     void afficherCartesAge(Plateau* plateau, AGE age);
 
 protected:
