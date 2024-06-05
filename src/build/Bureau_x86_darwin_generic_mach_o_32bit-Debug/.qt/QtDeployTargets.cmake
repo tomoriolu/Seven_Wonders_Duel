@@ -1,0 +1,1 @@
+set(__QT_DEPLOY_TARGET_SevenWondersDuel_FILE /Users/eliot24/lo21-td2-groupe1/src/build/Bureau_x86_darwin_generic_mach_o_32bit-Debug/SevenWondersDuel)

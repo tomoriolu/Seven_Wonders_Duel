@@ -44,4 +44,6 @@ public:
     Joueur* getActuel() const {return actuel;}
     Joueur* getJ1() const {return j1;}
     Joueur* getJ2() const {return j2;}
+
+    void setActuel(Joueur* joueur) {actuel = joueur;}
 };

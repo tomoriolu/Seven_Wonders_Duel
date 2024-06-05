@@ -1,47 +1,123 @@
 #include "merveillesdialogue.h"
+#include <algorithm>
+#include <random>
 
-MerveillesDialogue::MerveillesDialogue(Joueur* joueur1, Joueur* joueur2, const std::vector<Merveille*>& merveilles, QWidget *parent)
-    : QDialog(parent), joueur1(joueur1), joueur2(joueur2), merveilles(merveilles)
+
+MerveillesDialogue::MerveillesDialogue(Joueur* joueur1, Joueur* joueur2, const std::vector<Merveille*>& merveilles, Partie* partie, QWidget *parent)
+    : QDialog(parent), joueur1(joueur1), joueur2(joueur2), merveilles(merveilles), joueurActuel(joueur1), choixRestants(4), choixTotal(0), setActuel(1), partie(partie)
 {
     QVBoxLayout* mainLayout = new QVBoxLayout(this);
 
-    QLabel* labelJoueur1 = new QLabel(QString::fromStdString(joueur1->getNom()), this);
+    labelJoueur1 = new QLabel(QString::fromStdString(joueur1->getNom()), this);
     layoutJoueur1 = new QVBoxLayout;
     layoutJoueur1->addWidget(labelJoueur1);
 
-    QLabel* labelJoueur2 = new QLabel(QString::fromStdString(joueur2->getNom()), this);
+    labelJoueur2 = new QLabel(QString::fromStdString(joueur2->getNom()), this);
     layoutJoueur2 = new QVBoxLayout;
     layoutJoueur2->addWidget(labelJoueur2);
 
     layoutMerveilles = new QHBoxLayout;
-
-    for (Merveille* merveille : merveilles) {
-        QPushButton* button = new QPushButton(QString::fromStdString(merveille->getNom()), this);
-        connect(button, &QPushButton::clicked, [this, merveille, joueur1, joueur2]() {
-            handleChoisirMerveille(joueur1, merveille);  // Joueur 1 choisit d'abord
-        });
-        layoutMerveilles->addWidget(button);
-    }
-
     mainLayout->addLayout(layoutJoueur1);
     mainLayout->addLayout(layoutJoueur2);
     mainLayout->addLayout(layoutMerveilles);
 
     setLayout(mainLayout);
+
+    // Initialisation des sets de merveilles
+    initialiserSetsMerveilles();
+    afficherSetMerveilles(set_1_merveille);
 }
 
-void MerveillesDialogue::handleChoisirMerveille(Joueur* joueur, Merveille* merveille) {
-    joueur->distribuer_merveille(merveille);
+void MerveillesDialogue::initialiserSetsMerveilles() {
+    // Mélanger les 12 merveilles
+    std::vector<Merveille*> merveille_a_distribuer = merveilles;
+    std::random_device rd;
+    std::mt19937 g(rd());
+    std::shuffle(merveille_a_distribuer.begin(), merveille_a_distribuer.end(), g);
 
-    QPushButton* button = qobject_cast<QPushButton*>(sender());
-    if (button) {
-        button->setDisabled(true);  // Désactiver le bouton après choix
+    if (merveille_a_distribuer.size() >= 8) {
+        // Split en 2 sets de 4 merveilles
+        set_1_merveille.assign(merveille_a_distribuer.begin(), merveille_a_distribuer.begin() + 4);
+        set_2_merveille.assign(merveille_a_distribuer.begin() + 4, merveille_a_distribuer.begin() + 8);
+    } else {
+        std::cerr << "Erreur : liste_merveilles doit contenir au moins 8 éléments." << std::endl;
+    }
+}
+
+void MerveillesDialogue::afficherSetMerveilles(const std::vector<Merveille*>& set) {
+    // Nettoyer les boutons précédents
+    QLayoutItem* item;
+    while ((item = layoutMerveilles->takeAt(0)) != nullptr) {
+        delete item->widget();
+        delete item;
     }
 
-    // Change to next player
-    if (joueur == joueur1) {
-        joueur = joueur2;
-    } else {
-        joueur = joueur1;
+    // Ajouter les nouveaux boutons pour le set actuel
+    for (Merveille* merveille : set) {
+        QPushButton* button = new QPushButton(QString::fromStdString(merveille->getNom()), this);
+        connect(button, &QPushButton::clicked, [this, merveille, button]() {
+            handleChoisirMerveille(merveille, button);
+        });
+        layoutMerveilles->addWidget(button);
+    }
+}
+
+void MerveillesDialogue::handleChoisirMerveille(Merveille* merveille, QPushButton* button) {
+    joueurActuel->distribuer_merveille(merveille);
+    button->setDisabled(true);
+
+    // Mettre à jour les layouts des joueurs
+    mettreAJourLayoutMerveilles();
+
+    --choixRestants;
+    ++choixTotal;
+
+    // Définir la séquence des choix
+    if (setActuel == 1) {
+        if (choixTotal == 1) joueurActuel = joueur2;       // j1 -> j2
+        else if (choixTotal == 2) joueurActuel = joueur2;  // j2 -> j2
+        else if (choixTotal == 3) joueurActuel = joueur1;  // j2 -> j1
+    } else if (setActuel == 2) {
+        if (choixTotal == 1) joueurActuel = joueur1;       // j2 -> j1
+        else if (choixTotal == 2) joueurActuel = joueur1;  // j1 -> j1
+        else if (choixTotal == 3) joueurActuel = joueur2;  // j1 -> j2
+    }
+
+    if (choixRestants == 0) {
+        // Réinitialiser pour le prochain set de merveilles
+        choixRestants = 4;
+        choixTotal = 0;
+        ++setActuel;
+        joueurActuel = (setActuel == 2) ? joueur2 : joueur1;
+
+        if (setActuel == 2) {
+            afficherSetMerveilles(set_2_merveille);
+        } else {
+            accept(); // Fermer le dialogue après avoir distribué les deux sets
+        }
+    }
+}
+
+void MerveillesDialogue::mettreAJourLayoutMerveilles() {
+    // Nettoyer les layouts des merveilles des joueurs
+    QLayoutItem* item;
+    while ((item = layoutJoueur1->takeAt(1)) != nullptr) {
+        delete item->widget();
+        delete item;
+    }
+    while ((item = layoutJoueur2->takeAt(1)) != nullptr) {
+        delete item->widget();
+        delete item;
+    }
+
+    // Ajouter les merveilles de chaque joueur à leur layout respectif
+    for (Merveille* merveille : partie->getJ1()->getMerveillesPossede()) {
+        QLabel* merveilleLabel = new QLabel(QString::fromStdString(merveille->getNom()), this);
+        layoutJoueur1->addWidget(merveilleLabel);
+    }
+
+    for (Merveille* merveille : partie->getJ2()->getMerveillesPossede()) {
+        QLabel* merveilleLabel = new QLabel(QString::fromStdString(merveille->getNom()), this);
+        layoutJoueur2->addWidget(merveilleLabel);
     }
 }

@@ -13,6 +13,7 @@
 #include "plateau.h"
 #include "vuecarte.h"
 #include "vuedefausse.h"
+#include "vuejoueur.h"
 #include "choixdialogue.h"
 
 class VuePlateau : public QWidget {
@@ -32,12 +33,19 @@ private slots:
     void handleConstruireMerveille(Carte* carte);
     void ouvrirDefausse();
     void refreshCartes();
+    void afficherJetonsProgres();
 
 private:
+    void mettreAJourStylesJoueurs();
+    void refreshJoueurs();
+
     QGridLayout* layoutCartes;
     VueDefausse* vuedefausse = nullptr;
     Plateau* plateau;
     Partie* partie;
+    VueJoueur* vueJoueur1;
+    VueJoueur* vueJoueur2;
+    QHBoxLayout* layoutJetonsProgres;
 };
 
 #endif // VUEPLATEAU_H
