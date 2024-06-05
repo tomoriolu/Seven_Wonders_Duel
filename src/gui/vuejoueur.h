@@ -1,6 +1,7 @@
 #ifndef VUEJOUEUR_H
 #define VUEJOUEUR_H
 
+#include "joueur.h"
 #include <QWidget>
 #include <QLabel>
 #include <QVBoxLayout>
@@ -13,11 +14,16 @@ class VueJoueur : public QWidget
     Q_OBJECT
 
 public:
-    explicit VueJoueur(const std::string &nomJoueur, QWidget *parent = nullptr);
+    explicit VueJoueur(Joueur* actuel, Joueur* joueur, QWidget *parent = nullptr);
     std::string getnomJoueur() const;
+    void setActif(bool actif); // Modifié pour prendre un booléen
+    void refresh(); // Nouvelle méthode
 private slots:
     void ouvrirVueMesCartes();
 private:
+    Joueur* joueur;
+    Joueur* actuel;
+
     QPushButton *button;
     VueMesCartes *vuemescartes;
     std::string m_nomJoueur;

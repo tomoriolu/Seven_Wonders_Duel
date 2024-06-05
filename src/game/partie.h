@@ -51,4 +51,6 @@ public:
 
     void setVictoireScientifique () {victoire_scientifique = true; } 
     void setVictoireMilitaire () {victoire_militaire = true; } 
+
+    void setActuel(Joueur* joueur) {actuel = joueur;}
 };

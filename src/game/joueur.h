@@ -56,6 +56,7 @@ public:
     const bool getPeutRejouer() const { return peut_rejouer; }
 
     void setPointsVictoire(int p) {pointsVictoire = p;}
+    void setNom(string n) {nom = n;}
     void setPiece(int p) {piece = p;}
     void ajouter_merveille(Merveille* m);
     void distribuer_merveille(Merveille* m);

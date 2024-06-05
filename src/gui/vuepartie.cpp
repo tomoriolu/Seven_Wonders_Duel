@@ -69,16 +69,17 @@ VuePartie::VuePartie(Partie* partie, QWidget *parent)
         }
     }
 
+    partie->getJ1()->setNom(nomJoueur1);
+    partie->getJ2()->setNom(nomJoueur2);
 
 
-    // Create instances of VueJoueur
-    vueJoueur1 = new VueJoueur(nomJoueur1,this);
-    vueJoueur2 = new VueJoueur(nomJoueur2,this);
+
+
 
     // Distribution des merveilles
-    std::vector<Merveille*> merveilles = partie->getPlateau()->getListe_merveilles();
-    MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles, this);
-    dialogue.exec();
+    //std::vector<Merveille*> merveilles = partie->getPlateau()->getListe_merveilles();
+    //MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles,partie, this);
+    //dialogue.exec();
 
     plateau = new VuePlateau(partie, partie->getPlateau(), this);
 

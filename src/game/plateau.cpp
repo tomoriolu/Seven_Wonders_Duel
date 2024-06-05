@@ -4,6 +4,7 @@
 #include "cartes_data.h" // Inclure le fichier des données de cartes
 #include <algorithm>
 #include <random>
+#include "merveillesdialogue.h"
 
 
 
@@ -99,7 +100,7 @@ void Plateau::distribuer_set_4_merveilles(std::vector<Merveille*> set_a_distribu
     // On ajoute la merveille choisis au joueur et on la met a nullptr dans le set pour les futur choi
     Merveille* merveille_choisie = set_a_distribuer[choix - 1];
     joueur_1er_choix->distribuer_merveille(merveille_choisie);
-    set_a_distribuer[choix - 1] = nullptr; 
+    set_a_distribuer[choix - 1] = nullptr;
 
     // le joueur adverse choisit deux merveilles
     Joueur* adversaire = joueur_1er_choix->getAdversaire();
@@ -113,7 +114,7 @@ void Plateau::distribuer_set_4_merveilles(std::vector<Merveille*> set_a_distribu
         // On ajoute la merveille choisis au joueur et on la met a nullptr dans le set pour les futur choi
         merveille_choisie = set_a_distribuer[choix - 1];
         adversaire->distribuer_merveille(merveille_choisie);
-        set_a_distribuer[choix - 1] = nullptr; 
+        set_a_distribuer[choix - 1] = nullptr;
     }
 
     // on donne la derniere merveille au premier joueur
