@@ -12,6 +12,7 @@
 #include <vector>
 #include "plateau.h"
 #include "vuecarte.h"
+#include "vuejoueur.h"
 #include "vuedefausse.h"
 #include "choixdialogue.h"
 
@@ -34,10 +35,13 @@ private slots:
     void refreshCartes();
 
 private:
+    VueJoueur* vueJoueur1;
+    VueJoueur* vueJoueur2;
     QGridLayout* layoutCartes;
     VueDefausse* vuedefausse = nullptr;
     Plateau* plateau;
     Partie* partie;
+    void refreshJoueurs();
 };
 
 #endif // VUEPLATEAU_H

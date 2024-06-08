@@ -13,15 +13,15 @@ VuePartie::VuePartie(Partie* partie, QWidget *parent)
     menuBar = new QMenuBar(this);
     menuPartie = new QMenu("Menu", this);
     actionNouvellePartie2J = new QAction("2 joueurs", this);
-    actionNouvellePartie1J = new QAction("1 joueur", this);
+    //actionNouvellePartie1J = new QAction("1 joueur", this);
 
     menuPartie->addAction(actionNouvellePartie2J);
-    menuPartie->addAction(actionNouvellePartie1J);
+    //menuPartie->addAction(actionNouvellePartie1J);
 
     menuBar->addMenu(menuPartie);
 
     connect(actionNouvellePartie2J, &QAction::triggered, this, &VuePartie::nouvellePartie2J);
-    connect(actionNouvellePartie1J, &QAction::triggered, this, &VuePartie::nouvellePartie1J);
+    //connect(actionNouvellePartie1J, &QAction::triggered, this, &VuePartie::nouvellePartie1J);
 
     // Create a layout for the main widget that includes the menu bar
     QVBoxLayout *mainLayout = new QVBoxLayout(this);
@@ -30,17 +30,18 @@ VuePartie::VuePartie(Partie* partie, QWidget *parent)
     // Initial layout setup before asking player names
     setLayout(mainLayout);
 }
-void VuePartie::nouvellePartie1J()
+
+/*void VuePartie::nouvellePartie1J()
 {
     demanderNomJoueur();
 
     // Create instances of VueJoueur
-    vueJoueur1 = new VueJoueur(nomJoueur1, this);
-    vueJoueur2 = new VueJoueur(nomJoueur2, this);
+    //vueJoueur1 = new VueJoueur(partie->getJ1(), this);
+    //vueJoueur2 = new VueJoueur(partie->getJ2(), this);
 
     // Distribution des merveilles
     std::vector<Merveille*> merveilles = partie->getPlateau()->getListe_merveilles();
-    MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles, this);
+    MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles, partie, this);
     dialogue.exec();
 
     plateau = new VuePlateau(partie, partie->getPlateau(), this);
@@ -78,39 +79,30 @@ void VuePartie::nouvellePartie1J()
     }
     setLayout(mainLayout);
 }
+*/
+
 void VuePartie::nouvellePartie2J()
 {
     demanderNomsJoueurs();
 
     // Create instances of VueJoueur
-    vueJoueur1 = new VueJoueur(nomJoueur1, this);
-    vueJoueur2 = new VueJoueur(nomJoueur2, this);
+
 
     // Distribution des merveilles
     std::vector<Merveille*> merveilles = partie->getPlateau()->getListe_merveilles();
-    MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles, this);
+    MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles, partie,this);
     dialogue.exec();
 
     plateau = new VuePlateau(partie, partie->getPlateau(), this);
 
     plateau->afficherCartesAge(partie->getPlateau(), AGE::AGE1);
 
-    QFrame *frameJoueur1 = new QFrame(this);
-    frameJoueur1->setFrameStyle(QFrame::Box | QFrame::Raised);
-    frameJoueur1->setMaximumSize(600, 500);
-    QVBoxLayout *layoutJoueur1 = new QVBoxLayout(frameJoueur1);
-    layoutJoueur1->addWidget(vueJoueur1);
 
     QFrame *framePlateau = new QFrame(this);
     framePlateau->setFrameStyle(QFrame::Box | QFrame::Raised);
     QVBoxLayout *layoutPlateau = new QVBoxLayout(framePlateau);
     layoutPlateau->addWidget(plateau);
 
-    QFrame *frameJoueur2 = new QFrame(this);
-    frameJoueur2->setFrameStyle(QFrame::Box | QFrame::Raised);
-    frameJoueur2->setMaximumSize(600, 500);
-    QVBoxLayout *layoutJoueur2 = new QVBoxLayout(frameJoueur2);
-    layoutJoueur2->addWidget(vueJoueur2);
 
     // Clear the existing layout and add the new widgets
     QVBoxLayout *mainLayout = qobject_cast<QVBoxLayout*>(this->layout());
@@ -120,9 +112,7 @@ void VuePartie::nouvellePartie2J()
             delete item->widget();
             delete item;
         }
-        mainLayout->addWidget(frameJoueur1);
         mainLayout->addWidget(framePlateau);
-        mainLayout->addWidget(frameJoueur2);
     }
 }
 

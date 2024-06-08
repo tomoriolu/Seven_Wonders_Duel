@@ -19,14 +19,12 @@ public:
 
 private slots:
     void nouvellePartie2J();
-    void nouvellePartie1J();
+    //void nouvellePartie1J();
 
 private:
     void demanderNomsJoueurs();
     void demanderNomJoueur();
     Partie* partie;
-    VueJoueur* vueJoueur1;
-    VueJoueur* vueJoueur2;
     VuePlateau* plateau;
     QMenuBar* menuBar;
     QMenu* menuPartie;
