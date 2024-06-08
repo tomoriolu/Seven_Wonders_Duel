@@ -5,6 +5,8 @@
 #include <QVBoxLayout>
 #include <QInputDialog>
 #include <QMessageBox>
+#include <QMenuBar>
+#include <QAction>
 #include "vuejoueur.h"
 #include "vueplateau.h"
 
@@ -14,11 +16,24 @@ class VuePartie : public QWidget
 
 public:
     explicit VuePartie(Partie* partie, QWidget *parent = nullptr);
+
+private slots:
+    void nouvellePartie2J();
+    void nouvellePartie1J();
+
 private:
+    void demanderNomsJoueurs();
+    void demanderNomJoueur();
+    Partie* partie;
     VueJoueur* vueJoueur1;
     VueJoueur* vueJoueur2;
     VuePlateau* plateau;
-    Partie* partie;  // Référence à l'objet Partie
-};
+    QMenuBar* menuBar;
+    QMenu* menuPartie;
+    QAction* actionNouvellePartie2J;
+    QAction* actionNouvellePartie1J;
 
+    std::string nomJoueur1;
+    std::string nomJoueur2;
+};
 #endif // VUEPARTIE_H

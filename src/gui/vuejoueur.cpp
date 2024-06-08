@@ -1,7 +1,7 @@
 #include "vuejoueur.h"
 
 VueJoueur::VueJoueur(const std::string &nomJoueur, QWidget *parent)
-    : QWidget(parent),m_nomJoueur(nomJoueur)
+    : QWidget(parent),m_nomJoueur(nomJoueur), vuemescartes(nullptr)
 {
 
     // Création du QLabel avec le texte "Joueur 1" ou "Joueur 2"

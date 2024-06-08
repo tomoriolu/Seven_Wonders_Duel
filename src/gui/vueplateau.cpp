@@ -3,7 +3,7 @@
 #include "partie.h"
 
 VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
-    : QWidget(parent), plateau(plateau), partie(partie)
+    : QWidget(parent), plateau(plateau), partie(partie), vuedefausse(nullptr)
 {
     // Création du QLabel pour le nom du plateau militaire
     QLabel *nomMilitaire = new QLabel("Plateau Militaire", this);
