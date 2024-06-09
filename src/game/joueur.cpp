@@ -225,3 +225,12 @@ std::vector<Merveille*> Joueur::getPlayableWonders() {
 
     return playableWonders;
 }
+
+bool Joueur::estConstruite(const Merveille* merveille) const {
+    for (const auto& m : merveilles_construites) {
+        if (m == merveille) {
+            return true;
+        }
+    }
+    return false;
+}

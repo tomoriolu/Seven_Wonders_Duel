@@ -236,3 +236,7 @@ std::ostream& operator<<(std::ostream& os, const Merveille& merveille) {
         os << "-------------------------\n";
         return os;
     }
+
+std::string Merveille::getCheminImage() const {
+    return "src/ressources/" + getNom() + ".png"; // Génère le chemin de l'image en fonction du nom
+}
