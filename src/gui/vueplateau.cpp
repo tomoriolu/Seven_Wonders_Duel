@@ -2,6 +2,8 @@
 #include <QPaintEvent>
 #include "partie.h"
 #include "vuejoueur.h"
+#include <QPixmap>
+#include <QDebug>
 
 CustomSlider::CustomSlider(QWidget *parent)
     : QSlider(parent)
@@ -134,8 +136,12 @@ void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
     for (Carte* carte : cartes) {
         if (!carte->getDetenu()) {  // Vérifiez si la carte n'est pas détenue
             QLabel* label = new QLabel(this);
-            QPixmap pixmap(QString::fromStdString(carte->getPngPath()));
-            label->setPixmap(pixmap.scaled(100, 150)); // Redimensionnez l'image si nécessaire
+            QPixmap pixmap(QString::fromStdString(carte->getCheminImage()));
+            if (pixmap.isNull()) {
+                qDebug() << "Erreur : Impossible de charger l'image pour la carte : " << QString::fromStdString(carte->getCheminImage());
+            } else {
+                label->setPixmap(pixmap.scaled(100, 150)); // Redimensionnez l'image si nécessaire
+            }
             layoutCartes->addWidget(label, row, col);
             col++;
             if (col == 4) { // 4 cards per row
@@ -145,6 +151,7 @@ void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
         }
     }
 
+    // Mise à jour des styles des joueurs
 }
 
 void VuePlateau::refreshCartes() {

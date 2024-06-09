@@ -32,14 +32,14 @@ protected:
     int cout(Joueur* j, Carte* c);
 
 public:
-    Carte(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, string png = "");
+    Carte(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, string png);
     // Constructeur surchargé qui prend un objet ressource
     Carte(const std::string& n, const Ressource* r, int p);
     // Destructeur virtuel
     virtual ~Carte(); //On alloue dynamiquement pour les ressources, il faut le modifier pour libérer la mémoire cout_construction
 
     // Accesseurs
-    string getPngPath() const;
+    string getCheminImage() const;
     string getNom() const;
     Ressource* getCoutConstruction() const;
     int getCoutPiece() const;
@@ -100,8 +100,8 @@ private:
     Chainage chainage_cout;
 
 public:
-    Carte_militaire(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_militaire, Chainage offert, Chainage cout,string png= "") :
-        Carte(n, piece, bois, fer, argile, verre, papyrus),
+    Carte_militaire(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_militaire, Chainage offert, Chainage cout,string png) :
+        Carte(n, piece, bois, fer, argile, verre, papyrus, png),
         point_militaire(pt_militaire),
         chainage_offert(offert),
         chainage_cout(cout) {}
@@ -136,8 +136,8 @@ private:
     Chainage chainage_cout;
 
 public:
-    Carte_civil(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage offert, Chainage cout) :
-        Carte(n, piece, bois, fer, argile, verre, papyrus),
+    Carte_civil(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage offert, Chainage cout, string png) :
+        Carte(n, piece, bois, fer, argile, verre, papyrus, png),
         points_victoire(pt_victoire),
         chainage_offert(offert),
         chainage_cout(cout) {}
@@ -171,7 +171,7 @@ protected:
 
     // Peut etre pas le bon constructeur
     Carte_ressource(string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
-        int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert);
+        int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert,string png);
 
     virtual bool jouer_carte(Joueur* joueur_qui_joue_carte) = 0;
 
@@ -189,9 +189,9 @@ class Carte_manufacture : public Carte_ressource {
 
 public:
     Carte_manufacture(string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
-        int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert) :
+        int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert,string png) :
         Carte_ressource(n, piece, bois, fer, argile, verre, papyrus,
-            bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert) {}
+            bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert, png) {}
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
     Type_Carte getTypeCarte() const override;
@@ -214,9 +214,9 @@ class Carte_matiere_premiere : public Carte_ressource {
 
 public:
     Carte_matiere_premiere(string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
-        int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert) :
+        int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert,string png) :
         Carte_ressource(n, piece, bois, fer, argile, verre, papyrus,
-            bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert) {}
+            bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert, png) {}
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
     Type_Carte getTypeCarte() const override;
@@ -236,8 +236,8 @@ private:
 
 public:
     Carte_scientifique(std::string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
-                       Symbol_Scientifique symbol, int pts, Chainage offert, Chainage cout)
-            : Carte(n, piece, bois, fer, argile, verre, papyrus), symbol_scientifique(symbol), points_victoire(pts),
+                       Symbol_Scientifique symbol, int pts, Chainage offert, Chainage cout,string png)
+            : Carte(n, piece, bois, fer, argile, verre, papyrus, png), symbol_scientifique(symbol), points_victoire(pts),
               chainage_offert(offert), chainage_cout(cout) {}
     ~Carte_scientifique() override = default;
 
@@ -270,8 +270,8 @@ protected:
 
 public:
 
-    Carte_commerciales(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage offert, Chainage cout) :
-            Carte(n, piece, bois, fer, argile, verre, papyrus),
+    Carte_commerciales(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage offert, Chainage cout, string png) :
+            Carte(n, piece, bois, fer, argile, verre, papyrus, png),
             chainage_offert(offert),
             chainage_cout(cout), points_victoire(pt_victoire) {}
 
@@ -297,8 +297,8 @@ class Carte_commerciales_piece : public Carte_commerciales {
 private:
     int pieces;
 public:     
-    Carte_commerciales_piece(string n, int piece_offertes, Chainage offert, Chainage cout, int piece = 0, int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0) :
-        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus,pt_victoire,offert,cout),
+    Carte_commerciales_piece(string n, int piece_offertes, Chainage offert, Chainage cout, int piece = 0, int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0, string png="") :
+        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus,pt_victoire,offert,cout, png),
         pieces(piece_offertes) {}
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
@@ -313,8 +313,8 @@ class Carte_commerciales_prix : public Carte_commerciales {
 private:
     Ressource* discount;
 public:
-    Carte_commerciales_prix(string n,Ressource* ressource_discount, Chainage offert, Chainage cout, int piece, int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0) :
-        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire,offert, cout),
+    Carte_commerciales_prix(string n,Ressource* ressource_discount, Chainage offert, Chainage cout, int piece, int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0,string png="") :
+        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire,offert, cout, png),
         discount(ressource_discount){}
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
@@ -329,8 +329,8 @@ class Carte_commerciales_ressources : public Carte_commerciales {
 private:
     Ressource* ressource;
 public:
-    Carte_commerciales_ressources(string n, Ressource* ressource_offertes, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire=0) :
-        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout),
+    Carte_commerciales_ressources(string n, Ressource* ressource_offertes, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire=0,string png="") :
+        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout, png),
         ressource(ressource_offertes) {}
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
@@ -344,8 +344,8 @@ class Carte_commerciales_bonus : public Carte_commerciales {
 private:
     Type_Carte type;
 public:
-    Carte_commerciales_bonus(string n,Type_Carte t, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire) :
-        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout),
+    Carte_commerciales_bonus(string n,Type_Carte t, Chainage offert, Chainage cout, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, string png) :
+        Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire, offert, cout, png),
         type(t){}
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
@@ -358,8 +358,8 @@ class Carte_guilde:public Carte{
 private:
     Type_Carte type;
 public:
-    Carte_guilde(string n, Type_Carte t,int piece, int bois, int fer, int argile, int verre, int papyrus) :
-        Carte(n, piece, bois, fer, argile, verre, papyrus),
+    Carte_guilde(string n, Type_Carte t,int piece, int bois, int fer, int argile, int verre, int papyrus,string png) :
+        Carte(n, piece, bois, fer, argile, verre, papyrus, png),
         type(t){}
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;

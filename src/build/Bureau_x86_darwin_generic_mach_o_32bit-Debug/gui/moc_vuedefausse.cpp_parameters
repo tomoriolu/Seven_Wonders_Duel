@@ -1,0 +1,6 @@
+-I/Users/eliot24/lo21-td2-groupe1/src/game
+-I/Users/eliot24/lo21-td2-groupe1/src/gui
+-I/Users/eliot24/lo21-td2-groupe1/src/ressources
+-o
+/Users/eliot24/lo21-td2-groupe1/src/build/Bureau_x86_darwin_generic_mach_o_32bit-Debug/gui/moc_vuedefausse.cpp
+/Users/eliot24/lo21-td2-groupe1/src/gui/vuedefausse.h

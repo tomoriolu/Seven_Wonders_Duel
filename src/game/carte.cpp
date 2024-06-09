@@ -34,8 +34,8 @@ void Carte::setDetenu(bool estDetenu) {
 }
 
 // Accesseurs
-std::string Carte::getPngPath() const {
-    return pngPath;
+std::string Carte::getCheminImage() const {
+    return "/Users/eliot24/lo21-td2-groupe1/src/ressources/" + nom + ".png";
 }
 
 std::string Carte::getNom() const { return nom; }
@@ -123,8 +123,8 @@ Type_Carte Carte_matiere_premiere::getTypeCarte()const { return Type_Carte::RESS
 
 
 Carte_ressource::Carte_ressource(string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
-        int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert) :
-        Carte(n, piece, bois, fer, argile, verre, papyrus),
+        int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert, string png ="") :
+        Carte(n, piece, bois, fer, argile, verre, papyrus, png),
         ressource_offerte(new Ressource(bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert)) {}
 
 string Carte_ressource::details() const {

@@ -88,10 +88,10 @@ void VuePartie::nouvellePartie2J()
     // Create instances of VueJoueur
 
 
-    // Distribution des merveilles
-    std::vector<Merveille*> merveilles = partie->getPlateau()->getListe_merveilles();
-    MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles, partie,this);
-    dialogue.exec();
+    // Distribution des merveilles ----
+    //std::vector<Merveille*> merveilles = partie->getPlateau()->getListe_merveilles();
+    //MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles, partie,this);
+    //dialogue.exec();
 
     plateau = new VuePlateau(partie, partie->getPlateau(), this);
 

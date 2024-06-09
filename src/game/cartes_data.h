@@ -20,6 +20,8 @@ std::vector<Jeton_Progres*> initialiserJetonProgres()
 
 std::vector<Merveille*> initialiserMerveillesData();
 
+string getCheminImage();
+
 #endif // CARTES_DATA_H
 
 
