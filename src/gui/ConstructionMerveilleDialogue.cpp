@@ -1,5 +1,3 @@
-
-
 #include "ConstructionMerveilleDialogue.h"
 #include <QMessageBox>
 #include <QDebug>

@@ -1,5 +1,5 @@
-#ifndef CONSTRUCTIONMERVEILLE_H
-#define CONSTRUCTIONMERVEILLE_H
+#ifndef CONSTRUCTIONMERVEILLEDIALOGUE_H
+#define CONSTRUCTIONMERVEILLEDIALOGUE_H
 
 #include <QDialog>
 #include <QVBoxLayout>
@@ -21,4 +21,5 @@ private:
     Joueur* joueur;
     QVBoxLayout* layoutMerveilles;
 };
+
 #endif
