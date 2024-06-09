@@ -16,7 +16,8 @@ class Joueur;
 class Carte {
 
 protected:
-    std::string nom;
+    string pngPath;
+    string nom;
     Ressource* cout_construction;
     int cout_piece;
 
@@ -31,13 +32,14 @@ protected:
     int cout(Joueur* j, Carte* c);
 
 public:
-    Carte(string n, int piece, int bois, int fer, int argile, int verre, int papyrus);
+    Carte(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, string png = "");
     // Constructeur surchargé qui prend un objet ressource
     Carte(const std::string& n, const Ressource* r, int p);
     // Destructeur virtuel
     virtual ~Carte(); //On alloue dynamiquement pour les ressources, il faut le modifier pour libérer la mémoire cout_construction
 
     // Accesseurs
+    string getPngPath() const;
     string getNom() const;
     Ressource* getCoutConstruction() const;
     int getCoutPiece() const;
@@ -97,7 +99,7 @@ private:
     Chainage chainage_cout;
 
 public:
-    Carte_militaire(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_militaire, Chainage offert, Chainage cout) :
+    Carte_militaire(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_militaire, Chainage offert, Chainage cout,string png= "") :
         Carte(n, piece, bois, fer, argile, verre, papyrus),
         point_militaire(pt_militaire),
         chainage_offert(offert),

@@ -73,9 +73,10 @@ void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
     int row = 0, col = 0;
     for (Carte* carte : cartes) {
         if (!carte->getDetenu()) {  // Vérifiez si la carte n'est pas détenue
-            VueCarte* vueCarte = new VueCarte(carte, this);
-            connect(vueCarte, &VueCarte::carteCliquee, this, &VuePlateau::handleCarteCliquee);
-            layoutCartes->addWidget(vueCarte, row, col);
+            QLabel* label = new QLabel(this);
+            QPixmap pixmap(QString::fromStdString(carte->getPngPath()));
+            label->setPixmap(pixmap.scaled(100, 150)); // Redimensionnez l'image si nécessaire
+            layoutCartes->addWidget(label, row, col);
             col++;
             if (col == 4) { // 4 cards per row
                 col = 0;
@@ -83,6 +84,7 @@ void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
             }
         }
     }
+
 }
 
 void VuePlateau::refreshCartes() {

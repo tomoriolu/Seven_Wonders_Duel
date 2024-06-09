@@ -11,7 +11,7 @@ std::vector<Carte*> initialiserCartesAgeI() {
     std::vector<Carte*> cartes;
 
     // age1
-    Carte* c1 = new Carte_militaire("Caserne", 0, 0, 0, 1, 0, 0, 1, Chainage::EPEE, Chainage::AUCUN);
+    Carte* c1 = new Carte_militaire("Caserne", 0, 0, 0, 1, 0, 0, 1, Chainage::EPEE, Chainage::AUCUN,"src/ressources/academie.png" );
     Carte* c2 = new Carte_militaire("Tour de garde", 0, 0, 0, 0, 0, 0, 1, Chainage::AUCUN, Chainage::AUCUN);
     Carte* c3 = new Carte_militaire("Palissade", 2, 0, 0, 0, 0, 0, 1, Chainage::TOUR, Chainage::AUCUN);
     Carte* c4 = new Carte_militaire("Écurie", 0, 1, 0, 0, 0, 0, 1, Chainage::FER, Chainage::AUCUN);
