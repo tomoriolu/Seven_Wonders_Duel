@@ -82,7 +82,7 @@ bool Carte_militaire::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         if (joueur_qui_joue_carte->getAdversaire()->possede_jeton_progres("Économie")) {
-            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte), this);
+            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte, this));
         }
         if (joueur_qui_joue_carte->possede_jeton_progres("Strategie")) {
             Partie::getInstance().getPlateau()->getPlateauMilitaire()->deplacement(point_militaire + 1);
@@ -144,7 +144,7 @@ bool Carte_manufacture::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         if (joueur_qui_joue_carte->getAdversaire()->possede_jeton_progres("Économie")) {
-            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte), this);
+            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte, this));
         }
         joueur_qui_joue_carte->ajouterCarte(this);
         joueur_qui_joue_carte->getRessources()->ajouterRessources(*ressource_offerte);
@@ -161,7 +161,7 @@ bool Carte_matiere_premiere::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(cout(joueur_qui_joue_carte, this));
         if (joueur_qui_joue_carte->getAdversaire()->possede_jeton_progres("Économie")) {
-            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte), this);
+            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte, this));
         }
         joueur_qui_joue_carte->ajouterCarte(this);
         joueur_qui_joue_carte->getRessources()->ajouterRessources(*ressource_offerte);
@@ -184,13 +184,14 @@ Chainage Carte_commerciales::getChainageCout() const {
     return chainage_cout;
 }
 
+
 // bool Carte_commerciales::jouer_carte(Joueur* joueur_qui_joue_carte) {}
 
 //Accesseurs des differents type de cartes commerciales
 int Carte_commerciales_piece::getPiece() const { return pieces; }
 Ressource* Carte_commerciales_prix::getDiscount() const { return discount; }
 Ressource* Carte_commerciales_ressources::getRessource() const { return ressource; }
-Type_Carte Carte_commerciales_bonus::getType()const{return type;}
+
 
 //jouer_carte pour les type de cartes commerciales
 
@@ -198,7 +199,7 @@ bool Carte_commerciales_piece::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         if (joueur_qui_joue_carte->getAdversaire()->possede_jeton_progres("Économie")) {
-            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte), this);
+            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte,this));
         }
         joueur_qui_joue_carte->ajouterCarte(this);
         if (getChainageOffert() != Chainage::AUCUN) {
@@ -217,7 +218,7 @@ bool Carte_commerciales_prix::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         if (joueur_qui_joue_carte->getAdversaire()->possede_jeton_progres("Économie")) {
-            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte), this);
+            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte, this));
         }
         joueur_qui_joue_carte->ajouterCarte(this);
         if (getChainageOffert() != Chainage::AUCUN) {
@@ -235,7 +236,7 @@ bool Carte_commerciales_ressources::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         if (joueur_qui_joue_carte->getAdversaire()->possede_jeton_progres("Économie")) {
-            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte), this);
+            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte, this));
         }
         joueur_qui_joue_carte->ajouterCarte(this);
         if (getChainageOffert() != Chainage::AUCUN) {
@@ -254,7 +255,7 @@ bool Carte_commerciales_bonus::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         if (joueur_qui_joue_carte->getAdversaire()->possede_jeton_progres("Économie")) {
-            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte));
+            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte, this));
         }
         joueur_qui_joue_carte->ajouterCarte(this);
         if (getChainageOffert() != Chainage::AUCUN) {
@@ -269,6 +270,10 @@ bool Carte_commerciales_bonus::jouer_carte(Joueur* joueur_qui_joue_carte) {
     }
 }
 
+Type_Carte Carte_commerciales_bonus::getTypeCarte() const{
+    return type;
+}
+
 // -- Carte civil --
 
 bool Carte_civil::jouer_carte(Joueur* joueur_qui_joue_carte) {
@@ -280,9 +285,9 @@ bool Carte_civil::jouer_carte(Joueur* joueur_qui_joue_carte) {
     }
     if (peut_construire(joueur_qui_joue_carte, this)) {
         int cout_en_piece = cout(joueur_qui_joue_carte, this);
-        joueur_qui_joue_carte->ajouter_piece(-cout_en_piece));
+        joueur_qui_joue_carte->ajouter_piece(-cout_en_piece);
         if (joueur_qui_joue_carte->getAdversaire()->possede_jeton_progres("Économie")) {
-            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte), this);
+            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte, this));
         }
         joueur_qui_joue_carte->ajouterCarte(this);
         if (getChainageCivOffert() != Chainage::AUCUN) {
@@ -312,7 +317,7 @@ bool Carte_scientifique::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         if (joueur_qui_joue_carte->getAdversaire()->possede_jeton_progres("Économie")) {
-            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte), this);
+            joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte, this));
         }
         joueur_qui_joue_carte->ajouter_points_victoires(points_victoire);
         joueur_qui_joue_carte->ajouterCarte(this);
@@ -323,14 +328,14 @@ bool Carte_scientifique::jouer_carte(Joueur* joueur_qui_joue_carte) {
             std::cout << "Choisissez un jeton progres (entrez son numero) :\n";
             int i = 1;
             int choix;
-            std::vector<Jeton_Progres*>& jetons = Partie::getInstance().getPlateau()->getJetonsProgresenjeu();
+            std::vector<Jeton_Progres*> jetons = Partie::getInstance().getPlateau()->getJetonsProgresEnJeu();
             for (Jeton_Progres* jeton : jetons) {
                 std::cout << i << "." << jeton->getNom() << "\n";
             }
             std::cin >> choix;
             if (choix > 0 && choix < jetons.size()) {
                 Jeton_Progres* jeton_choisi = jetons[choix - 1];
-                joueur_qui_joue_carte.getJetonsProgres().push_back(jeton_choisi);
+                joueur_qui_joue_carte->ajouter_jeton_progres(jeton_choisi);
                 jetons.erase(std::remove(jetons.begin(), jetons.end(), jeton_choisi), jetons.end());
                 if (jeton_choisi->getNom() == "Loi") {
                     joueur_qui_joue_carte->ajouterSymbolScientifique(Symbol_Scientifique::BALANCE);
@@ -382,14 +387,14 @@ Type_Carte Carte_scientifique::getTypeCarte()const { return Type_Carte::SCIENTIF
 //Cartes guildes
 
 //Acesseurs
-Type_Carte Carte_guilde::getType()const{return type;}
-Type_Carte Carte_guilde::getTypeCarte()const { return Type_Carte::GUILDE; }
+Type_Carte Carte_guilde::getTypeCarte()const{return type;}
+//Type_Carte Carte_guilde::getTypeCarte()const { return Type_Carte::GUILDE; }
 
 bool Carte_guilde::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
             joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
             if (joueur_qui_joue_carte->getAdversaire()->possede_jeton_progres("Économie")) {
-                joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte), this);
+                joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte, this));
             }
             joueur_qui_joue_carte->ajouterCarte(this);
 

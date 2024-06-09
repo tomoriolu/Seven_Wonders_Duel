@@ -52,18 +52,18 @@ std::vector<Carte*> initialiserCartesAgeI() {
     Carte* c1 = new Carte_militaire("Caserne", 0, 0, 0, 1, 0, 0, 1, Chainage::EPEE, Chainage::AUCUN, getCheminImage("Caserne"));
     Carte* c2 = new Carte_militaire("tour_de_garde", 0, 0, 0, 0, 0, 0, 1, Chainage::AUCUN, Chainage::AUCUN,"src/ressources/tour_de_garde.png");
     Carte* c3 = new Carte_militaire("Palissade", 2, 0, 0, 0, 0, 0, 1, Chainage::TOUR, Chainage::AUCUN, getCheminImage("Palissade"));
-    Carte* c4 = new Carte_militaire("Écurie", 0, 1, 0, 0, 0, 0, 1, Chainage::FER, Chainage::AUCUN, getCheminImage("Écurie"));
+    Carte* c4 = new Carte_militaire("ecurie", 0, 1, 0, 0, 0, 0, 1, Chainage::FER, Chainage::AUCUN, getCheminImage("Écurie"));
 
     // Cartes Civiles
-    Carte* c5 = new Carte_civil("Théâtre", 0, 0, 0, 0, 0, 0, 3, Chainage::MASQUE, Chainage::AUCUN, getCheminImage("theatre"));
+    Carte* c5 = new Carte_civil("Theatre", 0, 0, 0, 0, 0, 0, 3, Chainage::MASQUE, Chainage::AUCUN, getCheminImage("theatre"));
     Carte* c6 = new Carte_civil("Autel", 0, 0, 0, 0, 0, 0, 3, Chainage::LUNE, Chainage::AUCUN, getCheminImage("autel"));
     Carte* c7 = new Carte_civil("Bains", 0, 0, 1, 0, 0, 0, 3, Chainage::GOUTTE, Chainage::AUCUN, getCheminImage("Bains"));
 
     // Cartes Matière Première
-    Carte* c8 = new Carte_matiere_premiere("Bassin argileux", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, getCheminImage("Bassin argileux"));
+    Carte* c8 = new Carte_matiere_premiere("Bassin_argileux", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, getCheminImage("Bassin argileux"));
     Carte* c9 = new Carte_matiere_premiere("Exploitation", 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, getCheminImage("Exploitation"));
     Carte* c10 = new Carte_matiere_premiere("Chantier", 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, getCheminImage("Chantier"));
-    Carte* c11 = new Carte_matiere_premiere("Cavité", 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, getCheminImage("Cavité"));
+    Carte* c11 = new Carte_matiere_premiere("Cavite", 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, getCheminImage("Cavité"));
     Carte* c12 = new Carte_matiere_premiere("Gisement", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, getCheminImage("Gisement"));
     Carte* c13 = new Carte_matiere_premiere("Mine", 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, getCheminImage("Mine"));
 
@@ -75,13 +75,13 @@ std::vector<Carte*> initialiserCartesAgeI() {
     Carte* c16 = new Carte_scientifique("Scriptorium", 2, 0, 0, 0, 0, 0, Symbol_Scientifique::PLUME, 0, Chainage::LIVRE, Chainage::AUCUN, getCheminImage("Scriptorium"));
     Carte* c17 = new Carte_scientifique("Officine", 2, 0, 0, 0, 0, 0, Symbol_Scientifique::BOL, 0, Chainage::ENGRENAGE, Chainage::AUCUN, getCheminImage("Officine"));
     Carte* c18 = new Carte_scientifique("Atelier", 0, 0, 0, 0, 0, 1, Symbol_Scientifique::COMPAS, 1, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("atelier"));
-    Carte* c19 = new Carte_scientifique("Apoticaire", 0, 0, 0, 0, 1, 0, Symbol_Scientifique::ROUE, 1, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Apoticaire"));
+    Carte* c19 = new Carte_scientifique("Apothicaire", 0, 0, 0, 0, 1, 0, Symbol_Scientifique::ROUE, 1, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Apoticaire"));
 
     // Cartes commerciales
     Carte* c20 = new Carte_commerciales_piece("Taverne", 4, Chainage::AMPHORE, Chainage::AUCUN, 0, 0, 0, 0, 0, 0, 0, getCheminImage("Taverne"));
-    Carte* c21 = new Carte_commerciales_prix("Dépôt de pierre", new Ressource(0, 1, 0, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 3, 0, 0, 0, 0, 0, 0, getCheminImage("Dépôt de pierre"));
-    Carte* c22 = new Carte_commerciales_prix("Dépôt de bois", new Ressource(1, 0, 0, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 3, 0, 0, 0, 0, 0, 0, getCheminImage("Dépôt de bois"));
-    Carte* c23 = new Carte_commerciales_prix("Dépôt d'argile", new Ressource(0, 0, 1, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 3, 0, 0, 0, 0, 0, 0, getCheminImage("Dépôt d'argile"));
+    Carte* c21 = new Carte_commerciales_prix("Depot_de_pierre", new Ressource(0, 1, 0, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 3, 0, 0, 0, 0, 0, 0, getCheminImage("Dépôt de pierre"));
+    Carte* c22 = new Carte_commerciales_prix("Depot_de_bois", new Ressource(1, 0, 0, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 3, 0, 0, 0, 0, 0, 0, getCheminImage("Dépôt de bois"));
+    Carte* c23 = new Carte_commerciales_prix("Depot_argile", new Ressource(0, 0, 1, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 3, 0, 0, 0, 0, 0, 0, getCheminImage("Dépôt d'argile"));
 
     // Ajouter les cartes au vecteur
     cartes.push_back(c1);

@@ -21,6 +21,7 @@ private:
     int id_joueur;
     std::string nom;
     int pointsVictoire;
+    int pointMilitaire;
     Ressource* ressource;
     std::vector<Jeton_Progres*> jetons_progres_acquis;
     std::vector<Merveille*> merveilles_possede;
@@ -54,6 +55,7 @@ public:
     const std::vector<Merveille*>& getMerveillesPossede() const { return merveilles_possede; }
     const std::vector<Ressource*>& getRessourcesPartielles() const { return ressources_partielles; }
     const bool getPeutRejouer() const { return peut_rejouer; }
+    const std::vector<Jeton_Progres*>& getJetonsAcqui() {return jetons_progres_acquis;}
 
     void setPointsVictoire(int p) {pointsVictoire = p;}
     void setPiece(int p) {piece = p;}

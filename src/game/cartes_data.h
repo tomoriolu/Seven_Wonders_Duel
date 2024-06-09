@@ -16,7 +16,7 @@
 std::vector<Carte*> initialiserCartesAgeI();
 std::vector<Carte*> initialiserCartesAgeII();
 std::vector<Carte*> initialiserCartesAgeIII();
-std::vector<Jeton_Progres*> initialiserJetonProgres()
+std::vector<Jeton_Progres*> initialiserJetonProgres();
 
 std::vector<Merveille*> initialiserMerveillesData();
 

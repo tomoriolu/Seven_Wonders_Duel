@@ -10,18 +10,16 @@
 #include <QPainter>
 #include <QPaintEvent>
 #include <vector>
-
 #include <QSlider>
 #include <QPainter>
 #include <QStyle>
-
 
 #include "plateau.h"
 #include "vuecarte.h"
 #include "vuejoueur.h"
 #include "vuedefausse.h"
 #include "choixdialogue.h"
-
+#include "ConstructionMerveilleDialogue.h"
 
 class CustomSlider : public QSlider
 {
@@ -32,6 +30,21 @@ public:
 
 protected:
     void paintEvent(QPaintEvent *event) override;
+};
+
+class ClickableLabel : public QLabel
+{
+    Q_OBJECT
+
+public:
+    explicit ClickableLabel(QWidget* parent = Q_NULLPTR, Qt::WindowFlags f = Qt::WindowFlags());
+    ~ClickableLabel();
+
+signals:
+    void clicked();
+
+protected:
+    void mousePressEvent(QMouseEvent* event) override;
 };
 
 class VuePlateau : public QWidget {
@@ -61,6 +74,8 @@ private:
     CustomSlider *plateauMilitaire;
     Partie* partie;
     void refreshJoueurs();
+    void updatePlateauMilitaire();
 };
 
 #endif // VUEPLATEAU_H
+

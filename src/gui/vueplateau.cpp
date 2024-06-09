@@ -33,6 +33,17 @@ CustomSlider::CustomSlider(QWidget *parent)
     )");
 }
 
+ClickableLabel::ClickableLabel(QWidget* parent, Qt::WindowFlags f)
+    : QLabel(parent) {
+    setAttribute(Qt::WA_Hover, true);
+}
+
+ClickableLabel::~ClickableLabel() {}
+
+void ClickableLabel::mousePressEvent(QMouseEvent* event) {
+    emit clicked();
+}
+
 VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
     : QWidget(parent), plateau(plateau), partie(partie), vuedefausse(nullptr)
 {
@@ -45,8 +56,8 @@ VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
     plateauMilitaire->setTickInterval(1); // Intervalle entre les graduations
     plateauMilitaire->setEnabled(false); // Rendre le slider non interactif
 
-    vueJoueur1 = new VueJoueur(partie->getJ1(), this);
-    vueJoueur2 = new VueJoueur(partie->getJ2(), this);
+    vueJoueur1 = new VueJoueur(partie,partie->getJ1(), this);
+    vueJoueur2 = new VueJoueur(partie,partie->getJ2(), this);
 
     QFrame *frameJoueur1 = new QFrame(this);
     frameJoueur1->setFrameStyle(QFrame::Box | QFrame::Raised);
@@ -95,7 +106,9 @@ VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
     mainLayout->addLayout(joueursLayout);
 
     setLayout(mainLayout);
+    refreshJoueurs();
 }
+
 void CustomSlider::paintEvent(QPaintEvent *event)
 {
     QSlider::paintEvent(event);
@@ -135,13 +148,16 @@ void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
     int row = 0, col = 0;
     for (Carte* carte : cartes) {
         if (!carte->getDetenu()) {  // Vérifiez si la carte n'est pas détenue
-            QLabel* label = new QLabel(this);
+            ClickableLabel* label = new ClickableLabel(this);
             QPixmap pixmap(QString::fromStdString(carte->getCheminImage()));
             if (pixmap.isNull()) {
                 qDebug() << "Erreur : Impossible de charger l'image pour la carte : " << QString::fromStdString(carte->getCheminImage());
             } else {
                 label->setPixmap(pixmap.scaled(100, 150)); // Redimensionnez l'image si nécessaire
             }
+            connect(label, &ClickableLabel::clicked, [this, carte]() {
+                handleCarteCliquee(carte);
+            });
             layoutCartes->addWidget(label, row, col);
             col++;
             if (col == 4) { // 4 cards per row
@@ -150,8 +166,6 @@ void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
             }
         }
     }
-
-    // Mise à jour des styles des joueurs
 }
 
 void VuePlateau::refreshCartes() {
@@ -167,9 +181,23 @@ void VuePlateau::handleCarteCliquee(Carte* carte) {
 }
 
 void VuePlateau::handleDefausser(Carte* carte) {
-    // Logique pour défausser la carte
-    // ...
+    /*bool test = carte->(partie->getActuel());  // Remplacez par la logique de défausse appropriée
+    if (test) {
+        cout << "Carte Défaussée !" << endl;
+        // On retire la carte du plateau, comme dans la défausse
+        carte->setDetenu(true);
+        plateau->retirer_carte(plateau->getAge(), carte);
+        refreshJoueurs();
+        partie->changement_joueur();
+    }
+    else {
+        partie->getActuel()->setPeutRejouer(true);
+        std::cout << "Erreur lors de la défausse de la carte, veuillez rejouer." << std::endl;
+    }
+    refreshCartes();
+    updatePlateauMilitaire();*/
 }
+
 
 void VuePlateau::handleConstruireBatiment(Carte* carte) {
     bool test = carte->jouer_carte(partie->getActuel());
@@ -186,11 +214,14 @@ void VuePlateau::handleConstruireBatiment(Carte* carte) {
         std::cout << "Pas assez de ressources/piece pour la construire, veuillez rejouer." << std::endl;
     }
     refreshCartes();
+    updatePlateauMilitaire();
 }
 
 void VuePlateau::handleConstruireMerveille(Carte* carte) {
-    // Logique pour construire une merveille
-    // ...
+    ConstructionMerveilleDialogue* dialogue = new ConstructionMerveilleDialogue(partie->getActuel(), this);
+    connect(dialogue, &ConstructionMerveilleDialogue::accepted, this, &VuePlateau::refreshCartes);
+    dialogue->exec();
+    updatePlateauMilitaire();
 }
 
 void VuePlateau::paintEvent(QPaintEvent *event) {
@@ -210,4 +241,8 @@ void VuePlateau::ouvrirDefausse() {
 void VuePlateau::refreshJoueurs() {
     vueJoueur1->refresh();
     vueJoueur2->refresh();
+}
+
+void VuePlateau::updatePlateauMilitaire() {
+    plateauMilitaire->setValue(partie->getPlateau()->getPlateauMilitaire()->getPosition());
 }

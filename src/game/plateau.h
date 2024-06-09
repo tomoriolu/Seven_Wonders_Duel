@@ -82,6 +82,8 @@ public:
     };
 // Accesseurs
     std::vector<Jeton_Progres*> getJetonsProgresdefausse() const {return jeton_prog_defausse; }
+    std::vector<Jeton_Progres*> getJetonsProgresEnJeu() const {return jeton_prog_en_jeu; }
+    std::vector<Jeton_Progres*> getJetonsProgresTotal() const {return jeton_prog_total; }
     Plateau_militaire* getPlateauMilitaire() const {return plateau_militaire; }
     std::vector<Carte*> getDefausse() const { return defausse; }
     std::vector<Merveille*> getListe_merveilles() const {return liste_merveilles;}

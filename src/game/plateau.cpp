@@ -26,7 +26,7 @@ void Plateau::initialiserCartes() {
 }
 
 void Plateau::initialiserJetons() {
-    jeton_prog_total = initialiserJetonsProgres();
+    jeton_prog_total = initialiserJetonProgres();
 
     jeton_prog_en_jeu.push_back(jeton_prog_total[1]);
     jeton_prog_en_jeu.push_back(jeton_prog_total[2]);

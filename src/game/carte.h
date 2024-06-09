@@ -279,7 +279,9 @@ public:
     Chainage getChainageOffert() const;
     Chainage getChainageCout() const;
 
-    Type_Carte getTypeCarte() const override;
+    Type_Carte getTypeCarte() const override {
+        return Type_Carte::COMMERCIAL;
+    }
 
     string details() const override {
         stringstream ss;
@@ -321,6 +323,10 @@ public:
 
     Ressource* getDiscount() const;
 
+    Type_Carte getTypeCarte() const override {
+        return Type_Carte::COMMERCIAL;
+    }
+
 
 };
 
@@ -334,6 +340,9 @@ public:
         ressource(ressource_offertes) {}
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    Type_Carte getTypeCarte() const override {
+        return Type_Carte::COMMERCIAL;
+    }
 
     Ressource* getRessource() const;
 };
@@ -349,7 +358,7 @@ public:
         type(t){}
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
-    Type_Carte getType()const;
+    Type_Carte getTypeCarte()const override;
 };
 
 
@@ -363,5 +372,5 @@ public:
         type(t){}
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
-    Type_Carte getType()const;
+    Type_Carte getTypeCarte()const override;
 };

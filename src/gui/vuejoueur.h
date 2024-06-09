@@ -14,7 +14,7 @@ class VueJoueur : public QWidget {
     Q_OBJECT
 
 public:
-    VueJoueur(Joueur* joueur, QWidget *parent = nullptr);
+    VueJoueur(Partie* partie,Joueur* joueur, QWidget *parent = nullptr);
     std::string getnomJoueur() const;
     void setActif(bool actif);
     void refresh();
@@ -23,6 +23,7 @@ private slots:
     void ouvrirVueMesCartes();
 
 private:
+    Partie* partie;
     Joueur* joueur;
     QLabel* pieces;
     QLCDNumber* nbpiece;

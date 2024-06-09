@@ -1,7 +1,7 @@
 #include "vuejoueur.h"
 
-VueJoueur::VueJoueur(Joueur* joueur, QWidget *parent)
-    : QWidget(parent), joueur(joueur), vuemescartes(nullptr)
+VueJoueur::VueJoueur(Partie* partie,Joueur* joueur, QWidget *parent)
+    : QWidget(parent), joueur(joueur), vuemescartes(nullptr), partie(partie)
 {
     // Création du QLabel avec le texte du nom du joueur
     QLabel *label = new QLabel(QString::fromStdString(joueur->getNom()), this);
@@ -93,6 +93,6 @@ void VueJoueur::refresh() {
     verreLCD->display(ressources->getVerre());
     papyrusLCD->display(ressources->getPapyrus());
 
-    setActif(joueur==Partie::getInstance().getActuel());
+    setActif(joueur==partie->getActuel());
 
 }
