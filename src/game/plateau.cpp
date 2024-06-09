@@ -25,6 +25,22 @@ void Plateau::initialiserCartes() {
     cartes_age_III = initialiserCartesAgeIII();
 }
 
+void Plateau::initialiserJetons() {
+    jeton_prog_total = initialiserJetonsProgres();
+
+    jeton_prog_en_jeu.push_back(jeton_prog_total[1]);
+    jeton_prog_en_jeu.push_back(jeton_prog_total[2]);
+    jeton_prog_en_jeu.push_back(jeton_prog_total[3]);
+    jeton_prog_en_jeu.push_back(jeton_prog_total[4]);
+    jeton_prog_en_jeu.push_back(jeton_prog_total[5]);
+
+    jeton_prog_defausse.push_back(jeton_prog_total[6]);
+    jeton_prog_defausse.push_back(jeton_prog_total[7]);
+    jeton_prog_defausse.push_back(jeton_prog_total[8]);
+    jeton_prog_defausse.push_back(jeton_prog_total[9]);
+    jeton_prog_defausse.push_back(jeton_prog_total[10]);
+}
+
 void Plateau::initialiserMerveilles(){
     liste_merveilles = initialiserMerveillesData();
 }

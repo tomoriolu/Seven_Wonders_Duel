@@ -2,14 +2,13 @@
 #include <string>
 using namespace std;
 
-class Jeton_Progres{
+class Jeton_Progres {
 private:
     string nom;
 
-public: 
-    Jeton_Progres(string n):nom(n){}
-    ~Jeton_Progres();
+public:
+    Jeton_Progres(string n) :nom(n) {}
+    ~Jeton_Progres() = default;
 
-    //methode bonus() renvoie quoi ? 
-    string getNom() const {return nom;}
+    string getNom() const { return nom; }
 };

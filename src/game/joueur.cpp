@@ -77,6 +77,15 @@ bool Joueur::possede_symbole_scientifique(Symbol_Scientifique symbole) const {
     return false;
 }
 
+bool Joueur::possede_jeton_progres(string nomJeton) const {
+    for (Jeton_Progres* j : jetons_progres_acquis) {
+        if (j->getNom() == nomJeton) {
+            return true;
+        }
+    }
+    return false;
+}
+
 
 int Joueur::nbCarteType(Type_Carte type) {
     int count = 0;

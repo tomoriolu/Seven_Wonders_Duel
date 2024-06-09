@@ -6,6 +6,41 @@
 // Create resources for the cards
 Ressource ressource(5, 3, 2, 1, 0);
 
+std::vector<Jeton_Progres*> initialiserJetonProgres() {
+    
+    std::vector<Jeton_Progres*> Jetons;
+
+    Jeton_Progres* j1 = new Jeton_Progres("Mathematique"); 
+    Jeton_Progres* j2 = new Jeton_Progres("Philosophie");
+    Jeton_Progres* j3 = new Jeton_Progres("Urbansime");
+    Jeton_Progres* j4 = new Jeton_Progres("Maconerie");
+    Jeton_Progres* j5 = new Jeton_Progres("Agriculture");
+    Jeton_Progres* j6 = new Jeton_Progres("Stratgie");
+    Jeton_Progres* j7 = new Jeton_Progres("Theologie");
+    Jeton_Progres* j8 = new Jeton_Progres("Economie");
+    Jeton_Progres* j9 = new Jeton_Progres("Loi");
+    Jeton_Progres* j10 = new Jeton_Progres("Architecture");
+
+    Jetons.push_back(j1);
+    Jetons.push_back(j2);
+    Jetons.push_back(j3);
+    Jetons.push_back(j4);
+    Jetons.push_back(j5);
+    Jetons.push_back(j6);
+    Jetons.push_back(j7);
+    Jetons.push_back(j8);
+    Jetons.push_back(j9);
+    Jetons.push_back(j10);
+
+    std::random_device rd;
+    std::mt19937 g(rd());
+    std::shuffle(Jetons.begin(), Jetons.end(), g);
+
+    return Jetons;
+
+    
+}
+
 // Fonction pour initialiser les cartes de l'âge I
 std::vector<Carte*> initialiserCartesAgeI() {
     std::vector<Carte*> cartes;

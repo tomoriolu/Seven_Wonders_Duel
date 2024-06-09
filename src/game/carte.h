@@ -72,6 +72,7 @@ public:
     }
 
     // Méthode virtuelle pure qui doit être surcharge dans toute les classes filles ! 
+    virtual Type_Carte getTypeCarte()const = 0;
     virtual bool jouer_carte(Joueur* joueur_qui_joue_carte) = 0;
 
     //Disposition pour le plateau
@@ -107,6 +108,7 @@ public:
     Chainage getChainageMilCout() const;
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    Type_Carte getTypeCarte() const override;
 
     string details() const override {
         stringstream ss;
@@ -142,6 +144,7 @@ public:
     Chainage getChainageCivCout() const;
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    Type_Carte getTypeCarte() const override;
 
     string details() const override {
         stringstream ss;
@@ -189,6 +192,7 @@ public:
             bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert) {}
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    Type_Carte getTypeCarte() const override;
 
     string details() const override {
         stringstream ss;
@@ -213,6 +217,7 @@ public:
             bois_offert, fer_offert, argile_offert, verre_offert, papyrus_offert) {}
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    Type_Carte getTypeCarte() const override;
 };
 
 
@@ -238,6 +243,7 @@ public:
     Chainage getChainageScientifiqueCout() const;
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    Type_Carte getTypeCarte() const override;
 
     string details() const override {
         stringstream ss;
@@ -270,6 +276,8 @@ public:
     int getPointsVictoire() const;
     Chainage getChainageOffert() const;
     Chainage getChainageCout() const;
+
+    Type_Carte getTypeCarte() const override;
 
     string details() const override {
         stringstream ss;

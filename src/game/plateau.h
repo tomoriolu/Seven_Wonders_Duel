@@ -65,6 +65,8 @@ private:
     void initialiserCartes();
     // Methode pour initialiser les merveilles
     void initialiserMerveilles();
+    //Methode pour initialiser les jetons progres
+    void initialiserJetons();
 
     friend class VuePlateau;
 

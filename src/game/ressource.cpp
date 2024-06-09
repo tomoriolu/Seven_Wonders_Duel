@@ -65,11 +65,14 @@ int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, Joueur& j, Carte
             chainage_cout = c_scientifique->getChainageScientifiqueCout();
         }
         // Si oui, on check si son chainage (getChainage_cout) est différent de Chainage::AUCUN
-        if (chainage_cout != Chainage::AUCUN){
+        if (chainage_cout != Chainage::AUCUN) {
             // Si oui on parcours les chainage du joueur, en verfiant l'egaliste avec le chainage cout
-            for (Chainage chainage_joueur : j.getChainage()){
+            for (Chainage chainage_joueur : j.getChainage()) {
                 // Si == alors on retourne 0 et la carte est gratuite 
-                if (chainage_joueur == chainage_cout){
+                if (chainage_joueur == chainage_cout) {
+                    if (j.possede_jeton_progres("Urbanisme")) {
+                        j.ajouter_piece(4);
+                    }
                     return 0;
                 }
             }
