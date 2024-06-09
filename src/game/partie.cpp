@@ -199,7 +199,7 @@ void Partie::jouer_tour() {
             actuel->setPeutRejouer(true);
             std::cout << "Choix invalide. Veuillez réessayer." << std::endl;
         }
-    } 
+    }
     else {
         actuel->setPeutRejouer(true);
         std::cout << "Choix invalide. Veuillez réessayer." << std::endl;
@@ -215,7 +215,7 @@ void Partie::boucle_partie() {
     plateau->afficherCartes(plateau->getAge());
 
     // Boucle pour faire toute la partie
-    while (!plateau->end_age(AGE::AGE3)) {
+    while (!plateau->end_age(AGE::AGE3) && !getVictoireMilitaire() && !getVictoireScientifique()) {
         // Jouer un tour pour chaque joueur
         jouer_tour();
                 //  Vérifier si le joueur a atteint une victoire militaire ou scientifique
@@ -226,14 +226,20 @@ void Partie::boucle_partie() {
                     return;
                 }*/
     }
+
     // Calculer les points à la fin de l'âge
     int points_j1 = calculer_point(*j1);
     int points_j2 = calculer_point(*j2);
     // Afficher les points de chaque joueur
     std::cout << "Points de " << j1->getNom() << ": " << points_j1 << std::endl;
     std::cout << "Points de " << j2->getNom() << ": " << points_j2 << std::endl;
-
-    if (points_j1 > points_j2) {
+    if (getVictoireMilitaire()){
+        std::cout << actuel->getNom() << " a gagné la partie par victoire militaire!" << std::endl;
+    }
+    else if (getVictoireScientifique()){
+        std::cout << actuel->getNom() << " a gagné la partie par victoire scientifique!" << std::endl;
+    }
+    else if (points_j1 > points_j2) {
         std::cout << j1->getNom() << " a gagné la partie!" << std::endl;
     } else if (points_j2 > points_j1) {
         std::cout << j2->getNom() << " a gagné la partie!" << std::endl;

@@ -1,32 +1,113 @@
 #include "vueplateau.h"
 #include <QPaintEvent>
 #include "partie.h"
+#include "vuejoueur.h"
+
+CustomSlider::CustomSlider(QWidget *parent)
+    : QSlider(parent)
+{
+    setStyleSheet(R"(
+        QSlider::groove:horizontal {
+            border: 1px solid #999999;
+            height: 8px;
+            background: #bcbcbc;
+            margin: 2px 0;
+            border-radius: 4px;
+        }
+        QSlider::handle:horizontal {
+            background: #24445C;
+            border: 1px solid #444;
+            width: 18px;
+            height: 18px;
+            border-radius: 9px;
+            margin: -2px 0;
+        }
+        QSlider::sub-page:horizontal {
+            background: #b82010;
+        }
+        QSlider::add-page:horizontal {
+            background: #0000FF;
+        }
+    )");
+}
 
 VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
-    : QWidget(parent), plateau(plateau), partie(partie)
+    : QWidget(parent), plateau(plateau), partie(partie), vuedefausse(nullptr)
 {
+    // Création du CustomSlider pour le plateau militaire
+    plateauMilitaire = new CustomSlider(this);
+    plateauMilitaire->setOrientation(Qt::Horizontal);
+    plateauMilitaire->setRange(-9, 9); // Définir la plage de la jauge de -9 à 9
+    plateauMilitaire->setValue(0);
+    plateauMilitaire->setTickPosition(QSlider::TicksBelow); // Afficher les graduations en dessous
+    plateauMilitaire->setTickInterval(1); // Intervalle entre les graduations
+    plateauMilitaire->setEnabled(false); // Rendre le slider non interactif
+
+    vueJoueur1 = new VueJoueur(partie->getJ1(), this);
+    vueJoueur2 = new VueJoueur(partie->getJ2(), this);
+
+    QFrame *frameJoueur1 = new QFrame(this);
+    frameJoueur1->setFrameStyle(QFrame::Box | QFrame::Raised);
+    frameJoueur1->setMaximumSize(600, 500);
+    QVBoxLayout *layoutJoueur1 = new QVBoxLayout(frameJoueur1);
+    layoutJoueur1->addWidget(vueJoueur1);
+
+    QFrame *frameJoueur2 = new QFrame(this);
+    frameJoueur2->setFrameStyle(QFrame::Box | QFrame::Raised);
+    frameJoueur2->setMaximumSize(600, 500);
+    QVBoxLayout *layoutJoueur2 = new QVBoxLayout(frameJoueur2);
+    layoutJoueur2->addWidget(vueJoueur2);
+
+    QFrame *framePlateauMilitaire = new QFrame(this);
+    framePlateauMilitaire->setMaximumSize(1150, 100);
+    framePlateauMilitaire->setFrameStyle(QFrame::Box | QFrame::Raised);
+    QVBoxLayout *layoutPlateauMilitaire = new QVBoxLayout(framePlateauMilitaire);
+
     // Création du QLabel pour le nom du plateau militaire
     QLabel *nomMilitaire = new QLabel("Plateau Militaire", this);
     nomMilitaire->setAlignment(Qt::AlignCenter); // Alignement du texte au centre
+    layoutPlateauMilitaire->addWidget(nomMilitaire);
+    layoutPlateauMilitaire->addWidget(plateauMilitaire);
 
-    // Création de la QHBoxLayout pour le plateau militaire
-    QHBoxLayout* topLayout = new QHBoxLayout;
-    topLayout->addWidget(nomMilitaire);
-
-    // Création de la QVBoxLayout principale
-    QVBoxLayout* mainLayout = new QVBoxLayout(this);
-    mainLayout->addLayout(topLayout);
+    // Création de la QVBoxLayout pour la partie droite
+    QVBoxLayout* joueursLayout = new QVBoxLayout;
+    joueursLayout->addWidget(framePlateauMilitaire);
 
     // Création de la QGridLayout pour afficher les cartes
     layoutCartes = new QGridLayout;
-    mainLayout->addLayout(layoutCartes);
+    joueursLayout->addLayout(layoutCartes);
 
     // Bouton pour ouvrir la défausse
     QPushButton *button = new QPushButton("Voir la défausse", this);
     connect(button, &QPushButton::clicked, this, &VuePlateau::ouvrirDefausse);
-    mainLayout->addWidget(button);
+    joueursLayout->addWidget(button);
+
+    // Création de la QVBoxLayout pour les vues des joueurs
+    QVBoxLayout* playerLayout = new QVBoxLayout;
+    playerLayout->addWidget(frameJoueur1);
+    playerLayout->addWidget(frameJoueur2);
+
+    // Création de la QHBoxLayout principale
+    QHBoxLayout* mainLayout = new QHBoxLayout(this);
+    mainLayout->addLayout(playerLayout);
+    mainLayout->addLayout(joueursLayout);
 
     setLayout(mainLayout);
+}
+void CustomSlider::paintEvent(QPaintEvent *event)
+{
+    QSlider::paintEvent(event);
+
+    QPainter painter(this);
+    painter.setPen(Qt::white); // Couleur des graduations
+
+    int interval = tickInterval();
+    if (interval <= 0) return;
+
+    for (int i = minimum(); i <= maximum(); i += interval) {
+        int x = QStyle::sliderPositionFromValue(minimum(), maximum(), i, width());
+        painter.drawText(QPointF(x, height() - 10), QString::number(i));
+    }
 }
 
 void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
@@ -52,9 +133,10 @@ void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
     int row = 0, col = 0;
     for (Carte* carte : cartes) {
         if (!carte->getDetenu()) {  // Vérifiez si la carte n'est pas détenue
-            VueCarte* vueCarte = new VueCarte(carte, this);
-            connect(vueCarte, &VueCarte::carteCliquee, this, &VuePlateau::handleCarteCliquee);
-            layoutCartes->addWidget(vueCarte, row, col);
+            QLabel* label = new QLabel(this);
+            QPixmap pixmap(QString::fromStdString(carte->getPngPath()));
+            label->setPixmap(pixmap.scaled(100, 150)); // Redimensionnez l'image si nécessaire
+            layoutCartes->addWidget(label, row, col);
             col++;
             if (col == 4) { // 4 cards per row
                 col = 0;
@@ -62,6 +144,7 @@ void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
             }
         }
     }
+
 }
 
 void VuePlateau::refreshCartes() {
@@ -88,6 +171,8 @@ void VuePlateau::handleConstruireBatiment(Carte* carte) {
         //On retire la carte du plateau,comme dans la defausse
         carte->setDetenu(true);
         plateau->retirer_carte(plateau->getAge(), carte);
+        refreshJoueurs();
+        partie->changement_joueur();
     }
     else{
         partie->getActuel()->setPeutRejouer(true);
@@ -113,4 +198,9 @@ void VuePlateau::ouvrirDefausse() {
         vuedefausse = new VueDefausse(this);
     }
     vuedefausse->exec();
+}
+
+void VuePlateau::refreshJoueurs() {
+    vueJoueur1->refresh();
+    vueJoueur2->refresh();
 }

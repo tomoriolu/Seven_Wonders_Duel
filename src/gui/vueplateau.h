@@ -10,10 +10,29 @@
 #include <QPainter>
 #include <QPaintEvent>
 #include <vector>
+
+#include <QSlider>
+#include <QPainter>
+#include <QStyle>
+
+
 #include "plateau.h"
 #include "vuecarte.h"
+#include "vuejoueur.h"
 #include "vuedefausse.h"
 #include "choixdialogue.h"
+
+
+class CustomSlider : public QSlider
+{
+    Q_OBJECT
+
+public:
+    explicit CustomSlider(QWidget *parent = nullptr);
+
+protected:
+    void paintEvent(QPaintEvent *event) override;
+};
 
 class VuePlateau : public QWidget {
     Q_OBJECT
@@ -34,10 +53,14 @@ private slots:
     void refreshCartes();
 
 private:
+    VueJoueur* vueJoueur1;
+    VueJoueur* vueJoueur2;
     QGridLayout* layoutCartes;
     VueDefausse* vuedefausse = nullptr;
     Plateau* plateau;
+    CustomSlider *plateauMilitaire;
     Partie* partie;
+    void refreshJoueurs();
 };
 
 #endif // VUEPLATEAU_H

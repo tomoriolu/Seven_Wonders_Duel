@@ -6,7 +6,7 @@
 //test QT
 
 // Constructeur classique
-Carte::Carte(std::string n, int piece, int bois, int fer, int argile, int verre, int papyrus)
+Carte::Carte(std::string n, int piece, int bois, int fer, int argile, int verre, int papyrus, string png)
     : nom(n),
     cout_piece(piece),
     cout_construction(new Ressource(bois, fer, argile, verre, papyrus))
@@ -34,6 +34,10 @@ void Carte::setDetenu(bool estDetenu) {
 }
 
 // Accesseurs
+std::string Carte::getPngPath() const {
+    return pngPath;
+}
+
 std::string Carte::getNom() const { return nom; }
 Ressource* Carte::getCoutConstruction() const {
     return cout_construction; // Retourne un pointeur vers Ressource

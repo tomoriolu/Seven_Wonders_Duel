@@ -21,6 +21,8 @@ private:
     Joueur* actuel; //Joueur dont c'est le tour (baton de parole)
 	//  id partie � faire plus tard si syst�me de sauvegarde
     Plateau* plateau; // Composition entre plateau et partie
+    bool victoire_militaire;
+    bool victoire_scientifique;
 
 public:
     Partie();
@@ -44,4 +46,9 @@ public:
     Joueur* getActuel() const {return actuel;}
     Joueur* getJ1() const {return j1;}
     Joueur* getJ2() const {return j2;}
+    bool getVictoireScientifique() const { return victoire_scientifique; }
+    bool getVictoireMilitaire() const { return victoire_militaire; }
+
+    void setVictoireScientifique () {victoire_scientifique = true; } 
+    void setVictoireMilitaire () {victoire_militaire = true; } 
 };

@@ -1,44 +1,36 @@
 #include "vuejoueur.h"
 
-VueJoueur::VueJoueur(const std::string &nomJoueur, QWidget *parent)
-    : QWidget(parent),m_nomJoueur(nomJoueur)
+VueJoueur::VueJoueur(Joueur* joueur, QWidget *parent)
+    : QWidget(parent), joueur(joueur), vuemescartes(nullptr)
 {
+    // Création du QLabel avec le texte du nom du joueur
+    QLabel *label = new QLabel(QString::fromStdString(joueur->getNom()), this);
+    label->setAlignment(Qt::AlignCenter);
 
-    // Création du QLabel avec le texte "Joueur 1" ou "Joueur 2"
-    QLabel *label = new QLabel(QString::fromStdString(nomJoueur), this); // Création d'un QLabel avec le texte "Joueur 1"
-    label->setAlignment(Qt::AlignCenter); // Alignement du texte au centre
     // Création du QPushButton avec le texte "Voir mes cartes"
     QPushButton *button = new QPushButton("Voir mes cartes", this);
     connect(button, &QPushButton::clicked, this, &VueJoueur::ouvrirVueMesCartes);
 
+    pieces = new QLabel("Pièces", this);
+    nbpiece = new QLCDNumber(this);
+    nbpiece->display(joueur->getPiece());
 
-
-
-
-    pieces = new QLabel("Pieces");
-    nbpiece = new QLCDNumber;
-    nbpiece->display(pieceValue);
     // Création du QLabel pour le titre "Ressources"
     ressourcesLabel = new QLabel("Ressources", this);
     ressourcesLabel->setAlignment(Qt::AlignCenter);
 
     // Création des QLCDNumber et des QLabel pour les descriptions
-    pierreLCD = new QLCDNumber(this);
     argileLCD = new QLCDNumber(this);
     boisLCD = new QLCDNumber(this);
     verreLCD = new QLCDNumber(this);
     papyrusLCD = new QLCDNumber(this);
 
-    pierreLabel = new QLabel("Pierre", this);
     argileLabel = new QLabel("Argile", this);
     boisLabel = new QLabel("Bois", this);
     verreLabel = new QLabel("Verre", this);
     papyrusLabel = new QLabel("Papyrus", this);
 
     // Création d'un layout pour chaque ressource (label + LCD)
-    QHBoxLayout *pierreLayout = new QHBoxLayout;
-    pierreLayout->addWidget(pierreLabel);
-    pierreLayout->addWidget(pierreLCD);
 
     QHBoxLayout *argileLayout = new QHBoxLayout;
     argileLayout->addWidget(argileLabel);
@@ -60,37 +52,47 @@ VueJoueur::VueJoueur(const std::string &nomJoueur, QWidget *parent)
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->addWidget(label);
     layout->addWidget(button);
-
-    layout->addWidget(button);
     layout->addWidget(ressourcesLabel);
-    layout->addLayout(pierreLayout);
     layout->addLayout(argileLayout);
     layout->addLayout(boisLayout);
     layout->addLayout(verreLayout);
     layout->addLayout(papyrusLayout);
-
-
-
-
-
     layout->addWidget(pieces);
     layout->addWidget(nbpiece);
-
-
 
     setLayout(layout);
 }
 
-
-void VueJoueur::ouvrirVueMesCartes()
-{
-    if (!vuemescartes)
-    {
-        vuemescartes = new VueMesCartes(this);
+void VueJoueur::ouvrirVueMesCartes() {
+    if (!vuemescartes) {
+        vuemescartes = new QDialog(this);
+        vuemescartes->setWindowTitle("Mes Cartes");
     }
     vuemescartes->exec();
 }
-std::string VueJoueur::getnomJoueur() const
-{
-    return m_nomJoueur;
+
+std::string VueJoueur::getnomJoueur() const {
+    return joueur->getNom();
+}
+
+void VueJoueur::setActif(bool actif) {
+    if (!actif) {
+        setStyleSheet("background-color: lightgreen;");
+    } else {
+        setStyleSheet("");
+    }
+}
+
+void VueJoueur::refresh() {
+    // Mettre à jour les pièces
+    nbpiece->display(joueur->getPiece());
+    // Mettre à jour les ressources
+    Ressource* ressources = joueur->getRessources();
+    argileLCD->display(ressources->getArgile());
+    boisLCD->display(ressources->getBois());
+    verreLCD->display(ressources->getVerre());
+    papyrusLCD->display(ressources->getPapyrus());
+
+    setActif(joueur==Partie::getInstance().getActuel());
+
 }
