@@ -17,6 +17,10 @@ class VuePartie : public QWidget
 public:
     explicit VuePartie(Partie* partie, QWidget *parent = nullptr);
 
+protected:
+    void paintEvent(QPaintEvent* event) override;
+
+
 private slots:
     void nouvellePartie2J();
     //void nouvellePartie1J();
@@ -29,12 +33,14 @@ private:
     void demanderNomJoueur();
     Partie* partie;
     VuePlateau* plateau;
-    QMenuBar* menuBar;
+
     QMenu* menuPartie;
     QAction* actionNouvellePartie2J;
     QAction* actionNouvellePartie1J;
 
     std::string nomJoueur1;
     std::string nomJoueur2;
+
+    QPixmap backgroundPixmap;
 };
 #endif // VUEPARTIE_H

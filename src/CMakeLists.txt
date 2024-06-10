@@ -41,7 +41,8 @@ add_executable(SevenWondersDuel ${SOURCES} tests/gametests.cpp
         gui/ConstructionMerveilleDialogue.h
         gui/clickablelabel.h
         gui/clickablelabel.cpp
-        ../../Desktop/demarrage.png)
+        ../../Desktop/demarrage.png
+        ressources/demarrage.png)
 
 
 # If you have any other directories with header files, include them as well

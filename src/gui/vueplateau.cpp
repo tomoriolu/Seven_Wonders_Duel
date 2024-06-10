@@ -5,6 +5,8 @@
 #include <QPixmap>
 #include <QDebug>
 #include <qmessagebox.h>
+#include <QStackedLayout>
+
 
 CustomSlider::CustomSlider(QWidget *parent)
     : QSlider(parent)
@@ -39,6 +41,7 @@ CustomSlider::CustomSlider(QWidget *parent)
 VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
     : QWidget(parent), plateau(plateau), partie(partie), vuedefausse(nullptr)
 {
+
     // Création du CustomSlider pour le plateau militaire
     plateauMilitaire = new CustomSlider(this);
     plateauMilitaire->setOrientation(Qt::Horizontal);
@@ -47,6 +50,9 @@ VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
     plateauMilitaire->setTickPosition(QSlider::TicksBelow); // Afficher les graduations en dessous
     plateauMilitaire->setTickInterval(1); // Intervalle entre les graduations
     plateauMilitaire->setEnabled(false); // Rendre le slider non interactif
+
+
+
 
     vueJoueur1 = new VueJoueur(partie,partie->getJ1(), this);
     vueJoueur2 = new VueJoueur(partie,partie->getJ2(), this);
@@ -96,6 +102,7 @@ VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
     QHBoxLayout* mainLayout = new QHBoxLayout(this);
     mainLayout->addLayout(playerLayout);
     mainLayout->addLayout(joueursLayout);
+
 
     setLayout(mainLayout);
     refreshJoueurs();

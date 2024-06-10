@@ -9,34 +9,29 @@
 #include <QPushButton>
 #include <QLabel>
 #include <QPixmap>
+#include <QPainter>
+#include <QResizeEvent>
+
 
 
 VuePartie::VuePartie(Partie* partie, QWidget *parent)
     : QWidget(parent), partie(partie)
 {
-   /* // Create the menu bar
-    menuBar = new QMenuBar(this);
-    menuPartie = new QMenu("Menu", this);
-    actionNouvellePartie2J = new QAction("2 joueurs", this);
-    //actionNouvellePartie1J = new QAction("1 joueur", this);
+    // Initialisation de l'image de fond
+    backgroundPixmap = QPixmap("/Users/eliot24/lo21-td2-groupe1/src/ressources/demarrage.png");
+    if (backgroundPixmap.isNull()) {
+        qDebug() << "Erreur : Impossible de charger l'image de fond";
+    }
 
-    menuPartie->addAction(actionNouvellePartie2J);
-    //menuPartie->addAction(actionNouvellePartie1J);
-
-    menuBar->addMenu(menuPartie);
-
-    connect(actionNouvellePartie2J, &QAction::triggered, this, &VuePartie::nouvellePartie2J);
-    //connect(actionNouvellePartie1J, &QAction::triggered, this, &VuePartie::nouvellePartie1J);*/
-
+    // Afficher l'écran de démarrage
     afficherEcranDemarrage();
 
-    // Create a layout for the main widget that includes the menu bar
-    QVBoxLayout *mainLayout = new QVBoxLayout(this);
-    mainLayout->setMenuBar(menuBar);
 
-    // Initial layout setup before asking player names
+    // Configuration du layout principal
+    QVBoxLayout *mainLayout = new QVBoxLayout(this);
     setLayout(mainLayout);
 }
+
 
 /*void VuePartie::nouvellePartie1J()
 {
@@ -92,24 +87,23 @@ void VuePartie::nouvellePartie2J()
 {
     demanderNomsJoueurs();
 
-    // Create instances of VueJoueur
-
-
     // Distribution des merveilles ----
     std::vector<Merveille*> merveilles = partie->getPlateau()->getListe_merveilles();
-    MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles, partie,this);
+    MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles, partie, this);
     dialogue.exec();
 
     plateau = new VuePlateau(partie, partie->getPlateau(), this);
-
     plateau->afficherCartesAge(partie->getPlateau(), AGE::AGE1);
 
+    // Create the background widget
+    QWidget* backgroundWidget = new QWidget(this);
+    backgroundWidget->setStyleSheet("background-color: rgba(245, 222, 179, 128);"); // Beige with 50% transparency
+    backgroundWidget->setGeometry(this->rect());
+    backgroundWidget->lower(); // Ensure the background is behind other widgets
 
-    QFrame *framePlateau = new QFrame(this);
-    framePlateau->setFrameStyle(QFrame::Box | QFrame::Raised);
-    QVBoxLayout *layoutPlateau = new QVBoxLayout(framePlateau);
-    layoutPlateau->addWidget(plateau);
-
+    // Create a layout for the background widget and add the VuePlateau
+    QVBoxLayout* backgroundLayout = new QVBoxLayout(backgroundWidget);
+    backgroundLayout->addWidget(plateau);
 
     // Clear the existing layout and add the new widgets
     QVBoxLayout *mainLayout = qobject_cast<QVBoxLayout*>(this->layout());
@@ -119,10 +113,10 @@ void VuePartie::nouvellePartie2J()
             delete item->widget();
             delete item;
         }
-        mainLayout->addWidget(framePlateau);
+        mainLayout->addWidget(backgroundWidget);
     }
-
 }
+
 
 
 void VuePartie::demanderNomsJoueurs()
@@ -205,18 +199,12 @@ void VuePartie::demanderNomJoueur()
 void VuePartie::afficherEcranDemarrage() {
     QVBoxLayout* layout = new QVBoxLayout(this);
 
-    // Ajouter une image de démarrage
-    QLabel* imageLabel = new QLabel(this);
-    QPixmap pixmap("/Users/eliot24/lo21-td2-groupe1/src/ressources/arsenal.png"); // Remplacez par le chemin réel de votre image
-    imageLabel->setPixmap(pixmap);
-    imageLabel->setAlignment(Qt::AlignCenter);
-    layout->addWidget(imageLabel);
-
     // Ajouter un bouton "Jouer"
-    QPushButton* buttonJouer = new QPushButton("Jouer", this);
-    //buttonJouer->setAlignment(Qt::AlignCenter);
+    QPushButton* buttonJouer = new QPushButton("Jouer", this); // Utiliser un pointeur ici
+    buttonJouer->setFixedSize(200, 50); // Taille fixe pour le bouton
+    buttonJouer->setStyleSheet("background-color: grey; border: 2px solid black;");
     connect(buttonJouer, &QPushButton::clicked, this, &VuePartie::lancerPartie);
-    layout->addWidget(buttonJouer);
+    layout->addWidget(buttonJouer, 0, Qt::AlignCenter);
 
     setLayout(layout);
 }
@@ -226,6 +214,14 @@ void VuePartie::lancerPartie() {
     nouvellePartie2J();
     qDebug() << "La partie est lancée!";
     // Par exemple, vous pouvez cacher l'écran de démarrage et afficher l'interface principale de la partie
+}
+
+void VuePartie::paintEvent(QPaintEvent* event) {
+    QPainter painter(this);
+    if (!backgroundPixmap.isNull()) {
+        painter.drawPixmap(rect(), backgroundPixmap.scaled(size(), Qt::KeepAspectRatioByExpanding));
+    }
+    QWidget::paintEvent(event);
 }
 
 
