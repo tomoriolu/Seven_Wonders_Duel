@@ -9,6 +9,8 @@
 #include <QVBoxLayout>
 #include <QDialog>
 #include "joueur.h"
+#include "vuecarte.h"
+
 
 class VueJoueur : public QWidget {
     Q_OBJECT
@@ -19,9 +21,9 @@ public:
     void setActif(bool actif);
     void refresh();
 
-private slots:
-    void ouvrirVueMesCartes();
 
+    void ouvrirVueMesCartes();
+    void afficherCartes(const std::vector<Carte*>& cartes);
 private:
     Partie* partie;
     Joueur* joueur;
@@ -37,6 +39,9 @@ private:
     QLabel* verreLabel;
     QLabel* papyrusLabel;
     QDialog* vuemescartes = nullptr;
+    QVBoxLayout* cartesLayout = nullptr;
+
+    void updateVueMesCartes();
 };
 
 #endif // VUEJOUEUR_H

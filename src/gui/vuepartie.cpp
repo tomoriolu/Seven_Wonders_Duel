@@ -114,6 +114,7 @@ void VuePartie::nouvellePartie2J()
         }
         mainLayout->addWidget(framePlateau);
     }
+
 }
 
 
@@ -162,6 +163,7 @@ void VuePartie::demanderNomsJoueurs()
                                  "Le nom du joueur ne peut pas être vide. Veuillez entrer un nom valide.");
         }
     }
+
 }
 
 

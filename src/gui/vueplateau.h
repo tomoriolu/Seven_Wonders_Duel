@@ -40,6 +40,8 @@ class VuePlateau : public QWidget {
 public:
     explicit VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent = nullptr);
     void afficherCartesAge(Plateau* plateau, AGE age);
+    VueJoueur* getvueJoueur1(){return vueJoueur1;}
+    VueJoueur* getvueJoueur2(){return vueJoueur1;}
 
 protected:
     void paintEvent(QPaintEvent *event) override;  // Déclaration de paintEvent

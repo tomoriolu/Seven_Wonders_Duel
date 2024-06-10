@@ -1,8 +1,8 @@
 #pragma once
 #include "game/carte.h" //Changer le include
 
-#include <iostream>
 #include "game/joueur.h" // Make sure this path is correct
+#include <iostream>
 
 #include <QApplication>
 
@@ -30,7 +30,7 @@
     std::cout << "infos de la carte: " << "\n" << carte_civil << std::endl;
     std::cout << "infos de la carte: " << "\n" << carte_man << std::endl;
      */
-    /*
+/*
     std::cout << "Coût en pièces: " << maCarte.getCoutPiece() << std::endl;
     std::cout << "Ressources nécessaires pour la construction:" << std::endl;
     std::cout << "  Bois: " << maCarte.getCoutConstruction()->getBois() << std::endl;
@@ -43,7 +43,7 @@
     std::cout << "Verre offert par Soufflerie: " << carte_man.getRessource_offerte()->getVerre() << std::endl;
     std::cout << "Bois offert par la Scierie: " << carte_mat_pre.getRessource_offerte()->getBois() << std::endl;*/
 
-    /*
+/*
 
     // Initialiser un joueur
     Joueur joueur1("Player One", 1);
@@ -95,9 +95,11 @@ int main(int argc, char *argv[])
 
     // Créer une instance de VuePartie
     VuePartie vuePartie(&partie);
-    vuePartie.show();
+
+
     vuePartie.showMaximized();
 
     // Démarrer la boucle d'événements
     return app.exec();
+
 }
