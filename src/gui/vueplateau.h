@@ -64,6 +64,7 @@ private:
     Partie* partie;
     void refreshJoueurs();
     void updatePlateauMilitaire();
+    void tour_joueur_debut_age();
 };
 
 #endif // VUEPLATEAU_H

@@ -19,6 +19,25 @@ void Plateau_militaire::test_victoire_militaire(const Plateau_militaire& p)const
 
 }
 
+void Plateau_militaire::deplacement(int force) {
+    int coef;
+    if(Partie::getInstance().getActuel() == Partie::getInstance().getJ1()){
+        coef = 1;
+    }
+    else{
+        coef = -1;
+    }
+    int deplacement_pion = coef*force;
+    position = position + deplacement_pion; // Ajoute la force militaire à la position actuelle
+    // Limite la position pour ne pas dépasser les extrémités de la piste
+    if (position > 9) {
+        position = 9;
+    }
+    else if (position < -9){
+        position = -9;
+    }
+}
+
 void Plateau::initialiserCartes() {
     cartes_age_I = initialiserCartesAgeI();
     cartes_age_II = initialiserCartesAgeII();

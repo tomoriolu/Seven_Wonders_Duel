@@ -49,6 +49,7 @@ public:
     bool getVictoireScientifique() const { return victoire_scientifique; }
     bool getVictoireMilitaire() const { return victoire_militaire; }
 
+    void setActuel(Joueur* j) { actuel = j; }
     void setVictoireScientifique () {victoire_scientifique = true; } 
     void setVictoireMilitaire () {victoire_militaire = true; } 
 };

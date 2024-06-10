@@ -232,3 +232,21 @@ void VuePlateau::refreshJoueurs() {
 void VuePlateau::updatePlateauMilitaire() {
     plateauMilitaire->setValue(partie->getPlateau()->getPlateauMilitaire()->getPosition());
 }
+
+void VuePlateau::tour_joueur_debut_age(){
+    int position_militaire = partie->getPlateau()->getPlateauMilitaire()->getPosition();
+    // Si le joueur 1 est mené militairement, alors il doit choisir qui commencent le prochain tour
+    if (position_militaire < 0){
+        /* Bastien à Eliot :
+        Permettre au joueur 1 de choisir qui commence le prochain tour, donc mettre joueur actuel au choi du joueur en question
+        */
+    }
+    else if (position_militaire > 0){
+        /*
+         Permettre au joueur 2 de choisir le prochain joueur (comme au dessus)
+         */
+    }
+    else{
+        // Le dernier joueur commence le prochain tour donc on ne change pas le actuel
+    }
+}

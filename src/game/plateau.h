@@ -21,23 +21,10 @@ public:
     Plateau_militaire() : position(0) {}
 
     // Méthode pour déplacer le pion sur la piste militaire
-    void deplacement(int force) {
-        position = position + force; // Ajoute la force militaire à la position actuelle
-        // Limite la position pour ne pas dépasser les extrémités de la piste
-        if (position > 9) {
-            position = 9;
-        }
-        else if (position < -9){
-            position = -9;
-        }
-    }
-
-    
-    // Accesseur pour obtenir la position actuelle du pion
-    int getPosition() const {
-        return position;
-    }
+    void deplacement(int force);
     void test_victoire_militaire(const Plateau_militaire& p) const;
+
+    int getPosition() const { return position; }
 };
 
 
