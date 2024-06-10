@@ -159,7 +159,7 @@ bool Carte_manufacture::jouer_carte(Joueur* joueur_qui_joue_carte) {
 
 bool Carte_matiere_premiere::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
-        joueur_qui_joue_carte->ajouter_piece(cout(joueur_qui_joue_carte, this));
+        joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
         if (joueur_qui_joue_carte->getAdversaire()->possede_jeton_progres("Économie")) {
             joueur_qui_joue_carte->getAdversaire()->ajouter_piece(cout(joueur_qui_joue_carte, this));
         }
