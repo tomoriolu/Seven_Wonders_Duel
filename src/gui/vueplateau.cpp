@@ -172,21 +172,15 @@ void VuePlateau::handleCarteCliquee(Carte* carte) {
 }
 
 void VuePlateau::handleDefausser(Carte* carte) {
-    /*bool test = carte->(partie->getActuel());  // Remplacez par la logique de défausse appropriée
-    if (test) {
-        cout << "Carte Défaussée !" << endl;
-        // On retire la carte du plateau, comme dans la défausse
-        carte->setDetenu(true);
-        plateau->retirer_carte(plateau->getAge(), carte);
-        refreshJoueurs();
-        partie->changement_joueur();
-    }
-    else {
-        partie->getActuel()->setPeutRejouer(true);
-        std::cout << "Erreur lors de la défausse de la carte, veuillez rejouer." << std::endl;
-    }
+    partie->getActuel()->piece_de_defausse(carte);
+    partie->getPlateau()->ajouter_carte_defausse(carte);
+    cout << "Carte Défaussé !" << endl;
+    //On retire la carte du plateau,comme dans la defausse
+    carte->setDetenu(true);
+    plateau->retirer_carte(plateau->getAge(), carte);
+    refreshJoueurs();
+    partie->changement_joueur();
     refreshCartes();
-    updatePlateauMilitaire();*/
 }
 
 
