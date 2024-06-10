@@ -82,6 +82,8 @@ public :
     Bonus_merveille* getBonus() const { return bonus; }
     // Renvoie True si il a pu construire la merveille sinon False
     bool construireMerveille(Joueur* j );
+    const std::vector<Merveille*>& getMerveillesConstruites() const;
+    std::string getCheminImage() const;
 
 };
 

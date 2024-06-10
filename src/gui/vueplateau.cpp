@@ -33,16 +33,7 @@ CustomSlider::CustomSlider(QWidget *parent)
     )");
 }
 
-ClickableLabel::ClickableLabel(QWidget* parent, Qt::WindowFlags f)
-    : QLabel(parent) {
-    setAttribute(Qt::WA_Hover, true);
-}
 
-ClickableLabel::~ClickableLabel() {}
-
-void ClickableLabel::mousePressEvent(QMouseEvent* event) {
-    emit clicked();
-}
 
 VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
     : QWidget(parent), plateau(plateau), partie(partie), vuedefausse(nullptr)
@@ -219,7 +210,7 @@ void VuePlateau::handleConstruireBatiment(Carte* carte) {
 }
 
 void VuePlateau::handleConstruireMerveille(Carte* carte) {
-    ConstructionMerveilleDialogue* dialogue = new ConstructionMerveilleDialogue(partie->getActuel(), this);
+    ConstructionMerveilleDialogue* dialogue = new ConstructionMerveilleDialogue(partie->getActuel(), partie, this);
     connect(dialogue, &ConstructionMerveilleDialogue::accepted, this, &VuePlateau::refreshCartes);
     dialogue->exec();
     updatePlateauMilitaire();

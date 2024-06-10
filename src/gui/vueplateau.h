@@ -20,6 +20,7 @@
 #include "vuedefausse.h"
 #include "choixdialogue.h"
 #include "ConstructionMerveilleDialogue.h"
+#include "clickablelabel.h"
 
 class CustomSlider : public QSlider
 {
@@ -32,20 +33,6 @@ protected:
     void paintEvent(QPaintEvent *event) override;
 };
 
-class ClickableLabel : public QLabel
-{
-    Q_OBJECT
-
-public:
-    explicit ClickableLabel(QWidget* parent = Q_NULLPTR, Qt::WindowFlags f = Qt::WindowFlags());
-    ~ClickableLabel();
-
-signals:
-    void clicked();
-
-protected:
-    void mousePressEvent(QMouseEvent* event) override;
-};
 
 class VuePlateau : public QWidget {
     Q_OBJECT

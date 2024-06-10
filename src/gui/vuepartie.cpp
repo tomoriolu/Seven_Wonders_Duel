@@ -89,9 +89,9 @@ void VuePartie::nouvellePartie2J()
 
 
     // Distribution des merveilles ----
-    //std::vector<Merveille*> merveilles = partie->getPlateau()->getListe_merveilles();
-    //MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles, partie,this);
-    //dialogue.exec();
+    std::vector<Merveille*> merveilles = partie->getPlateau()->getListe_merveilles();
+    MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles, partie,this);
+    dialogue.exec();
 
     plateau = new VuePlateau(partie, partie->getPlateau(), this);
 
