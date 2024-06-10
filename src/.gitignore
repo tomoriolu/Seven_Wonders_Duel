@@ -39,3 +39,20 @@ build/Bureau_x86_darwin_generic_mach_o_32bit-Debug/gui/moc_vueplateau.cpp
 CMakeLists.txt.user
 CMakeLists.txt.user.ef9af9b
 build/Desktop_Qt_6_7_1_MinGW_64_bit-Debug/
+
+# Fichiers et dossiers de build spécifiques
+build/
+*.o
+*.user
+
+# Cache de l'éditeur ou de l'IDE
+.qtc_clangd/
+*.idx
+*.parameters
+
+# Fichiers générés par CMake
+CMakeFiles/
+cmake_install.cmake
+CMakeCache.txt
+*.cmake
+
