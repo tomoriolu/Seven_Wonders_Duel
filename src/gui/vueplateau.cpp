@@ -215,6 +215,7 @@ void VuePlateau::handleConstruireBatiment(Carte* carte) {
     }
     refreshCartes();
     updatePlateauMilitaire();
+
 }
 
 void VuePlateau::handleConstruireMerveille(Carte* carte) {

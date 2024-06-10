@@ -61,6 +61,12 @@ VueJoueur::VueJoueur(Partie* partie,Joueur* joueur, QWidget *parent)
     layout->addWidget(nbpiece);
 
     setLayout(layout);
+    vuemescartes = new QDialog(this);
+    vuemescartes->setWindowTitle("Mes Cartes");
+    cartesLayout = new QVBoxLayout(vuemescartes);
+
+    // Mise à jour automatique de la vue des cartes
+    updateVueMesCartes();
 }
 
 void VueJoueur::ouvrirVueMesCartes() {
@@ -70,7 +76,71 @@ void VueJoueur::ouvrirVueMesCartes() {
     }
     vuemescartes->exec();
 }
+void VueJoueur::updateVueMesCartes() {
+    /*QLayoutItem* item;
+    while ((item = cartesLayout->takeAt(0)) != nullptr) {
+        if (item->widget()) {
+            delete item->widget();
+        }
+        delete item;
+    }
 
+    // Add current cards
+    const std::vector<Carte*>& cartes = joueur->getCartes();
+    for (Carte* carte : cartes) {
+        if (!carte) {
+            qWarning() << "carte is null";
+            continue;
+        }
+
+        VueCarte* vueCarte = new VueCarte(carte, this);
+        if (!vueCarte) {
+            qWarning() << "vueCarte is null";
+            continue;
+        }
+
+        cartesLayout->addWidget(vueCarte);
+    }
+
+    vuemescartes->setLayout(cartesLayout);*/
+    if (!cartesLayout) {
+        qWarning() << "cartesLayout is null";
+        return;
+    }
+
+    // Clear previous cards
+    QLayoutItem* item;
+    while ((item = cartesLayout->takeAt(0)) != nullptr) {
+        if (item->widget()) {
+            delete item->widget();
+        }
+        delete item;
+    }
+
+    // Add current cards
+    const std::vector<Carte*>& cartes = joueur->getCartes();
+    afficherCartes(cartes);
+}
+void VueJoueur::afficherCartes(const std::vector<Carte*>& cartes) {
+    for (Carte* carte : cartes) {
+        if (!carte) {
+            qWarning() << "carte is null";
+            continue;
+        }
+
+        // Créez un QLabel pour afficher l'illustration de la carte
+        QLabel* label = new QLabel(this);
+        QPixmap pixmap(QString::fromStdString(carte->getCheminImage()));
+        if (pixmap.isNull()) {
+            qDebug() << "Erreur : Impossible de charger l'image pour la carte : " << QString::fromStdString(carte->getCheminImage());
+        } else {
+            label->setPixmap(pixmap.scaled(100, 150)); // Redimensionnez l'image si nécessaire
+        }
+
+        // Ajoutez le QLabel au layout
+        cartesLayout->addWidget(label);
+    }
+}
 std::string VueJoueur::getnomJoueur() const {
     return joueur->getNom();
 }
@@ -94,5 +164,6 @@ void VueJoueur::refresh() {
     papyrusLCD->display(ressources->getPapyrus());
 
     setActif(joueur==partie->getActuel());
+    updateVueMesCartes();
 
 }
