@@ -10,6 +10,7 @@
 #include <QDialog>
 #include "joueur.h"
 #include "vuecarte.h"
+#include "vuemerveille.h"
 
 
 class VueJoueur : public QWidget {
@@ -24,7 +25,13 @@ public:
 
     void ouvrirVueMesCartes();
     void afficherCartes(const std::vector<Carte*>& cartes);
+
+    void ouvrirVueMesMerveilles();
+    void ouvrirMerveilles(const std::vector<Merveille*>& merveilles);
+
+
 private:
+    QDialog* vuemerveilles;
     Partie* partie;
     Joueur* joueur;
     QLabel* pieces;

@@ -5,11 +5,16 @@
 
 
 #include "vuepartie.h"
+#include <QVBoxLayout>
+#include <QPushButton>
+#include <QLabel>
+#include <QPixmap>
+
 
 VuePartie::VuePartie(Partie* partie, QWidget *parent)
     : QWidget(parent), partie(partie)
 {
-    // Create the menu bar
+   /* // Create the menu bar
     menuBar = new QMenuBar(this);
     menuPartie = new QMenu("Menu", this);
     actionNouvellePartie2J = new QAction("2 joueurs", this);
@@ -21,7 +26,9 @@ VuePartie::VuePartie(Partie* partie, QWidget *parent)
     menuBar->addMenu(menuPartie);
 
     connect(actionNouvellePartie2J, &QAction::triggered, this, &VuePartie::nouvellePartie2J);
-    //connect(actionNouvellePartie1J, &QAction::triggered, this, &VuePartie::nouvellePartie1J);
+    //connect(actionNouvellePartie1J, &QAction::triggered, this, &VuePartie::nouvellePartie1J);*/
+
+    afficherEcranDemarrage();
 
     // Create a layout for the main widget that includes the menu bar
     QVBoxLayout *mainLayout = new QVBoxLayout(this);
@@ -195,5 +202,30 @@ void VuePartie::demanderNomJoueur()
 }
 
 
+void VuePartie::afficherEcranDemarrage() {
+    QVBoxLayout* layout = new QVBoxLayout(this);
+
+    // Ajouter une image de démarrage
+    QLabel* imageLabel = new QLabel(this);
+    QPixmap pixmap("/Users/eliot24/lo21-td2-groupe1/src/ressources/arsenal.png"); // Remplacez par le chemin réel de votre image
+    imageLabel->setPixmap(pixmap);
+    imageLabel->setAlignment(Qt::AlignCenter);
+    layout->addWidget(imageLabel);
+
+    // Ajouter un bouton "Jouer"
+    QPushButton* buttonJouer = new QPushButton("Jouer", this);
+    //buttonJouer->setAlignment(Qt::AlignCenter);
+    connect(buttonJouer, &QPushButton::clicked, this, &VuePartie::lancerPartie);
+    layout->addWidget(buttonJouer);
+
+    setLayout(layout);
+}
+
+void VuePartie::lancerPartie() {
+    // Logique pour lancer la partie
+    nouvellePartie2J();
+    qDebug() << "La partie est lancée!";
+    // Par exemple, vous pouvez cacher l'écran de démarrage et afficher l'interface principale de la partie
+}
 
 

@@ -4,6 +4,7 @@
 #include "vuejoueur.h"
 #include <QPixmap>
 #include <QDebug>
+#include <qmessagebox.h>
 
 CustomSlider::CustomSlider(QWidget *parent)
     : QSlider(parent)
@@ -203,10 +204,47 @@ void VuePlateau::handleConstruireBatiment(Carte* carte) {
 
 }
 
-void VuePlateau::handleConstruireMerveille(Carte* carte) {
+/*void VuePlateau::handleConstruireMerveille(Carte* carte) {
     ConstructionMerveilleDialogue* dialogue = new ConstructionMerveilleDialogue(partie->getActuel(), partie, this);
     connect(dialogue, &ConstructionMerveilleDialogue::accepted, this, &VuePlateau::refreshCartes);
     dialogue->exec();
+    updatePlateauMilitaire();
+}*/
+
+void VuePlateau::handleConstruireMerveille(Carte* carte) {
+    QDialog* dialog = new QDialog(this);
+    dialog->setWindowTitle("Construire une merveille");
+
+    QVBoxLayout* layout = new QVBoxLayout(dialog);
+    QLabel* label = new QLabel("Choisissez une merveille à construire:", dialog);
+    layout->addWidget(label);
+
+    QVBoxLayout* layoutMerveilles = new QVBoxLayout;
+    layout->addLayout(layoutMerveilles);
+
+    int row = 0;
+    for (Merveille* merveille : partie->getActuel()->getMerveillesPossede()) {
+        if (!partie->getActuel()->estConstruite(merveille)) {
+            QPushButton* button = new QPushButton(QString::fromStdString(merveille->getNom()), dialog);
+            connect(button, &QPushButton::clicked, [this, merveille, carte, dialog]() {
+                if (merveille->construireMerveille(partie->getActuel())) {
+                    QMessageBox::information(this, "Succès", "La merveille a été construite !");
+                    carte->setDetenu(true);
+                    plateau->retirer_carte(plateau->getAge(), carte); //
+                    refreshJoueurs();
+                    partie->changement_joueur();
+                } else {
+                    QMessageBox::warning(this, "Échec", "Vous n'avez pas assez de ressources pour construire cette merveille.");
+                }
+                dialog->accept(); // Fermer le dialogue après tentative de construction
+            });
+            layoutMerveilles->addWidget(button);
+            row++;
+        }
+    }
+
+    dialog->exec();
+    refreshCartes();
     updatePlateauMilitaire();
 }
 

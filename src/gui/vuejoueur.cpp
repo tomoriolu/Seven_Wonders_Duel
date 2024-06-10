@@ -11,6 +11,11 @@ VueJoueur::VueJoueur(Partie* partie,Joueur* joueur, QWidget *parent)
     QPushButton *button = new QPushButton("Voir mes cartes", this);
     connect(button, &QPushButton::clicked, this, &VueJoueur::ouvrirVueMesCartes);
 
+    // Création du QPushButton avec le texte "Voir mes merveilles"
+    QPushButton *buttonMerveilles = new QPushButton("Voir mes merveilles", this);
+    connect(buttonMerveilles, &QPushButton::clicked, this, &VueJoueur::ouvrirVueMesMerveilles);
+
+
     pieces = new QLabel("Pièces", this);
     nbpiece = new QLCDNumber(this);
     nbpiece->display(joueur->getPiece());
@@ -67,6 +72,14 @@ VueJoueur::VueJoueur(Partie* partie,Joueur* joueur, QWidget *parent)
 
     // Mise à jour automatique de la vue des cartes
     updateVueMesCartes();
+}
+
+void VueJoueur::ouvrirVueMesMerveilles() {
+    if (!vuemerveilles) {
+        vuemerveilles = new VueMerveille(joueur, this);
+        vuemerveilles->setWindowTitle("Mes Merveilles");
+    }
+    vuemerveilles->exec();
 }
 
 void VueJoueur::ouvrirVueMesCartes() {

@@ -21,6 +21,9 @@ private slots:
     void nouvellePartie2J();
     //void nouvellePartie1J();
 
+    void afficherEcranDemarrage() ;
+    void lancerPartie() ;
+
 private:
     void demanderNomsJoueurs();
     void demanderNomJoueur();
