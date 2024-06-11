@@ -1,4 +1,4 @@
-#include "vuemescartes.h"
+/*#include "vuemescartes.h"
 
 VueMesCartes::VueMesCartes(QWidget *parent)
     : QDialog(parent)
@@ -15,3 +15,4 @@ VueMesCartes::VueMesCartes(QWidget *parent)
 
     setLayout(layout);
 }
+*/

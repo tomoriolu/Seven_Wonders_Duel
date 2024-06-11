@@ -42,7 +42,6 @@ VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
     : QWidget(parent), plateau(plateau), partie(partie), vuedefausse(nullptr)
 {
 
-    // Création du CustomSlider pour le plateau militaire
     plateauMilitaire = new CustomSlider(this);
     plateauMilitaire->setOrientation(Qt::Horizontal);
     plateauMilitaire->setRange(-9, 9); // Définir la plage de la jauge de -9 à 9
@@ -51,12 +50,11 @@ VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
     plateauMilitaire->setTickInterval(1); // Intervalle entre les graduations
     plateauMilitaire->setEnabled(false); // Rendre le slider non interactif
 
+    // Création des vues des joueurs
+    vueJoueur1 = new VueJoueur(partie, partie->getJ1(), this);
+    vueJoueur2 = new VueJoueur(partie, partie->getJ2(), this);
 
-
-
-    vueJoueur1 = new VueJoueur(partie,partie->getJ1(), this);
-    vueJoueur2 = new VueJoueur(partie,partie->getJ2(), this);
-
+    // Création des cadres des joueurs
     QFrame *frameJoueur1 = new QFrame(this);
     frameJoueur1->setFrameStyle(QFrame::Box | QFrame::Raised);
     frameJoueur1->setMaximumSize(600, 500);
@@ -69,19 +67,25 @@ VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
     QVBoxLayout *layoutJoueur2 = new QVBoxLayout(frameJoueur2);
     layoutJoueur2->addWidget(vueJoueur2);
 
+    // Création de la frame pour les jetons
+    QFrame *frameJetons = new QFrame(this);
+    frameJetons->setFrameStyle(QFrame::Box | QFrame::Raised);
+    frameJetons->setMaximumSize(2000, 200); // Ajustez la taille selon vos besoins
+    QHBoxLayout *layoutJetons = new QHBoxLayout(frameJetons);
+    updateJetons();
+    // Création du cadre pour le plateau militaire
     QFrame *framePlateauMilitaire = new QFrame(this);
     framePlateauMilitaire->setMaximumSize(1150, 100);
     framePlateauMilitaire->setFrameStyle(QFrame::Box | QFrame::Raised);
     QVBoxLayout *layoutPlateauMilitaire = new QVBoxLayout(framePlateauMilitaire);
-
-    // Création du QLabel pour le nom du plateau militaire
     QLabel *nomMilitaire = new QLabel("Plateau Militaire", this);
     nomMilitaire->setAlignment(Qt::AlignCenter); // Alignement du texte au centre
     layoutPlateauMilitaire->addWidget(nomMilitaire);
     layoutPlateauMilitaire->addWidget(plateauMilitaire);
 
-    // Création de la QVBoxLayout pour la partie droite
+    // Création du layout pour la partie droite
     QVBoxLayout* joueursLayout = new QVBoxLayout;
+    joueursLayout->addWidget(frameJetons);
     joueursLayout->addWidget(framePlateauMilitaire);
 
     // Création de la QGridLayout pour afficher les cartes
@@ -93,16 +97,15 @@ VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
     connect(button, &QPushButton::clicked, this, &VuePlateau::ouvrirDefausse);
     joueursLayout->addWidget(button);
 
-    // Création de la QVBoxLayout pour les vues des joueurs
+    // Création du layout pour les vues des joueurs
     QVBoxLayout* playerLayout = new QVBoxLayout;
     playerLayout->addWidget(frameJoueur1);
     playerLayout->addWidget(frameJoueur2);
 
-    // Création de la QHBoxLayout principale
+    // Création du layout principal
     QHBoxLayout* mainLayout = new QHBoxLayout(this);
     mainLayout->addLayout(playerLayout);
     mainLayout->addLayout(joueursLayout);
-
 
     setLayout(mainLayout);
     refreshJoueurs();
@@ -123,7 +126,20 @@ void CustomSlider::paintEvent(QPaintEvent *event)
         painter.drawText(QPointF(x, height() - 10), QString::number(i));
     }
 }
+void VuePlateau::afficherJetons(Plateau* plateau){
+    this->plateau = plateau;
+    std::vector<Jeton_Progres*> jetons = plateau->getJetonsProgresTotal();
+    for (Jeton_Progres* jeton : jetons) {
+        QString nomJeton = QString::fromStdString(jeton->getNom());
+        QLabel* label = new QLabel(nomJeton,this);
+        layoutJetons->addWidget(label);
+    }
+}
 
+
+void VuePlateau::updateJetons(){
+    afficherJetons(plateau);
+}
 void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
     this->plateau = plateau;
 
@@ -208,6 +224,7 @@ void VuePlateau::handleConstruireBatiment(Carte* carte) {
     }
     refreshCartes();
     updatePlateauMilitaire();
+    updateJetons();
 
 }
 

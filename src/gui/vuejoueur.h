@@ -8,6 +8,7 @@
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QDialog>
+#include <QScrollArea>
 #include "joueur.h"
 #include "vuecarte.h"
 #include "vuemerveille.h"
@@ -31,7 +32,7 @@ public:
 
 
 private:
-    QDialog* vuemerveilles;
+    QDialog* vuemerveilles= nullptr;
     Partie* partie;
     Joueur* joueur;
     QLabel* pieces;

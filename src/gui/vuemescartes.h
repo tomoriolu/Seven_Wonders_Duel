@@ -1,4 +1,4 @@
-#ifndef CARTEFENETRE_H
+/*#ifndef CARTEFENETRE_H
 #define CARTEFENETRE_H
 
 #include <QDialog>
@@ -15,3 +15,4 @@ public:
 };
 
 #endif // CARTEFENETRE_H
+*/

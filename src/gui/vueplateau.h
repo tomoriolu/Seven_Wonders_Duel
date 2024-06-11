@@ -40,6 +40,8 @@ class VuePlateau : public QWidget {
 public:
     explicit VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent = nullptr);
     void afficherCartesAge(Plateau* plateau, AGE age);
+    void afficherJetons(Plateau* plateau);
+
     VueJoueur* getvueJoueur1(){return vueJoueur1;}
     VueJoueur* getvueJoueur2(){return vueJoueur1;}
 
@@ -58,11 +60,13 @@ private:
     VueJoueur* vueJoueur1;
     VueJoueur* vueJoueur2;
     QGridLayout* layoutCartes;
+    QHBoxLayout* layoutJetons = nullptr;
     VueDefausse* vuedefausse = nullptr;
     Plateau* plateau;
     CustomSlider *plateauMilitaire;
     Partie* partie;
     void refreshJoueurs();
+    void updateJetons();
     void updatePlateauMilitaire();
     void tour_joueur_debut_age();
 };

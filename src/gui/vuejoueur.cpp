@@ -66,9 +66,30 @@ VueJoueur::VueJoueur(Partie* partie,Joueur* joueur, QWidget *parent)
     layout->addWidget(nbpiece);
 
     setLayout(layout);
+
     vuemescartes = new QDialog(this);
     vuemescartes->setWindowTitle("Mes Cartes");
-    cartesLayout = new QVBoxLayout(vuemescartes);
+
+    // Créez une QScrollArea
+    QScrollArea* scrollArea = new QScrollArea(vuemescartes);
+    scrollArea->setWidgetResizable(true);
+
+    // Créez un widget de contenu pour la zone de défilement
+    QWidget* contenu = new QWidget();
+    contenu->setMinimumSize(contenu->sizeHint()); // Ajuster la taille minimale du contenu
+    cartesLayout = new QVBoxLayout(contenu);
+
+    // Ajoutez le layout au widget de contenu
+    contenu->setLayout(cartesLayout);
+
+    // Définissez le widget de contenu comme le widget de la zone de défilement
+    scrollArea->setWidget(contenu);
+
+    // Créez un layout principal pour le QDialog et ajoutez la QScrollArea
+    QVBoxLayout* layoutPrincipal = new QVBoxLayout(vuemescartes);
+    layoutPrincipal->addWidget(scrollArea);
+
+    vuemescartes->setLayout(layoutPrincipal);
 
     // Mise à jour automatique de la vue des cartes
     updateVueMesCartes();
@@ -91,32 +112,7 @@ void VueJoueur::ouvrirVueMesCartes() {
     vuemescartes->exec();
 }
 void VueJoueur::updateVueMesCartes() {
-    /*QLayoutItem* item;
-    while ((item = cartesLayout->takeAt(0)) != nullptr) {
-        if (item->widget()) {
-            delete item->widget();
-        }
-        delete item;
-    }
 
-    // Add current cards
-    const std::vector<Carte*>& cartes = joueur->getCartes();
-    for (Carte* carte : cartes) {
-        if (!carte) {
-            qWarning() << "carte is null";
-            continue;
-        }
-
-        VueCarte* vueCarte = new VueCarte(carte, this);
-        if (!vueCarte) {
-            qWarning() << "vueCarte is null";
-            continue;
-        }
-
-        cartesLayout->addWidget(vueCarte);
-    }
-
-    vuemescartes->setLayout(cartesLayout);*/
     if (!cartesLayout) {
         qWarning() << "cartesLayout is null";
         return;
