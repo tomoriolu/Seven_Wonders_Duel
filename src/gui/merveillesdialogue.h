@@ -10,6 +10,7 @@
 #include "joueur.h"
 #include "merveille.h"
 #include "partie.h"
+#include "clickableLabel.h"
 
 class MerveillesDialogue : public QDialog {
     Q_OBJECT
@@ -18,7 +19,7 @@ public:
     MerveillesDialogue(Joueur* joueur1, Joueur* joueur2, const std::vector<Merveille*>& merveilles, Partie* partie, QWidget *parent = nullptr);
 
 private slots:
-    void handleChoisirMerveille(Merveille* merveille, QPushButton* button);
+    void handleChoisirMerveille(Merveille* merveille, ClickableLabel* label);
 
 private:
     void initialiserSetsMerveilles();

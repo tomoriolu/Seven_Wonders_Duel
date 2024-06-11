@@ -82,6 +82,7 @@ void VueJoueur::ouvrirVueMesMerveilles() {
     vuemerveilles->exec();
 }
 
+
 void VueJoueur::ouvrirVueMesCartes() {
     if (!vuemescartes) {
         vuemescartes = new QDialog(this);

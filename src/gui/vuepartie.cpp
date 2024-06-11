@@ -18,7 +18,7 @@ VuePartie::VuePartie(Partie* partie, QWidget *parent)
     : QWidget(parent), partie(partie)
 {
     // Initialisation de l'image de fond
-    backgroundPixmap = QPixmap("/Users/eliot24/lo21-td2-groupe1/src/ressources/demarrage.png");
+    backgroundPixmap = QPixmap("/Users/Augustin/lo21-td2-groupe1/src/ressources/demarrage.png");
     if (backgroundPixmap.isNull()) {
         qDebug() << "Erreur : Impossible de charger l'image de fond";
     }
@@ -164,6 +164,8 @@ void VuePartie::demanderNomsJoueurs()
                                  "Le nom du joueur ne peut pas être vide. Veuillez entrer un nom valide.");
         }
     }
+    partie->getJ1()->setNom(nomJoueur1);
+    partie->getJ2()->setNom(nomJoueur2);
 
 }
 

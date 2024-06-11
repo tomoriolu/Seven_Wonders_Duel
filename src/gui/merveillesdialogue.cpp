@@ -43,26 +43,33 @@ void MerveillesDialogue::initialiserSetsMerveilles() {
 }
 
 void MerveillesDialogue::afficherSetMerveilles(const std::vector<Merveille*>& set) {
-    // Nettoyer les boutons précédents
+    // Nettoyer les widgets précédents
     QLayoutItem* item;
     while ((item = layoutMerveilles->takeAt(0)) != nullptr) {
         delete item->widget();
         delete item;
     }
 
-    // Ajouter les nouveaux boutons pour le set actuel
+    // Ajouter les nouvelles étiquettes clicables pour le set actuel
     for (Merveille* merveille : set) {
-        QPushButton* button = new QPushButton(QString::fromStdString(merveille->getNom()), this);
-        connect(button, &QPushButton::clicked, [this, merveille, button]() {
-            handleChoisirMerveille(merveille, button);
+        ClickableLabel* label = new ClickableLabel(this); // Ajout de l'argument manquant
+        label->setText(QString::fromStdString(merveille->getNom())); // Ajout du texte de l'étiquette
+        QPixmap pixmap(QString::fromStdString(merveille->getCheminImage()));
+        if (pixmap.isNull()) {
+            qDebug() << "Erreur : Impossible de charger l'image pour la carte : " << QString::fromStdString(merveille->getCheminImage());
+        } else {
+            label->setPixmap(pixmap.scaled(400, 250)); // Redimensionnez l'image si nécessaire
+        }
+        connect(label, &ClickableLabel::clicked, [this, merveille, label]() {
+            handleChoisirMerveille(merveille, label);
         });
-        layoutMerveilles->addWidget(button);
+        layoutMerveilles->addWidget(label);
     }
 }
 
-void MerveillesDialogue::handleChoisirMerveille(Merveille* merveille, QPushButton* button) {
+void MerveillesDialogue::handleChoisirMerveille(Merveille* merveille, ClickableLabel* label) {
     joueurActuel->distribuer_merveille(merveille);
-    button->setDisabled(true);
+    label->setDisabled(true);
 
     // Mettre à jour les layouts des joueurs
     mettreAJourLayoutMerveilles();

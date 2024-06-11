@@ -63,7 +63,7 @@ public:
     void distribuer_merveille(Merveille* m);
     void setAdversaire(Joueur* adv);
     void setPeutRejouer(bool peuu_rejouer);
-    
+    void setNom(std::string& s ){nom = s;}
     // Méthodes
     void ajouter_points_victoires(int points);
     void ajouterCarte(Carte* carte);
