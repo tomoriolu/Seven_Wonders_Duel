@@ -40,8 +40,8 @@ constexpr auto qt_meta_stringdata_CLASSMerveillesDialogueENDCLASS = QtMocHelpers
     "",
     "Merveille*",
     "merveille",
-    "QPushButton*",
-    "button"
+    "ClickableLabel*",
+    "label"
 );
 #else  // !QT_MOC_HAS_STRINGDATA
 #error "qtmochelpers.h not found or too old."
@@ -82,7 +82,7 @@ Q_CONSTINIT const QMetaObject MerveillesDialogue::staticMetaObject = { {
         // method 'handleChoisirMerveille'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<Merveille *, std::false_type>,
-        QtPrivate::TypeAndForceComplete<QPushButton *, std::false_type>
+        QtPrivate::TypeAndForceComplete<ClickableLabel *, std::false_type>
     >,
     nullptr
 } };
@@ -93,8 +93,19 @@ void MerveillesDialogue::qt_static_metacall(QObject *_o, QMetaObject::Call _c, i
         auto *_t = static_cast<MerveillesDialogue *>(_o);
         (void)_t;
         switch (_id) {
-        case 0: _t->handleChoisirMerveille((*reinterpret_cast< std::add_pointer_t<Merveille*>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QPushButton*>>(_a[2]))); break;
+        case 0: _t->handleChoisirMerveille((*reinterpret_cast< std::add_pointer_t<Merveille*>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<ClickableLabel*>>(_a[2]))); break;
         default: ;
+        }
+    } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
+        switch (_id) {
+        default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+        case 0:
+            switch (*reinterpret_cast<int*>(_a[1])) {
+            default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
+            case 1:
+                *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< ClickableLabel* >(); break;
+            }
+            break;
         }
     }
 }
@@ -123,7 +134,7 @@ int MerveillesDialogue::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
         _id -= 1;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
         if (_id < 1)
-            *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
+            qt_static_metacall(this, _c, _id, _a);
         _id -= 1;
     }
     return _id;
