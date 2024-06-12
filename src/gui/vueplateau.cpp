@@ -249,10 +249,11 @@ void VuePlateau::handleConstruireMerveille(Carte* carte) {
         if (!partie.getActuel()->estConstruite(merveille)) {
             QPushButton* button = new QPushButton(QString::fromStdString(merveille->getNom()), dialog);
             connect(button, &QPushButton::clicked, [this, merveille, carte, dialog, &partie]() {
-                if (merveille->construireMerveille(partie.getActuel())) {
+                if (partie.getActuel()->construire_merveille_gui(merveille)) {
                     QMessageBox::information(this, "Succès", "La merveille a été construite !");
                     carte->setDetenu(true);
-                    plateau->retirer_carte(plateau->getAge(), carte); //
+                    plateau->retirer_carte(plateau->getAge(), carte);
+                    merveille->getBonus()->joue_le_bonus(partie.getActuel());
                     refreshJoueurs();
                     partie.changement_joueur();
                 } else {

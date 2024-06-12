@@ -188,7 +188,7 @@ void Partie::jouer_tour() {
 
     // Choi construire une merveille avec la carte (on rapelle que la carte ne va pas a la defausse lors de la creation d'une merveille)   
     } else if (choix2 == 3) {
-        bool test = actuel->construire_merveille(); 
+        bool test = actuel->construire_merveille_console();
         if(test){
             cout << "Merveille construite" << endl;
             //On retire la carte du plateau,comme dans la defausse

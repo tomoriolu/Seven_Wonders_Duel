@@ -152,7 +152,7 @@ void Joueur::distribuer_merveille(Merveille* m){
     merveilles_possede.push_back(m);
 }
 
-bool Joueur::construire_merveille(){
+bool Joueur::construire_merveille_console(){
     // Verifier qu'il n'y a pas deja 7 merveilles construites
     size_t nb_merveille_construite_total = getMerveillesConstruites().size() + getAdversaire()->getMerveillesConstruites().size();
     if (nb_merveille_construite_total < 7){
@@ -194,6 +194,26 @@ bool Joueur::construire_merveille(){
             //cout << "verif_construction : " << verif_construction << endl;
             return verif_construction;
         } 
+        else{
+            return false;
+        }
+    }
+    else {
+        return false;
+    }
+}
+bool Joueur::construire_merveille_gui(Merveille* merveille_choisie){
+    // Verifier qu'il n'y a pas deja 7 merveilles construites
+    size_t nb_merveille_construite_total = getMerveillesConstruites().size() + getAdversaire()->getMerveillesConstruites().size();
+    if (nb_merveille_construite_total < 7){
+        // Verifier qu'il n'a pas deja construit ses 4 merveilles
+        if(getMerveillesConstruites().size() < 4){
+            // Appeler la methode de construction sur la merveille choisis, et on renvoie le resultat de la methode
+            // Si il a bien pu la constuire la verif est a true, sinon false
+            bool verif_construction = merveille_choisie->construireMerveille(this);
+            //cout << "verif_construction : " << verif_construction << endl;
+            return verif_construction;
+        }
         else{
             return false;
         }
