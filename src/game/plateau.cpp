@@ -23,9 +23,11 @@ void Plateau_militaire::deplacement(int force) {
     int coef;
     if(Partie::getInstance().getActuel() == Partie::getInstance().getJ1()){
         coef = 1;
+        cout<<"j1 avance"<<endl;
     }
     else{
         coef = -1;
+        cout<<"j2 avance"<<endl;
     }
     int deplacement_pion = coef*force;
     position = position + deplacement_pion; // Ajoute la force militaire à la position actuelle
@@ -67,6 +69,7 @@ void Plateau::initialiserMerveilles(){
 Plateau::Plateau() {
     initialiserCartes();
     initialiserMerveilles();
+    initialiserJetons();
     age = AGE::AGE1;
     plateau_militaire = new Plateau_militaire();
 }

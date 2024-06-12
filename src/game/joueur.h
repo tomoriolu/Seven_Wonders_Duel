@@ -71,6 +71,7 @@ public:
     void ajouter_jeton_progres(Jeton_Progres* jeton);
     void ajouter_ressources_partielles(Ressource* ressource);
     void retirer_carte(Carte* c);
+    void retirerMerveille(Merveille* merveille);
     void ajouter_piece(int prix) { piece += prix; };
     void ajouterSymbolScientifique(Symbol_Scientifique symbol);
     bool possede_symbole_scientifique(Symbol_Scientifique symbole) const;

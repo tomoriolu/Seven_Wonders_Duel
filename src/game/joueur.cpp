@@ -234,3 +234,11 @@ bool Joueur::estConstruite(const Merveille* merveille) const {
     }
     return false;
 }
+
+void Joueur::retirerMerveille(Merveille* merveille) {
+    auto it = std::find(merveilles_possede.begin(), merveilles_possede.end(), merveille);
+    if (it != merveilles_possede.end()) {
+        merveilles_possede.erase(it);
+    }
+}
+

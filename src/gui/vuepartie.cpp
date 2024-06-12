@@ -1,24 +1,18 @@
 #include "vuepartie.h"
-#include "partie.h"
-
 #include "merveillesdialogue.h"
-
-
-#include "vuepartie.h"
 #include <QVBoxLayout>
 #include <QPushButton>
 #include <QLabel>
 #include <QPixmap>
 #include <QPainter>
 #include <QResizeEvent>
+#include "partie.h"
 
-
-
-VuePartie::VuePartie(Partie* partie, QWidget *parent)
+VuePartie::VuePartie(Partie& partie, QWidget *parent)
     : QWidget(parent), partie(partie)
 {
     // Initialisation de l'image de fond
-    backgroundPixmap = QPixmap("/Users/Augustin/lo21-td2-groupe1/src/ressources/demarrage.png");
+    backgroundPixmap = QPixmap("/Users/eliot24/lo21-td2-groupe1/src/ressources/demarrage.png");
     if (backgroundPixmap.isNull()) {
         qDebug() << "Erreur : Impossible de charger l'image de fond";
     }
@@ -26,74 +20,23 @@ VuePartie::VuePartie(Partie* partie, QWidget *parent)
     // Afficher l'écran de démarrage
     afficherEcranDemarrage();
 
-
     // Configuration du layout principal
     QVBoxLayout *mainLayout = new QVBoxLayout(this);
     setLayout(mainLayout);
 }
 
-
-/*void VuePartie::nouvellePartie1J()
-{
-    demanderNomJoueur();
-
-    // Create instances of VueJoueur
-    //vueJoueur1 = new VueJoueur(partie->getJ1(), this);
-    //vueJoueur2 = new VueJoueur(partie->getJ2(), this);
-
-    // Distribution des merveilles
-    std::vector<Merveille*> merveilles = partie->getPlateau()->getListe_merveilles();
-    MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles, partie, this);
-    dialogue.exec();
-
-    plateau = new VuePlateau(partie, partie->getPlateau(), this);
-
-    plateau->afficherCartesAge(partie->getPlateau(), AGE::AGE1);
-
-    QFrame *frameJoueur1 = new QFrame(this);
-    frameJoueur1->setFrameStyle(QFrame::Box | QFrame::Raised);
-    frameJoueur1->setMaximumSize(600, 500);
-    QVBoxLayout *layoutJoueur1 = new QVBoxLayout(frameJoueur1);
-    layoutJoueur1->addWidget(vueJoueur1);
-
-    QFrame *framePlateau = new QFrame(this);
-    framePlateau->setFrameStyle(QFrame::Box | QFrame::Raised);
-    QVBoxLayout *layoutPlateau = new QVBoxLayout(framePlateau);
-    layoutPlateau->addWidget(plateau);
-
-    QFrame *frameJoueur2 = new QFrame(this);
-    frameJoueur2->setFrameStyle(QFrame::Box | QFrame::Raised);
-    frameJoueur2->setMaximumSize(600, 500);
-    QVBoxLayout *layoutJoueur2 = new QVBoxLayout(frameJoueur2);
-    layoutJoueur2->addWidget(vueJoueur2);
-
-    // Clear the existing layout and add the new widgets
-    QVBoxLayout *mainLayout = qobject_cast<QVBoxLayout*>(this->layout());
-    if (mainLayout) {
-        QLayoutItem *item;
-        while ((item = mainLayout->takeAt(0)) != nullptr) {
-            delete item->widget();
-            delete item;
-        }
-        mainLayout->addWidget(frameJoueur1);
-        mainLayout->addWidget(framePlateau);
-        mainLayout->addWidget(frameJoueur2);
-    }
-    setLayout(mainLayout);
-}
-*/
-
 void VuePartie::nouvellePartie2J()
 {
+    Partie& partie = Partie::getInstance(); // Utiliser l'instance unique
     demanderNomsJoueurs();
 
     // Distribution des merveilles ----
-    std::vector<Merveille*> merveilles = partie->getPlateau()->getListe_merveilles();
-    MerveillesDialogue dialogue(partie->getJ1(), partie->getJ2(), merveilles, partie, this);
+    std::vector<Merveille*> merveilles = partie.getPlateau()->getListe_merveilles();
+    MerveillesDialogue dialogue(merveilles, this);
     dialogue.exec();
 
-    plateau = new VuePlateau(partie, partie->getPlateau(), this);
-    plateau->afficherCartesAge(partie->getPlateau(), AGE::AGE1);
+    plateau = new VuePlateau(partie.getPlateau(), this);
+    plateau->afficherCartesAge(partie.getPlateau(), AGE::AGE1);
 
     // Create the background widget
     QWidget* backgroundWidget = new QWidget(this);
@@ -116,8 +59,6 @@ void VuePartie::nouvellePartie2J()
         mainLayout->addWidget(backgroundWidget);
     }
 }
-
-
 
 void VuePartie::demanderNomsJoueurs()
 {
@@ -164,11 +105,10 @@ void VuePartie::demanderNomsJoueurs()
                                  "Le nom du joueur ne peut pas être vide. Veuillez entrer un nom valide.");
         }
     }
-    partie->getJ1()->setNom(nomJoueur1);
-    partie->getJ2()->setNom(nomJoueur2);
 
+    partie.getJ1()->setNom(nomJoueur1);
+    partie.getJ2()->setNom(nomJoueur2);
 }
-
 
 void VuePartie::demanderNomJoueur()
 {
@@ -195,8 +135,9 @@ void VuePartie::demanderNomJoueur()
     }
 
     nomJoueur2 = "Bot 7 Wonders";
+    partie.getJ1()->setNom(nomJoueur1);
+    partie.getJ2()->setNom(nomJoueur2);
 }
-
 
 void VuePartie::afficherEcranDemarrage() {
     QVBoxLayout* layout = new QVBoxLayout(this);

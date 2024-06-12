@@ -1,7 +1,6 @@
 #include "vuemerveille.h"
 #include <QDebug>
 
-
 VueMerveille::VueMerveille(Joueur* joueur, QWidget *parent)
     : QDialog(parent), joueur(joueur)
 {
@@ -9,7 +8,23 @@ VueMerveille::VueMerveille(Joueur* joueur, QWidget *parent)
 
     layoutMerveilles = new QVBoxLayout(this);
 
-    // Afficher les noms et les images des merveilles possédées non construites
+    afficherMerveilles();
+    setLayout(layoutMerveilles);
+}
+
+void VueMerveille::refresh() {
+    // Clear the existing layout
+    QLayoutItem* item;
+    while ((item = layoutMerveilles->takeAt(0)) != nullptr) {
+        delete item->widget();
+        delete item;
+    }
+
+    // Re-add the merveilles
+    afficherMerveilles();
+}
+
+void VueMerveille::afficherMerveilles() {
     for (Merveille* merveille : joueur->getMerveillesPossede()) {
         if (!joueur->estConstruite(merveille)) {
             QHBoxLayout* merveilleLayout = new QHBoxLayout;
@@ -29,6 +44,4 @@ VueMerveille::VueMerveille(Joueur* joueur, QWidget *parent)
             layoutMerveilles->addLayout(merveilleLayout);
         }
     }
-
-    setLayout(layoutMerveilles);
 }

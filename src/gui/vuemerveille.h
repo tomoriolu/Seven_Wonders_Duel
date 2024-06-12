@@ -11,10 +11,12 @@ class VueMerveille : public QDialog {
 
 public:
     explicit VueMerveille(Joueur* joueur, QWidget *parent = nullptr);
+    void refresh();
 
 private:
     Joueur* joueur;
     QVBoxLayout* layoutMerveilles;
+    void afficherMerveilles();
 };
 
 #endif // VUEMERVEILLE_H

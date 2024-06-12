@@ -12,17 +12,16 @@
 #include "joueur.h"
 #include "vuecarte.h"
 #include "vuemerveille.h"
-
+#include "partie.h"
 
 class VueJoueur : public QWidget {
     Q_OBJECT
 
 public:
-    VueJoueur(Partie* partie,Joueur* joueur, QWidget *parent = nullptr);
+    VueJoueur(Joueur* joueur, QWidget *parent = nullptr);
     std::string getnomJoueur() const;
     void setActif(bool actif);
     void refresh();
-
 
     void ouvrirVueMesCartes();
     void afficherCartes(const std::vector<Carte*>& cartes);
@@ -30,10 +29,10 @@ public:
     void ouvrirVueMesMerveilles();
     void ouvrirMerveilles(const std::vector<Merveille*>& merveilles);
 
+    void testAfficherMerveillesNonConstruites();
 
 private:
-    QDialog* vuemerveilles= nullptr;
-    Partie* partie;
+    QDialog* vuemerveilles = nullptr;
     Joueur* joueur;
     QLabel* pieces;
     QLCDNumber* nbpiece;

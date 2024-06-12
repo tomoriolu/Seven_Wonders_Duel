@@ -2,8 +2,8 @@
 #include <QMessageBox>
 #include <QDebug>
 
-ConstructionMerveilleDialogue::ConstructionMerveilleDialogue(Joueur* joueur, Partie* partie, QWidget *parent)
-    : QDialog(parent), joueur(joueur), partie(partie) {
+ConstructionMerveilleDialogue::ConstructionMerveilleDialogue(Joueur* joueur, QWidget *parent)
+    : QDialog(parent), joueur(joueur) {
 
     QVBoxLayout* mainLayout = new QVBoxLayout(this);
 
@@ -19,13 +19,13 @@ ConstructionMerveilleDialogue::ConstructionMerveilleDialogue(Joueur* joueur, Par
 }
 
 void ConstructionMerveilleDialogue::afficherMerveillesNonConstruites() {
+
     QLayoutItem* item;
     while ((item = layoutMerveilles->takeAt(0)) != nullptr) {
         delete item->widget();
         delete item;
     }
 
-    int row = 0, col = 0;
     for (Merveille* merveille : joueur->getMerveillesPossede()) {
         if (!joueur->estConstruite(merveille)) {
             ClickableLabel* merveilleLabel = new ClickableLabel(this);
@@ -39,11 +39,12 @@ void ConstructionMerveilleDialogue::afficherMerveillesNonConstruites() {
 }
 
 void ConstructionMerveilleDialogue::handleConstruireMerveille(Merveille* merveille) {
-    if (merveille->construireMerveille(partie->getActuel())) {
+    Partie& partie = Partie::getInstance();
+    if (merveille->construireMerveille(partie.getActuel())) {
         QMessageBox::information(this, "Succès", "La merveille a été construite !");
+        joueur->retirerMerveille(merveille); // Retirer la merveille construite de la liste des merveilles possédées
     } else {
         QMessageBox::warning(this, "Échec", "Vous n'avez pas assez de ressources pour construire cette merveille.");
     }
     accept(); // Fermer le dialogue après tentative de construction
 }
-

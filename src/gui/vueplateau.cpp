@@ -1,12 +1,10 @@
 #include "vueplateau.h"
-#include <QPaintEvent>
 #include "partie.h"
 #include "vuejoueur.h"
 #include <QPixmap>
 #include <QDebug>
 #include <qmessagebox.h>
 #include <QStackedLayout>
-
 
 CustomSlider::CustomSlider(QWidget *parent)
     : QSlider(parent)
@@ -36,11 +34,10 @@ CustomSlider::CustomSlider(QWidget *parent)
     )");
 }
 
-
-
-VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
-    : QWidget(parent), plateau(plateau), partie(partie), vuedefausse(nullptr)
+VuePlateau::VuePlateau(Plateau* plateau, QWidget *parent)
+    : QWidget(parent), plateau(plateau), vuedefausse(nullptr)
 {
+    Partie& partie = Partie::getInstance();
 
     plateauMilitaire = new CustomSlider(this);
     plateauMilitaire->setOrientation(Qt::Horizontal);
@@ -51,8 +48,8 @@ VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
     plateauMilitaire->setEnabled(false); // Rendre le slider non interactif
 
     // Création des vues des joueurs
-    vueJoueur1 = new VueJoueur(partie, partie->getJ1(), this);
-    vueJoueur2 = new VueJoueur(partie, partie->getJ2(), this);
+    vueJoueur1 = new VueJoueur(partie.getJ1(), this);
+    vueJoueur2 = new VueJoueur(partie.getJ2(), this);
 
     // Création des cadres des joueurs
     QFrame *frameJoueur1 = new QFrame(this);
@@ -67,12 +64,6 @@ VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
     QVBoxLayout *layoutJoueur2 = new QVBoxLayout(frameJoueur2);
     layoutJoueur2->addWidget(vueJoueur2);
 
-    // Création de la frame pour les jetons
-    QFrame *frameJetons = new QFrame(this);
-    frameJetons->setFrameStyle(QFrame::Box | QFrame::Raised);
-    frameJetons->setMaximumSize(2000, 200); // Ajustez la taille selon vos besoins
-    QHBoxLayout *layoutJetons = new QHBoxLayout(frameJetons);
-    updateJetons();
     // Création du cadre pour le plateau militaire
     QFrame *framePlateauMilitaire = new QFrame(this);
     framePlateauMilitaire->setMaximumSize(1150, 100);
@@ -85,7 +76,6 @@ VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
 
     // Création du layout pour la partie droite
     QVBoxLayout* joueursLayout = new QVBoxLayout;
-    joueursLayout->addWidget(frameJetons);
     joueursLayout->addWidget(framePlateauMilitaire);
 
     // Création de la QGridLayout pour afficher les cartes
@@ -101,6 +91,11 @@ VuePlateau::VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent)
     QVBoxLayout* playerLayout = new QVBoxLayout;
     playerLayout->addWidget(frameJoueur1);
     playerLayout->addWidget(frameJoueur2);
+
+    // Ajout du layout des jetons de progrès
+    layoutJetonsProgres = new QHBoxLayout;
+    afficherJetonsProgres();
+    joueursLayout->addLayout(layoutJetonsProgres);
 
     // Création du layout principal
     QHBoxLayout* mainLayout = new QHBoxLayout(this);
@@ -126,20 +121,30 @@ void CustomSlider::paintEvent(QPaintEvent *event)
         painter.drawText(QPointF(x, height() - 10), QString::number(i));
     }
 }
+
+void VuePlateau::afficherJetonsProgres() {
+    layoutJetonsProgres->addWidget(new QLabel("Jetons de progrès:", this));
+    std::vector<Jeton_Progres*> jetons = plateau->getJetonsProgresTotal();
+    for (Jeton_Progres* jeton : jetons) {
+        QLabel* label = new QLabel(QString::fromStdString(jeton->getNom()), this);
+        layoutJetonsProgres->addWidget(label);
+    }
+}
+
 void VuePlateau::afficherJetons(Plateau* plateau){
     this->plateau = plateau;
     std::vector<Jeton_Progres*> jetons = plateau->getJetonsProgresTotal();
     for (Jeton_Progres* jeton : jetons) {
         QString nomJeton = QString::fromStdString(jeton->getNom());
-        QLabel* label = new QLabel(nomJeton,this);
+        QLabel* label = new QLabel(nomJeton, this);
         layoutJetons->addWidget(label);
     }
 }
 
-
 void VuePlateau::updateJetons(){
     afficherJetons(plateau);
 }
+
 void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
     this->plateau = plateau;
 
@@ -196,46 +201,39 @@ void VuePlateau::handleCarteCliquee(Carte* carte) {
 }
 
 void VuePlateau::handleDefausser(Carte* carte) {
-    partie->getActuel()->piece_de_defausse(carte);
-    partie->getPlateau()->ajouter_carte_defausse(carte);
-    cout << "Carte Défaussé !" << endl;
-    //On retire la carte du plateau,comme dans la defausse
+    Partie& partie = Partie::getInstance();
+    partie.getActuel()->piece_de_defausse(carte);
+    partie.getPlateau()->ajouter_carte_defausse(carte);
+    cout << "Carte Défaussée !" << endl;
+    // On retire la carte du plateau, comme dans la défausse
     carte->setDetenu(true);
     plateau->retirer_carte(plateau->getAge(), carte);
     refreshJoueurs();
-    partie->changement_joueur();
+    partie.changement_joueur();
     refreshCartes();
 }
 
-
 void VuePlateau::handleConstruireBatiment(Carte* carte) {
-    bool test = carte->jouer_carte(partie->getActuel());
-    if (test){
+    Partie& partie = Partie::getInstance();
+    bool test = carte->jouer_carte(partie.getActuel());
+    if (test) {
         cout << "Carte Construite !" << endl;
-        //On retire la carte du plateau,comme dans la defausse
+        // On retire la carte du plateau, comme dans la défausse
         carte->setDetenu(true);
         plateau->retirer_carte(plateau->getAge(), carte);
         refreshJoueurs();
-        partie->changement_joueur();
-    }
-    else{
-        partie->getActuel()->setPeutRejouer(true);
-        std::cout << "Pas assez de ressources/piece pour la construire, veuillez rejouer." << std::endl;
+        partie.changement_joueur();
+    } else {
+        partie.getActuel()->setPeutRejouer(true);
+        std::cout << "Pas assez de ressources/pièces pour la construire, veuillez rejouer." << std::endl;
     }
     refreshCartes();
     updatePlateauMilitaire();
-    updateJetons();
-
+    //updateJetons(); ça bug le machin
 }
 
-/*void VuePlateau::handleConstruireMerveille(Carte* carte) {
-    ConstructionMerveilleDialogue* dialogue = new ConstructionMerveilleDialogue(partie->getActuel(), partie, this);
-    connect(dialogue, &ConstructionMerveilleDialogue::accepted, this, &VuePlateau::refreshCartes);
-    dialogue->exec();
-    updatePlateauMilitaire();
-}*/
-
 void VuePlateau::handleConstruireMerveille(Carte* carte) {
+    Partie& partie = Partie::getInstance();
     QDialog* dialog = new QDialog(this);
     dialog->setWindowTitle("Construire une merveille");
 
@@ -247,16 +245,16 @@ void VuePlateau::handleConstruireMerveille(Carte* carte) {
     layout->addLayout(layoutMerveilles);
 
     int row = 0;
-    for (Merveille* merveille : partie->getActuel()->getMerveillesPossede()) {
-        if (!partie->getActuel()->estConstruite(merveille)) {
+    for (Merveille* merveille : partie.getActuel()->getMerveillesPossede()) {
+        if (!partie.getActuel()->estConstruite(merveille)) {
             QPushButton* button = new QPushButton(QString::fromStdString(merveille->getNom()), dialog);
-            connect(button, &QPushButton::clicked, [this, merveille, carte, dialog]() {
-                if (merveille->construireMerveille(partie->getActuel())) {
+            connect(button, &QPushButton::clicked, [this, merveille, carte, dialog, &partie]() {
+                if (merveille->construireMerveille(partie.getActuel())) {
                     QMessageBox::information(this, "Succès", "La merveille a été construite !");
                     carte->setDetenu(true);
                     plateau->retirer_carte(plateau->getAge(), carte); //
                     refreshJoueurs();
-                    partie->changement_joueur();
+                    partie.changement_joueur();
                 } else {
                     QMessageBox::warning(this, "Échec", "Vous n'avez pas assez de ressources pour construire cette merveille.");
                 }
@@ -292,23 +290,19 @@ void VuePlateau::refreshJoueurs() {
 }
 
 void VuePlateau::updatePlateauMilitaire() {
-    plateauMilitaire->setValue(partie->getPlateau()->getPlateauMilitaire()->getPosition());
+    Partie& partie = Partie::getInstance();
+    plateauMilitaire->setValue(partie.getPlateau()->getPlateauMilitaire()->getPosition());
 }
 
-void VuePlateau::tour_joueur_debut_age(){
-    int position_militaire = partie->getPlateau()->getPlateauMilitaire()->getPosition();
-    // Si le joueur 1 est mené militairement, alors il doit choisir qui commencent le prochain tour
-    if (position_militaire < 0){
-        /* Bastien à Eliot :
-        Permettre au joueur 1 de choisir qui commence le prochain tour, donc mettre joueur actuel au choi du joueur en question
-        */
-    }
-    else if (position_militaire > 0){
-        /*
-         Permettre au joueur 2 de choisir le prochain joueur (comme au dessus)
-         */
-    }
-    else{
-        // Le dernier joueur commence le prochain tour donc on ne change pas le actuel
+void VuePlateau::tour_joueur_debut_age() {
+    Partie& partie = Partie::getInstance();
+    int position_militaire = partie.getPlateau()->getPlateauMilitaire()->getPosition();
+    // Si le joueur 1 est mené militairement, alors il doit choisir qui commence le prochain tour
+    if (position_militaire < 0) {
+        /* Permettre au joueur 1 de choisir qui commence le prochain tour, donc mettre joueur actuel au choix du joueur en question */
+    } else if (position_militaire > 0) {
+        /* Permettre au joueur 2 de choisir le prochain joueur (comme au-dessus) */
+    } else {
+        // Le dernier joueur commence le prochain tour donc on ne change pas le joueur actuel
     }
 }

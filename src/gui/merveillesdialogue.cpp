@@ -1,16 +1,17 @@
 #include "merveillesdialogue.h"
 #include <random>
 
-MerveillesDialogue::MerveillesDialogue(Joueur* joueur1, Joueur* joueur2, const std::vector<Merveille*>& merveilles, Partie* partie, QWidget *parent)
-    : QDialog(parent), joueur1(joueur1), joueur2(joueur2), merveilles(merveilles), joueurActuel(joueur1), choixRestants(4), choixTotal(0), setActuel(1), partie(partie)
+MerveillesDialogue::MerveillesDialogue(const std::vector<Merveille*>& merveilles, QWidget *parent)
+    : QDialog(parent), merveilles(merveilles), choixRestants(4), choixTotal(0), setActuel(1)
 {
     QVBoxLayout* mainLayout = new QVBoxLayout(this);
+    Partie& partie = Partie::getInstance(); // Utiliser l'instance unique
 
-    labelJoueur1 = new QLabel(QString::fromStdString(joueur1->getNom()), this);
+    labelJoueur1 = new QLabel(QString::fromStdString(partie.getJ1()->getNom()), this);
     layoutJoueur1 = new QVBoxLayout;
     layoutJoueur1->addWidget(labelJoueur1);
 
-    labelJoueur2 = new QLabel(QString::fromStdString(joueur2->getNom()), this);
+    labelJoueur2 = new QLabel(QString::fromStdString(partie.getJ2()->getNom()), this);
     layoutJoueur2 = new QVBoxLayout;
     layoutJoueur2->addWidget(labelJoueur2);
 
@@ -68,6 +69,11 @@ void MerveillesDialogue::afficherSetMerveilles(const std::vector<Merveille*>& se
 }
 
 void MerveillesDialogue::handleChoisirMerveille(Merveille* merveille, ClickableLabel* label) {
+    Partie& partie = Partie::getInstance(); // Utiliser l'instance unique
+    Joueur* joueur1 = partie.getJ1();
+    Joueur* joueur2 = partie.getJ2();
+    static Joueur* joueurActuel = joueur1;
+
     joueurActuel->distribuer_merveille(merveille);
     label->setDisabled(true);
 
@@ -82,10 +88,12 @@ void MerveillesDialogue::handleChoisirMerveille(Merveille* merveille, ClickableL
         if (choixTotal == 1) joueurActuel = joueur2;       // j1 -> j2
         else if (choixTotal == 2) joueurActuel = joueur2;  // j2 -> j2
         else if (choixTotal == 3) joueurActuel = joueur1;  // j2 -> j1
+        else if (choixTotal == 4) joueurActuel = joueur1;  // j1 -> j1
     } else if (setActuel == 2) {
         if (choixTotal == 1) joueurActuel = joueur1;       // j2 -> j1
         else if (choixTotal == 2) joueurActuel = joueur1;  // j1 -> j1
         else if (choixTotal == 3) joueurActuel = joueur2;  // j1 -> j2
+        else if (choixTotal == 4) joueurActuel = joueur2;  // j2 -> j2
     }
 
     if (choixRestants == 0) {
@@ -103,7 +111,12 @@ void MerveillesDialogue::handleChoisirMerveille(Merveille* merveille, ClickableL
     }
 }
 
+
+
+
+
 void MerveillesDialogue::mettreAJourLayoutMerveilles() {
+    Partie& partie = Partie::getInstance();
     // Nettoyer les layouts des merveilles des joueurs
     QLayoutItem* item;
     while ((item = layoutJoueur1->takeAt(1)) != nullptr) {
@@ -116,14 +129,13 @@ void MerveillesDialogue::mettreAJourLayoutMerveilles() {
     }
 
     // Ajouter les merveilles de chaque joueur à leur layout respectif
-    for (Merveille* merveille : partie->getJ1()->getMerveillesPossede()) {
+    for (Merveille* merveille : partie.getJ1()->getMerveillesPossede()) {
         QLabel* merveilleLabel = new QLabel(QString::fromStdString(merveille->getNom()), this);
         layoutJoueur1->addWidget(merveilleLabel);
     }
 
-    for (Merveille* merveille : partie->getJ2()->getMerveillesPossede()) {
+    for (Merveille* merveille : partie.getJ2()->getMerveillesPossede()) {
         QLabel* merveilleLabel = new QLabel(QString::fromStdString(merveille->getNom()), this);
         layoutJoueur2->addWidget(merveilleLabel);
     }
 }
-

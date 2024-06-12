@@ -33,12 +33,11 @@ protected:
     void paintEvent(QPaintEvent *event) override;
 };
 
-
 class VuePlateau : public QWidget {
     Q_OBJECT
 
 public:
-    explicit VuePlateau(Partie* partie, Plateau* plateau, QWidget *parent = nullptr);
+    explicit VuePlateau(Plateau* plateau, QWidget *parent = nullptr);
     void afficherCartesAge(Plateau* plateau, AGE age);
     void afficherJetons(Plateau* plateau);
 
@@ -46,7 +45,7 @@ public:
     VueJoueur* getvueJoueur2(){return vueJoueur1;}
 
 protected:
-    void paintEvent(QPaintEvent *event) override;  // Déclaration de paintEvent
+    void paintEvent(QPaintEvent *event) override;
 
 private slots:
     void handleCarteCliquee(Carte* carte);
@@ -64,12 +63,15 @@ private:
     VueDefausse* vuedefausse = nullptr;
     Plateau* plateau;
     CustomSlider *plateauMilitaire;
-    Partie* partie;
+    QHBoxLayout* layoutJetonsProgres = nullptr;
     void refreshJoueurs();
     void updateJetons();
     void updatePlateauMilitaire();
     void tour_joueur_debut_age();
+    void afficherJetonsProgres();
 };
 
 #endif // VUEPLATEAU_H
+
+
 

@@ -11,7 +11,7 @@ class ConstructionMerveilleDialogue : public QDialog {
     Q_OBJECT
 
 public:
-    ConstructionMerveilleDialogue(Joueur* joueur, Partie* partie, QWidget *parent = nullptr);
+    ConstructionMerveilleDialogue(Joueur* joueur, QWidget *parent = nullptr);
 
 private slots:
     void handleConstruireMerveille(Merveille* merveille);
@@ -19,7 +19,6 @@ private slots:
 private:
     void afficherMerveillesNonConstruites();
     Joueur* joueur;
-    Partie* partie;
     QVBoxLayout* layoutMerveilles;
 };
 

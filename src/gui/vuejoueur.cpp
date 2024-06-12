@@ -1,7 +1,10 @@
 #include "vuejoueur.h"
+#include "vuemerveille.h"
 
-VueJoueur::VueJoueur(Partie* partie,Joueur* joueur, QWidget *parent)
-    : QWidget(parent), joueur(joueur), vuemescartes(nullptr), partie(partie)
+class VueMerveille;
+
+VueJoueur::VueJoueur(Joueur* joueur, QWidget *parent)
+    : QWidget(parent), joueur(joueur), vuemescartes(nullptr)
 {
     // Création du QLabel avec le texte du nom du joueur
     QLabel *label = new QLabel(QString::fromStdString(joueur->getNom()), this);
@@ -14,7 +17,6 @@ VueJoueur::VueJoueur(Partie* partie,Joueur* joueur, QWidget *parent)
     // Création du QPushButton avec le texte "Voir mes merveilles"
     QPushButton *buttonMerveilles = new QPushButton("Voir mes merveilles", this);
     connect(buttonMerveilles, &QPushButton::clicked, this, &VueJoueur::ouvrirVueMesMerveilles);
-
 
     pieces = new QLabel("Pièces", this);
     nbpiece = new QLCDNumber(this);
@@ -36,7 +38,6 @@ VueJoueur::VueJoueur(Partie* partie,Joueur* joueur, QWidget *parent)
     papyrusLabel = new QLabel("Papyrus", this);
 
     // Création d'un layout pour chaque ressource (label + LCD)
-
     QHBoxLayout *argileLayout = new QHBoxLayout;
     argileLayout->addWidget(argileLabel);
     argileLayout->addWidget(argileLCD);
@@ -56,6 +57,7 @@ VueJoueur::VueJoueur(Partie* partie,Joueur* joueur, QWidget *parent)
     // Ajout du QLabel au layout de VueJoueur
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->addWidget(label);
+    layout->addWidget(buttonMerveilles);
     layout->addWidget(button);
     layout->addWidget(ressourcesLabel);
     layout->addLayout(argileLayout);
@@ -96,13 +98,22 @@ VueJoueur::VueJoueur(Partie* partie,Joueur* joueur, QWidget *parent)
 }
 
 void VueJoueur::ouvrirVueMesMerveilles() {
-    if (!vuemerveilles) {
-        vuemerveilles = new VueMerveille(joueur, this);
-        vuemerveilles->setWindowTitle("Mes Merveilles");
-    }
-    vuemerveilles->exec();
-}
+    QDialog* dialog = new QDialog(this);
+    dialog->setWindowTitle("Mes Merveilles");
 
+    QVBoxLayout* layoutMerveilles = new QVBoxLayout(dialog);
+
+    // Afficher les noms des merveilles possédées non construites
+    for (Merveille* merveille : joueur->getMerveillesPossede()) {
+        if (!joueur->estConstruite(merveille)) {
+            QLabel* merveilleLabel = new QLabel(QString::fromStdString(merveille->getNom()), dialog);
+            layoutMerveilles->addWidget(merveilleLabel);
+        }
+    }
+
+    dialog->setLayout(layoutMerveilles);
+    dialog->exec();
+}
 
 void VueJoueur::ouvrirVueMesCartes() {
     if (!vuemescartes) {
@@ -111,8 +122,8 @@ void VueJoueur::ouvrirVueMesCartes() {
     }
     vuemescartes->exec();
 }
-void VueJoueur::updateVueMesCartes() {
 
+void VueJoueur::updateVueMesCartes() {
     if (!cartesLayout) {
         qWarning() << "cartesLayout is null";
         return;
@@ -131,6 +142,7 @@ void VueJoueur::updateVueMesCartes() {
     const std::vector<Carte*>& cartes = joueur->getCartes();
     afficherCartes(cartes);
 }
+
 void VueJoueur::afficherCartes(const std::vector<Carte*>& cartes) {
     for (Carte* carte : cartes) {
         if (!carte) {
@@ -151,6 +163,7 @@ void VueJoueur::afficherCartes(const std::vector<Carte*>& cartes) {
         cartesLayout->addWidget(label);
     }
 }
+
 std::string VueJoueur::getnomJoueur() const {
     return joueur->getNom();
 }
@@ -164,8 +177,11 @@ void VueJoueur::setActif(bool actif) {
 }
 
 void VueJoueur::refresh() {
+    Partie& partie = Partie::getInstance();
+
     // Mettre à jour les pièces
     nbpiece->display(joueur->getPiece());
+
     // Mettre à jour les ressources
     Ressource* ressources = joueur->getRessources();
     argileLCD->display(ressources->getArgile());
@@ -173,7 +189,15 @@ void VueJoueur::refresh() {
     verreLCD->display(ressources->getVerre());
     papyrusLCD->display(ressources->getPapyrus());
 
-    setActif(joueur==partie->getActuel());
+    setActif(joueur == partie.getActuel());
     updateVueMesCartes();
+}
 
+void VueJoueur::testAfficherMerveillesNonConstruites() {
+    qDebug() << "Merveilles possédées mais non construites pour le joueur :" << QString::fromStdString(joueur->getNom());
+    for (Merveille* merveille : joueur->getMerveillesPossede()) {
+        if (!joueur->estConstruite(merveille)) {
+            qDebug() << "Merveille :" << QString::fromStdString(merveille->getNom());
+        }
+    }
 }
