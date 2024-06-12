@@ -1,13 +1,6 @@
 #pragma once
 #include <iostream>
 #include <string>
-//Eliot :
-//Je pense que c'est bien de faire une classe avec tous les enums
-
-// Enums.h
-
-// Bastien : J'ai ajouté une valeur null pour les enums car il n'y a pas de valeur null par default dans les enums de chainage
-//           On est obligé de donner une valeur lors de la construction
 
 // Symboles scientifiques pour les cartes scientifiques
 enum class Symbol_Scientifique {
