@@ -9,6 +9,6 @@ private:
 public:
     Jeton_Progres(string n) :nom(n) {}
     ~Jeton_Progres() = default;
-
+    string getCheminImage() const;
     string getNom() const { return nom; }
 };

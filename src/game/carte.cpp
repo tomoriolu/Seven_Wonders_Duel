@@ -36,7 +36,7 @@ void Carte::setDetenu(bool estDetenu) {
 // Accesseurs
 std::string Carte::getCheminImage() const {
 
-    return R"(C:\Users\basti\OneDrive\Documents\lo21-td2-groupe1\src\ressources\)" + nom + ".png";
+    return R"(C:\Users\Augustin\OneDrive\Documents\lo21-td2-groupe1\src\ressources\)" + nom + ".png";
 
 }
 

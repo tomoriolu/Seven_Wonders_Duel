@@ -150,14 +150,30 @@ void CustomSlider::paintEvent(QPaintEvent *event)
 }
 
 void VuePlateau::afficherJetonsProgres() {
+    // Nettoyer les widgets précédents
+    QLayoutItem* item;
+    while ((item = layoutJetonsProgres->takeAt(0)) != nullptr) {
+        delete item->widget();
+        delete item;
+    }
+
     layoutJetonsProgres->addWidget(new QLabel("Jetons de progrès:", this));
     std::vector<Jeton_Progres*> jetons = plateau->getJetonsProgresEnJeu();
     for (Jeton_Progres* jeton : jetons) {
-        QLabel* label = new QLabel(QString::fromStdString(jeton->getNom()), this);
+        QLabel* label = new QLabel(this);
+
+        QPixmap pixmap(QString::fromStdString(jeton->getCheminImage()));
+        if (pixmap.isNull()) {
+            qDebug() << "Erreur : Impossible de charger l'image pour le jeton de progrès : " << QString::fromStdString(jeton->getCheminImage());
+            label->setText(QString::fromStdString(jeton->getNom())); // Afficher le nom si l'image ne peut pas être chargée
+        } else {
+            label->setPixmap(pixmap.scaled(100, 100, Qt::KeepAspectRatio)); // Redimensionner l'image si nécessaire
+            label->setScaledContents(true); // Assure que le QLabel redimensionne l'image pour remplir le label
+        }
+
         layoutJetonsProgres->addWidget(label);
     }
 }
-
 
 
 void VuePlateau::updateJetons(){
