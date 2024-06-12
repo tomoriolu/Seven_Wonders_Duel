@@ -64,7 +64,7 @@ std::vector<Carte*> initialiserCartesAgeI() {
     Carte* c9 = new Carte_matiere_premiere("Exploitation", 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, getCheminImage("Exploitation"));
     Carte* c10 = new Carte_matiere_premiere("Chantier", 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, getCheminImage("Chantier"));
     Carte* c11 = new Carte_matiere_premiere("Cavite", 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, getCheminImage("Cavité"));
-    Carte* c12 = new Carte_matiere_premiere("Gisement", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, getCheminImage("Gisement"));
+    Carte* c12 = new Carte_matiere_premiere("Gisement", 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, getCheminImage("Gisement"));
     Carte* c13 = new Carte_matiere_premiere("Mine", 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, getCheminImage("Mine"));
 
     // Cartes Manufacture
@@ -181,7 +181,7 @@ std::vector<Carte*> initialiserCartesAgeII() {
 
     Carte* c11 = new Carte_matiere_premiere("Briqueterie", 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, getCheminImage("Briqueterie"));
     Carte* c12 = new Carte_matiere_premiere("Scierie", 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, getCheminImage("Scierie"));
-    Carte* c13 = new Carte_matiere_premiere("Carrière", 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, getCheminImage("Carrière"));
+    Carte* c13 = new Carte_matiere_premiere("Carrière", 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, getCheminImage("Carrière"));
     Carte* c14 = new Carte_manufacture("Soufflerie", 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, getCheminImage("Soufflerie"));
     Carte* c15 = new Carte_manufacture("Séchoir", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, getCheminImage("Séchoir"));
 
