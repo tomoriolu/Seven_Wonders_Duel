@@ -74,7 +74,6 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
 
     //      Bonus piece
     if (bonus_piece > 0){
-        // ----- Faire le setteur de joueur !!!-----
         j->setPiece(j->getPiece()+bonus_piece);
     }
 

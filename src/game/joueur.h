@@ -81,7 +81,8 @@ public:
     int nbCarteType(Type_Carte type);
     // Permet au joueur qui appelle la methode de choisir un merveille parmi celles qu'il n'a pas 
     // construite, pour la construire si il a les ressources
-    bool construire_merveille();
+    bool construire_merveille_console();
+    bool construire_merveille_gui(Merveille* merveille_choisie);
     bool estConstruite(const Merveille* merveille) const;
     std::vector<Merveille*> getPlayableWonders();
 };
