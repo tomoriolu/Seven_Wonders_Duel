@@ -181,17 +181,17 @@ std::vector<Carte*> initialiserCartesAgeII() {
 
     Carte* c11 = new Carte_matiere_premiere("Briqueterie", 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, getCheminImage("Briqueterie"));
     Carte* c12 = new Carte_matiere_premiere("Scierie", 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, getCheminImage("Scierie"));
-    Carte* c13 = new Carte_matiere_premiere("Carrière", 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, getCheminImage("Carrière"));
+    Carte* c13 = new Carte_matiere_premiere("Carriere", 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, getCheminImage("Carrière"));
     Carte* c14 = new Carte_manufacture("Soufflerie", 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, getCheminImage("Soufflerie"));
-    Carte* c15 = new Carte_manufacture("Séchoir", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, getCheminImage("Séchoir"));
+    Carte* c15 = new Carte_manufacture("sechoir", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, getCheminImage("Séchoir"));
 
     Carte* c16 = new Carte_scientifique("Dispensaire", 0, 0, 1, 2, 0, 0, Symbol_Scientifique::BOL, 2, Chainage::AUCUN, Chainage::ENGRENAGE, getCheminImage("Dispensaire"));
-    Carte* c17 = new Carte_scientifique("École", 0, 1, 0, 0, 0, 2, Symbol_Scientifique::ROUE, 1, Chainage::HARPE, Chainage::AUCUN, getCheminImage("École"));
+    Carte* c17 = new Carte_scientifique("ecole", 0, 1, 0, 0, 0, 2, Symbol_Scientifique::ROUE, 1, Chainage::HARPE, Chainage::AUCUN, getCheminImage("École"));
     Carte* c18 = new Carte_scientifique("Laboratoire", 0, 1, 0, 0, 2, 0, Symbol_Scientifique::COMPAS, 0, Chainage::LAMPE, Chainage::AUCUN, getCheminImage("Laboratoire"));
-    Carte* c19 = new Carte_scientifique("Bibliothèque", 0, 1, 1, 0, 1, 0, Symbol_Scientifique::PLUME, 2, Chainage::AUCUN, Chainage::LIVRE, getCheminImage("Bibliothèque"));
+    Carte* c19 = new Carte_scientifique("Bibliotheque", 0, 1, 1, 0, 1, 0, Symbol_Scientifique::PLUME, 2, Chainage::AUCUN, Chainage::LIVRE, getCheminImage("Bibliothèque"));
 
     //Carte* c20 = new Carte_commerciales_piece("Brasserie", 0, Chainage::TAMBOUR, Chainage::AUCUN, getCheminImage("Brasserie"));
-    Carte* c21 = new Carte_commerciales_ressources("Caravansérail", new Ressource(1, 1, 1, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 2, 0, 0, 0, 1, 1, 0, getCheminImage("Caravansérail"));
+    Carte* c21 = new Carte_commerciales_ressources("Caravanserail", new Ressource(1, 1, 1, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 2, 0, 0, 0, 1, 1, 0, getCheminImage("Caravansérail"));
     Carte* c22 = new Carte_commerciales_ressources("Forum", new Ressource(0, 0, 0, 1, 1), Chainage::AUCUN, Chainage::AUCUN, 3, 0, 0, 1, 0, 0, 0, getCheminImage("Forum"));
     //Carte* c23 = new Carte_commerciales_prix("Douane", new Ressource(0, 0, 0, 1, 1), Chainage::AUCUN, Chainage::AUCUN, 4, getCheminImage("Douane"));
 
@@ -283,35 +283,35 @@ std::vector<Carte*> initialiserCartesAgeIII() {
 
     Carte* c1 = new Carte_militaire("Cirque", 0, 0, 2, 2, 0, 0, 2, Chainage::AUCUN, Chainage::CASQUE, getCheminImage("Cirque"));
     Carte* c2 = new Carte_militaire("Arsenal", 0, 2, 0, 3, 0, 0, 3, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Arsenal"));
-    Carte* c3 = new Carte_militaire("Prétoire", 8, 0, 0, 0, 0, 0, 3, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Prétoire"));
-    Carte* c4 = new Carte_militaire("Fortification", 0, 0, 2, 1, 0, 1, 2, Chainage::AUCUN, Chainage::TOUR, getCheminImage("Fortification"));
-    Carte* c5 = new Carte_militaire("Atelier de siège", 0, 3, 0, 0, 1, 0, 2, Chainage::AUCUN, Chainage::CIBLE, getCheminImage("Atelier de siège"));
+    Carte* c3 = new Carte_militaire("pretoire", 8, 0, 0, 0, 0, 0, 3, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Prétoire"));
+    Carte* c4 = new Carte_militaire("fortifications", 0, 0, 2, 1, 0, 1, 2, Chainage::AUCUN, Chainage::TOUR, getCheminImage("Fortification"));
+    Carte* c5 = new Carte_militaire("atelier_de_siege", 0, 3, 0, 0, 1, 0, 2, Chainage::AUCUN, Chainage::CIBLE, getCheminImage("Atelier de siège"));
 
     Carte* c6 = new Carte_civil("Jardins", 0, 2, 0, 2, 0, 0, 6, Chainage::AUCUN, Chainage::PILLIER, getCheminImage("Jardins"));
-    Carte* c7 = new Carte_civil("Panthéon", 0, 1, 0, 1, 0, 2, 6, Chainage::AUCUN, Chainage::SOLEIL, getCheminImage("Panthéon"));
-    Carte* c8 = new Carte_civil("Sénat", 0, 0, 1, 2, 0, 1, 5, Chainage::AUCUN, Chainage::TEMPLE, getCheminImage("Sénat"));
-    Carte* c9 = new Carte_civil("Hôtel de ville", 0, 2, 3, 0, 0, 0, 7, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Hôtel de ville"));
+    Carte* c7 = new Carte_civil("pantheon", 0, 1, 0, 1, 0, 2, 6, Chainage::AUCUN, Chainage::SOLEIL, getCheminImage("Panthéon"));
+    Carte* c8 = new Carte_civil("senat", 0, 0, 1, 2, 0, 1, 5, Chainage::AUCUN, Chainage::TEMPLE, getCheminImage("Sénat"));
+    Carte* c9 = new Carte_civil("hotel_de_ville", 0, 2, 3, 0, 0, 0, 7, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Hôtel de ville"));
     Carte* c10 = new Carte_civil("Palace", 0, 1, 1, 1, 2, 0, 7, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Palace"));
-    Carte* c11 = new Carte_civil("Obélisque", 0, 0, 2, 0, 1, 0, 5, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Obélisque"));
+    Carte* c11 = new Carte_civil("obelisque", 0, 0, 2, 0, 1, 0, 5, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Obélisque"));
 
     Carte* c12 = new Carte_scientifique("Observatoire", 0, 0, 1, 0, 0, 2, Symbol_Scientifique::GLOBE, 2, Chainage::AUCUN, Chainage::LAMPE, getCheminImage("Observatoire"));
-    Carte* c13 = new Carte_scientifique("Université", 0, 0, 0, 1, 1, 1, Symbol_Scientifique::GLOBE, 2, Chainage::AUCUN, Chainage::HARPE, getCheminImage("Université"));
-    Carte* c14 = new Carte_scientifique("Académie", 0, 1, 1, 0, 2, 0, Symbol_Scientifique::CADRAN, 3, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Académie"));
-    Carte* c15 = new Carte_scientifique("Étude", 0, 2, 0, 0, 1, 1, Symbol_Scientifique::CADRAN, 3, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Étude"));
+    Carte* c13 = new Carte_scientifique("universite", 0, 0, 0, 1, 1, 1, Symbol_Scientifique::GLOBE, 2, Chainage::AUCUN, Chainage::HARPE, getCheminImage("Université"));
+    Carte* c14 = new Carte_scientifique("academie", 0, 1, 1, 0, 2, 0, Symbol_Scientifique::CADRAN, 3, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Académie"));
+    Carte* c15 = new Carte_scientifique("etude", 0, 2, 0, 0, 1, 1, Symbol_Scientifique::CADRAN, 3, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Étude"));
 
     Carte* c16 = new Carte_commerciales_bonus("Phare", Type_Carte::COMMERCIAL, Chainage::AUCUN, Chainage::AMPHORE, 0, 0, 0, 2, 1, 0, 3, getCheminImage("Phare"));
-    Carte* c17 = new Carte_commerciales_bonus("Arène", Type_Carte::MERVEILLE, Chainage::AUCUN, Chainage::TAMBOUR, 0, 1, 1, 1, 0, 0, 3, getCheminImage("Arène"));
+    Carte* c17 = new Carte_commerciales_bonus("arene", Type_Carte::MERVEILLE, Chainage::AUCUN, Chainage::TAMBOUR, 0, 1, 1, 1, 0, 0, 3, getCheminImage("Arène"));
     Carte* c18 = new Carte_commerciales_bonus("Port", Type_Carte::RESSOURCES_PRE, Chainage::AUCUN, Chainage::AUCUN, 0, 1, 0, 0, 1, 1, 3, getCheminImage("Port"));
     Carte* c19 = new Carte_commerciales_bonus("Armurerie", Type_Carte::MILITAIRE, Chainage::AUCUN, Chainage::AUCUN, 0, 0, 2, 0, 1, 0, 3, getCheminImage("Armurerie"));
-    Carte* c20 = new Carte_commerciales_bonus("Chambre de commerce", Type_Carte::RESSOURCES_MAN, Chainage::AUCUN, Chainage::AUCUN, 0, 0, 0, 0, 0, 2, 3, getCheminImage("Chambre de commerce"));
+    Carte* c20 = new Carte_commerciales_bonus("chambre_de_commerce", Type_Carte::RESSOURCES_MAN, Chainage::AUCUN, Chainage::AUCUN, 0, 0, 0, 0, 0, 2, 3, getCheminImage("Chambre de commerce"));
 
-    Carte* g1 = new Carte_guilde("Guilde des Usuriers", Type_Carte::AUCUN, 0, 2, 2, 0, 0, 0, getCheminImage("Guilde des Usuriers"));
-    Carte* g2 = new Carte_guilde("Guilde des Batisseurs", Type_Carte::MERVEILLE, 0, 1, 2, 1, 1, 0, getCheminImage("Guilde des Batisseurs"));
-    Carte* g3 = new Carte_guilde("Guilde des Tacticiens", Type_Carte::MILITAIRE, 0, 0, 2, 1, 0, 1, getCheminImage("Guilde des Tacticiens"));
-    Carte* g4 = new Carte_guilde("Guilde des Armateurs", Type_Carte::RESSOURCES, 0, 0, 1, 1, 1, 1, getCheminImage("Guilde des Armateurs"));
-    Carte* g5 = new Carte_guilde("Guilde des Commercants", Type_Carte::COMMERCIAL, 0, 1, 0, 1, 1, 1, getCheminImage("Guilde des Commercants"));
-    Carte* g6 = new Carte_guilde("Guilde des Scientifiques", Type_Carte::SCIENTIFIQUE, 0, 2, 0, 2, 0, 0, getCheminImage("Guilde des Scientifiques"));
-    Carte* g7 = new Carte_guilde("Guilde des Magistrats", Type_Carte::CIVIL, 0, 2, 0, 1, 0, 1, getCheminImage("Guilde des Magistrats"));
+    Carte* g1 = new Carte_guilde("guilde_des_usuries", Type_Carte::AUCUN, 0, 2, 2, 0, 0, 0, getCheminImage("Guilde des Usuriers"));
+    Carte* g2 = new Carte_guilde("guilde_des_batisseurs", Type_Carte::MERVEILLE, 0, 1, 2, 1, 1, 0, getCheminImage("Guilde des Batisseurs"));
+    Carte* g3 = new Carte_guilde("guilde_des_tacticiens", Type_Carte::MILITAIRE, 0, 0, 2, 1, 0, 1, getCheminImage("Guilde des Tacticiens"));
+    Carte* g4 = new Carte_guilde("guilde_des_armateurs", Type_Carte::RESSOURCES, 0, 0, 1, 1, 1, 1, getCheminImage("Guilde des Armateurs"));
+    Carte* g5 = new Carte_guilde("guilde_des_commerçants", Type_Carte::COMMERCIAL, 0, 1, 0, 1, 1, 1, getCheminImage("Guilde des Commercants"));
+    Carte* g6 = new Carte_guilde("guilde_des_scientifiques", Type_Carte::SCIENTIFIQUE, 0, 2, 0, 2, 0, 0, getCheminImage("Guilde des Scientifiques"));
+    Carte* g7 = new Carte_guilde("guilde_des_magistrats", Type_Carte::CIVIL, 0, 2, 0, 1, 0, 1, getCheminImage("Guilde des Magistrats"));
 
 
 
@@ -432,7 +432,7 @@ std::vector<Merveille*> initialiserMerveillesData(){
      new Ressource(0, 0, 2, 2, 1),
       new Bonus_merveille(nullptr, 0, 0, 2, Couleur::AUCUN, false, 0, false, true)));
 
-    listeMerveilles.push_back(new Merveille("Le Pirée",
+    listeMerveilles.push_back(new Merveille("Piree",
      new Ressource(2, 1, 1, 0, 0),
       new Bonus_merveille(new Ressource(0,0,0,1,1), 0, 0, 2, Couleur::AUCUN, false, 0, true, false)));
 

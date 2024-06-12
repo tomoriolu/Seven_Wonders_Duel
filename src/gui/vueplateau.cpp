@@ -82,10 +82,37 @@ VuePlateau::VuePlateau(Plateau* plateau, QWidget *parent)
     layoutCartes = new QGridLayout;
     joueursLayout->addLayout(layoutCartes);
 
-    // Bouton pour ouvrir la défausse
     QPushButton *button = new QPushButton("Voir la défausse", this);
     connect(button, &QPushButton::clicked, this, &VuePlateau::ouvrirDefausse);
     joueursLayout->addWidget(button);
+
+    vuedefausse = new QDialog(this);
+    vuedefausse->setWindowTitle("Mes Cartes");
+
+    // Créez une QScrollArea
+    QScrollArea* scrollArea = new QScrollArea(vuedefausse);
+    scrollArea->setWidgetResizable(true);
+
+    // Créez un widget de contenu pour la zone de défilement
+    QWidget* contenu = new QWidget();
+    contenu->setMinimumSize(contenu->sizeHint()); // Ajuster la taille minimale du contenu
+    defausseLayout = new QVBoxLayout(contenu);
+
+    // Ajoutez le layout au widget de contenu
+    contenu->setLayout(defausseLayout);
+
+    // Définissez le widget de contenu comme le widget de la zone de défilement
+    scrollArea->setWidget(contenu);
+
+    // Créez un layout principal pour le QDialog et ajoutez la QScrollArea
+    QVBoxLayout* layoutPrincipal = new QVBoxLayout(vuedefausse);
+    layoutPrincipal->addWidget(scrollArea);
+
+    vuedefausse->setLayout(layoutPrincipal);
+
+    // Mise à jour automatique de la vue des cartes
+    updateDefausse();
+
 
     // Création du layout pour les vues des joueurs
     QVBoxLayout* playerLayout = new QVBoxLayout;
@@ -124,25 +151,25 @@ void CustomSlider::paintEvent(QPaintEvent *event)
 
 void VuePlateau::afficherJetonsProgres() {
     layoutJetonsProgres->addWidget(new QLabel("Jetons de progrès:", this));
-    std::vector<Jeton_Progres*> jetons = plateau->getJetonsProgresTotal();
+    std::vector<Jeton_Progres*> jetons = plateau->getJetonsProgresEnJeu();
     for (Jeton_Progres* jeton : jetons) {
         QLabel* label = new QLabel(QString::fromStdString(jeton->getNom()), this);
         layoutJetonsProgres->addWidget(label);
     }
 }
 
-void VuePlateau::afficherJetons(Plateau* plateau){
-    this->plateau = plateau;
-    std::vector<Jeton_Progres*> jetons = plateau->getJetonsProgresTotal();
-    for (Jeton_Progres* jeton : jetons) {
-        QString nomJeton = QString::fromStdString(jeton->getNom());
-        QLabel* label = new QLabel(nomJeton, this);
-        layoutJetons->addWidget(label);
-    }
-}
+
 
 void VuePlateau::updateJetons(){
-    afficherJetons(plateau);
+    // Suppression des widgets existants dans layoutJetonsProgres
+    QLayoutItem* child;
+    while ((child = layoutJetonsProgres->takeAt(0)) != nullptr) {
+        delete child->widget(); // Supprime le widget associé
+        delete child; // Supprime l'élément de layout
+    }
+
+    // Appel de la méthode pour afficher les nouveaux jetons
+    afficherJetonsProgres();
 }
 
 void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
@@ -229,7 +256,7 @@ void VuePlateau::handleConstruireBatiment(Carte* carte) {
     }
     refreshCartes();
     updatePlateauMilitaire();
-    //updateJetons(); ça bug le machin
+    updateJetons(); //ça bug le machin
 }
 
 void VuePlateau::handleConstruireMerveille(Carte* carte) {
@@ -279,9 +306,51 @@ void VuePlateau::paintEvent(QPaintEvent *event) {
 
 void VuePlateau::ouvrirDefausse() {
     if (!vuedefausse) {
-        vuedefausse = new VueDefausse(this);
+        vuedefausse = new QDialog(this);
+        vuedefausse->setWindowTitle("Mes Cartes");
     }
     vuedefausse->exec();
+}
+
+void VuePlateau::updateDefausse() {
+    if (!defausseLayout) {
+        qWarning() << "defausseLayout is null";
+        return;
+    }
+
+    // Clear previous cards
+    QLayoutItem* item;
+    while ((item = defausseLayout->takeAt(0)) != nullptr) {
+        if (item->widget()) {
+            delete item->widget();
+        }
+        delete item;
+    }
+
+    // Add current cards
+    const std::vector<Carte*>& defausse = plateau->getDefausse();
+    afficherDefausse(defausse);
+}
+
+void VuePlateau::afficherDefausse(const std::vector<Carte*>& cartes) {
+    for (Carte* carte : cartes) {
+        if (!carte) {
+            qWarning() << "carte is null";
+            continue;
+        }
+
+        // Créez un QLabel pour afficher l'illustration de la carte
+        QLabel* label = new QLabel(this);
+        QPixmap pixmap(QString::fromStdString(carte->getCheminImage()));
+        if (pixmap.isNull()) {
+            qDebug() << "Erreur : Impossible de charger l'image pour la carte : " << QString::fromStdString(carte->getCheminImage());
+        } else {
+            label->setPixmap(pixmap.scaled(100, 150)); // Redimensionnez l'image si nécessaire
+        }
+
+        // Ajoutez le QLabel au layout
+        defausseLayout->addWidget(label);
+    }
 }
 
 void VuePlateau::refreshJoueurs() {
