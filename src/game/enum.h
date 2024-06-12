@@ -68,9 +68,6 @@ enum class AGE {
     AGE3
 };
 
-
-
-// Bastien : je l'ai fais pour les test mais, est-ce vraiment necessaire de pouvoir les afficher dans cout ? Pour l'affichage j'ai du les utiliser
 // Surcharge des operateur << pour les enums
 
 
