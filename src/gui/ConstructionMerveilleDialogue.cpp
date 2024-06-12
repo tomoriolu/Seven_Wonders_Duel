@@ -19,20 +19,32 @@ ConstructionMerveilleDialogue::ConstructionMerveilleDialogue(Joueur* joueur, QWi
 }
 
 void ConstructionMerveilleDialogue::afficherMerveillesNonConstruites() {
-
+    // Nettoyer les widgets précédents
     QLayoutItem* item;
     while ((item = layoutMerveilles->takeAt(0)) != nullptr) {
         delete item->widget();
         delete item;
     }
 
+    // Afficher les illustrations des merveilles non construites
     for (Merveille* merveille : joueur->getMerveillesPossede()) {
         if (!joueur->estConstruite(merveille)) {
             ClickableLabel* merveilleLabel = new ClickableLabel(this);
-            merveilleLabel->setText(QString::fromStdString(merveille->getNom()));
+
+            QString cheminImage = QString::fromStdString(merveille->getCheminImage());
+            QPixmap pixmap(cheminImage);
+            if (pixmap.isNull()) {
+                qDebug() << "Erreur : Impossible de charger l'image pour la merveille : " << cheminImage;
+            } else {
+                qDebug() << "Chargement de l'image pour la merveille : " << cheminImage;
+                merveilleLabel->setPixmap(pixmap.scaled(400, 250)); // Simplification du redimensionnement
+                merveilleLabel->setScaledContents(true); // Assure que le QLabel redimensionne l'image pour remplir le label
+            }
+
             connect(merveilleLabel, &ClickableLabel::clicked, [this, merveille]() {
                 handleConstruireMerveille(merveille);
             });
+
             layoutMerveilles->addWidget(merveilleLabel);
         }
     }

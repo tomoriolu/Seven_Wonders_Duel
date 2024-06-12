@@ -87,7 +87,7 @@ VuePlateau::VuePlateau(Plateau* plateau, QWidget *parent)
     joueursLayout->addWidget(button);
 
     vuedefausse = new QDialog(this);
-    vuedefausse->setWindowTitle("Mes Cartes");
+    vuedefausse->setWindowTitle("Defausse");
 
     // Créez une QScrollArea
     QScrollArea* scrollArea = new QScrollArea(vuedefausse);
