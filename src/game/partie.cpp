@@ -6,6 +6,7 @@
 #include <random>
 #include <algorithm>
 
+
 using namespace std;
 
 Partie::Partie() {
@@ -235,6 +236,7 @@ void Partie::boucle_partie() {
     std::cout << "Points de " << j2->getNom() << ": " << points_j2 << std::endl;
     if (getVictoireMilitaire()){
         std::cout << actuel->getNom() << " a gagné la partie par victoire militaire!" << std::endl;
+
     }
     else if (getVictoireScientifique()){
         std::cout << actuel->getNom() << " a gagné la partie par victoire scientifique!" << std::endl;
