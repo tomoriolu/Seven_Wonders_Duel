@@ -217,3 +217,14 @@ void Plateau::retirer_carte(AGE age, Carte *carte) {
 void Plateau::ajouter_carte_defausse(Carte* c){
     defausse.push_back(c);
 }
+
+void Plateau::retirerJetonProgres(Jeton_Progres* jeton) {
+    auto it = std::remove(jeton_prog_en_jeu.begin(), jeton_prog_en_jeu.end(), jeton);
+
+    if (it != jeton_prog_en_jeu.end()) {
+         Partie::getInstance().getActuel()->ajouter_jeton_progres(jeton);
+
+        jeton_prog_en_jeu.erase(it, jeton_prog_en_jeu.end());
+    }
+}
+

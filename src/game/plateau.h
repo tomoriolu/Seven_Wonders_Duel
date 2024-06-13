@@ -114,4 +114,6 @@ public:
 
     void ajouter_carte_defausse(Carte* c);
 
+    void retirerJetonProgres(Jeton_Progres* jeton);
+
 };
