@@ -458,3 +458,8 @@ std::vector<Merveille*> initialiserMerveillesData(){
     
     return listeMerveilles;
 }
+
+Carte* initcarte_invisible(){
+    return new Carte_militaire("carte_invisible", 0, 0, 0, 0, 0, 0, 0, Chainage::AUCUN, Chainage::AUCUN,"test");
+}
+

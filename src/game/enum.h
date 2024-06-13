@@ -65,7 +65,8 @@ enum class Couleur {
 enum class AGE {
     AGE1,
     AGE2,
-    AGE3
+    AGE3,
+    FIN
 };
 
 // Surcharge des operateur << pour les enums

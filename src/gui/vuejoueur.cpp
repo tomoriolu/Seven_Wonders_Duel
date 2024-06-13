@@ -115,8 +115,8 @@ void VueJoueur::ouvrirVueMesMerveilles() {
     for (Merveille* merveille : joueur->getMerveillesPossede()) {
         if (!joueur->estConstruite(merveille)) {
             QLabel* label = new QLabel(dialog);
-            //label->setText(QString::fromStdString(merveille->getNom()));
-            //layoutMerveilles->addWidget(label);
+            label->setText(QString::fromStdString(merveille->getNom()));
+            layoutMerveilles->addWidget(label);
             QPixmap pixmap(QString::fromStdString(merveille->getCheminImage()));
             if (pixmap.isNull()) {
                 qDebug() << "Erreur : Impossible de charger l'image pour la merveille : " << QString::fromStdString(merveille->getCheminImage());

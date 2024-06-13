@@ -1,12 +1,11 @@
 #ifndef VUEVICTOIRE_H
 #define VUEVICTOIRE_H
+
 #include <QDialog>
-#include <QVBoxLayout>
-#include <string>
 #include <QLabel>
 #include <QPushButton>
+#include <QVBoxLayout>
 #include "joueur.h"
-#include <QApplication>
 
 class VueVictoireScientifique : public QDialog {
     Q_OBJECT
@@ -14,10 +13,14 @@ class VueVictoireScientifique : public QDialog {
 public:
     VueVictoireScientifique(Joueur* joueur, QWidget *parent = nullptr);
 
+signals:
+    void quitterPartie();
+
 private:
-    std::string message;
     QLabel* messageVictoire;
     QPushButton* fermer;
+    QPushButton* relancer;
+    std::string message;
 };
 
 class VueVictoireMilitaire : public QDialog {
@@ -26,11 +29,30 @@ class VueVictoireMilitaire : public QDialog {
 public:
     VueVictoireMilitaire(Joueur* joueur, QWidget *parent = nullptr);
 
+signals:
+    void quitterPartie();
+
 private:
-    std::string message;
     QLabel* messageVictoire;
     QPushButton* fermer;
+    QPushButton* relancer;
+    std::string message;
 };
 
+class VueVictoireNormale : public QDialog {
+    Q_OBJECT
+
+public:
+    VueVictoireNormale(Joueur* joueur, QWidget *parent = nullptr);
+
+signals:
+    void quitterPartie();
+
+private:
+    QLabel* messageVictoire;
+    QPushButton* fermer;
+    QPushButton* relancer;
+    std::string message;
+};
 
 #endif // VUEVICTOIRE_H

@@ -36,6 +36,10 @@ Partie& Partie::getInstance() {
     return instance;
 }
 
+void Partie::resetInstance() {
+
+}
+
 void Partie::nouvelle_partie(Partie* p){
     /*
     Algo :
@@ -51,7 +55,7 @@ void Partie::nouvelle_partie(Partie* p){
 }
 
 void Partie::fin_de_partie(Partie* p){
-    // ---- A definir !!! -----
+    //fais dans vue plateau et vue victoire
 }
 
 int Partie::calcul_point_victoire_militaire(const Joueur* j) const { // a revoir
