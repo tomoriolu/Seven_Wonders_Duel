@@ -23,8 +23,6 @@ Partie::Partie() {
     // Initialisation du plateau
     plateau = new Plateau();
 
-
-    // Vous pouvez ajouter d'autres initialisations ici si nécessaire
 }
 
 Partie::~Partie() {

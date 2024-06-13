@@ -157,7 +157,7 @@ void VuePlateau::afficherJetonsProgres() {
         delete item;
     }
 
-    layoutJetonsProgres->addWidget(new QLabel("Jetons de progrès:", this));
+    layoutJetonsProgres->addWidget(new QLabel("Jetons progrès:", this));
     std::vector<Jeton_Progres*> jetons = plateau->getJetonsProgresEnJeu();
     for (Jeton_Progres* jeton : jetons) {
         QLabel* label = new QLabel(this);
