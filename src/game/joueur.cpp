@@ -132,8 +132,13 @@ int Joueur::nbCarteType(Type_Carte type) {
                 count++;
             }
             break;
-        
+
+        case Type_Carte::MERVEILLE:
+            count=1;
+            //count ==le nombre de merveilles construites ? checker les regles
         }
+        break;
+
     }
     return count;
 }
@@ -262,3 +267,9 @@ void Joueur::retirerMerveille(Merveille* merveille) {
     }
 }
 
+void Joueur::retirerChainage(Chainage c){
+    auto it = std::find(chainage.begin(), chainage.end(), c);
+    if (it != chainage.end()) {
+        chainage.erase(it);
+    }
+}

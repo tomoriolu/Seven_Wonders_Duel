@@ -242,3 +242,15 @@ void Plateau::retirerJetonProgres(Jeton_Progres* jeton) {
     }
 }
 
+
+void Plateau::afficherDefausse() const {
+    if (defausse.empty()) {
+        std::cout << "La défausse est vide." << std::endl;
+    } else {
+        std::cout << "Cartes dans la défausse:" << std::endl;
+        for (const auto& carte : defausse) {
+            std::cout << *carte << std::endl; // Assurez-vous que l'opérateur << est surchargé pour Carte
+        }
+    }
+}
+
