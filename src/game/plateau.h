@@ -116,4 +116,7 @@ public:
 
     void retirerJetonProgres(Jeton_Progres* jeton);
 
+    void afficherDefausse() const;
+
+
 };

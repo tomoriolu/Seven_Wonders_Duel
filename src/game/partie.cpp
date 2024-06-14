@@ -23,6 +23,8 @@ Partie::Partie() {
     // Initialisation du plateau
     plateau = new Plateau();
 
+
+    // Vous pouvez ajouter d'autres initialisations ici si nécessaire
 }
 
 Partie::~Partie() {
@@ -163,9 +165,9 @@ void Partie::jouer_tour() {
 
     // Choi de la defausse
     if (choix2 == 1) {
-        actuel->piece_de_defausse(cartesJouables[choix]); 
+        actuel->piece_de_defausse(cartesJouables[choix]);
         getPlateau()->ajouter_carte_defausse(cartesJouables[choix]);
-        cout << "Carte Construite !" << endl;
+        cout << "Carte Defaussee!" << endl;
         //On retire la carte du plateau, elle ne sera plus jamais jouable (c'est plus simple comme ça) et on dit qu'elle est detenu
         // On la set detenu pour verifier que la carte du dessus est jouable
         cartesJouables[choix]->setDetenu(true);
@@ -185,7 +187,7 @@ void Partie::jouer_tour() {
             std::cout << "Pas assez de ressources/piece pour la construire, veuillez rejouer." << std::endl;
         }
 
-    // Choi construire une merveille avec la carte (on rapelle que la carte ne va pas a la defausse lors de la creation d'une merveille)   
+    // Choi construire une merveille avec la carte (on rapelle que la carte ne va pas a la defausse lors de la creation d'une merveille)
     } else if (choix2 == 3) {
         bool test = actuel->construire_merveille_console();
         if(test){
@@ -204,7 +206,7 @@ void Partie::jouer_tour() {
         std::cout << "Choix invalide. Veuillez réessayer." << std::endl;
     }
 
-    changement_joueur(); 
+    changement_joueur();
 }
 
 void Partie::boucle_partie() {

@@ -71,6 +71,7 @@ int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, Joueur& j, Carte
                     if (j.possede_jeton_progres("Urbanisme")) {
                         j.ajouter_piece(4);
                     }
+                    j.retirerChainage(chainage_cout);
                     return 0;
                 }
             }

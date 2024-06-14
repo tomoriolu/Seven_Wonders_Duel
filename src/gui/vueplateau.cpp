@@ -247,7 +247,7 @@ void VuePlateau::handleDefausser(Carte* carte) {
     Partie& partie = Partie::getInstance();
     partie.getActuel()->piece_de_defausse(carte);
     partie.getPlateau()->ajouter_carte_defausse(carte);
-    cout << "Carte Défaussée !" << endl;
+    cout << "Carte Defaussee !" << endl;
     // On retire la carte du plateau, comme dans la défausse
     carte->setDetenu(true);
     plateau->retirer_carte(plateau->getAge(), carte);
