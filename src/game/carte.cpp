@@ -115,7 +115,7 @@ Type_Carte Carte_militaire::getTypeCarte()const { return Type_Carte::MILITAIRE; 
 
 
 // Accesseurs
-Ressource* Carte_ressource::getRessource_offerte() const {
+Ressource* Carte_ressource::getRessource_offerte() {
     return ressource_offerte;
 }
 

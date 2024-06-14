@@ -176,8 +176,90 @@ void VuePlateau::afficherJetonsProgres() {
         layoutJetonsProgres->addWidget(label);
     }
 }
+Carte* VuePlateau::afficherChoixCartes(std::vector<Carte *> cartes) {
+    vueChoixCartes = new QDialog(this);
+    vueChoixCartes->setWindowTitle("Defausse");
+
+    layoutChoixCartes = new QHBoxLayout(vueChoixCartes);
+    layoutChoixCartes->addWidget(new QLabel("Choississez une carte :", vueChoixCartes));
+    for (Carte* carte : cartes) {
+        ClickableLabel* label = new ClickableLabel(vueChoixCartes);
+
+        QPixmap pixmap(QString::fromStdString(carte->getCheminImage()));
+        if (pixmap.isNull()) {
+            qDebug() << "Erreur : Impossible de charger l'image pour le jeton de progrès : " << QString::fromStdString(carte->getCheminImage());
+            label->setText(QString::fromStdString(carte->getNom()));
+        } else {
+            label->setPixmap(pixmap.scaled(150, 100, Qt::KeepAspectRatio));
+            label->setScaledContents(true);
+        }
+
+        // Utilisation de [=] pour capturer 'carte' par valeur dans le lambda
+        connect(label, &ClickableLabel::clicked, [=]() {
+            handleChoixCarte(carte);
+        });
+
+        layoutChoixCartes->addWidget(label);
+    }
 
 
+    carteSelectionnee = nullptr;  // Réinitialiser la carte sélectionnée
+    vueChoixCartes->exec();
+
+    return carteSelectionnee;
+}
+void VuePlateau::handleChoixCarte(Carte* carte){
+    carteSelectionnee = carte;
+    vueChoixCartes->accept();
+}
+
+
+Jeton_Progres* VuePlateau::afficherChoixJeton(std::vector<Jeton_Progres *> jetons) {
+    vueChoixJetons = new QDialog(this);
+    vueChoixJetons->setWindowTitle("Defausse");
+
+    layoutChoixJetons = new QHBoxLayout(vueChoixJetons);
+    layoutChoixJetons->addWidget(new QLabel("Choisissez un jeton :", vueChoixJetons));
+
+    for (Jeton_Progres* jeton : jetons) {
+        ClickableLabel* label = new ClickableLabel(vueChoixJetons);
+
+        QPixmap pixmap(QString::fromStdString(jeton->getCheminImage()));
+        if (pixmap.isNull()) {
+            qDebug() << "Erreur : Impossible de charger l'image pour le jeton de progrès : " << QString::fromStdString(jeton->getCheminImage());
+            label->setText(QString::fromStdString(jeton->getNom()));
+        } else {
+            label->setPixmap(pixmap.scaled(150, 150, Qt::KeepAspectRatio));
+            label->setScaledContents(true);
+        }
+
+        connect(label, &ClickableLabel::clicked, [=]() {
+            handleChoixJeton(jeton);
+        });
+
+        layoutChoixJetons->addWidget(label);
+    }
+
+    jetonSelectionnee = nullptr;  // Réinitialiser le jeton sélectionné
+    vueChoixJetons->exec();
+
+    return jetonSelectionnee;
+}
+void VuePlateau::handleChoixJeton(Jeton_Progres* jeton){
+    jetonSelectionnee = jeton;
+    vueChoixJetons->accept();
+}
+/*
+void ConstructionMerveilleDialogue::handleConstruireMerveille(Merveille* merveille) {
+    Partie& partie = Partie::getInstance();
+    if (merveille->construireMerveille(partie.getActuel())) {
+        QMessageBox::information(this, "Succès", "La merveille a été construite !");
+        joueur->retirerMerveille(merveille); // Retirer la merveille construite de la liste des merveilles possédées
+    } else {
+        QMessageBox::warning(this, "Échec", "Vous n'avez pas assez de ressources pour construire cette merveille.");
+    }
+    accept(); // Fermer le dialogue après tentative de construction
+}*/
 void VuePlateau::updateJetons(){
     // Suppression des widgets existants dans layoutJetonsProgres
     QLayoutItem* child;
@@ -319,7 +401,7 @@ void VuePlateau::handleConstruireMerveille(Carte* carte) {
                     QMessageBox::information(this, "Succès", "La merveille a été construite !");
                     carte->setDetenu(true);
                     plateau->retirer_carte(plateau->getAge(), carte);
-                    merveille->getBonus()->joue_le_bonus(partie.getActuel());
+                    merveille->getBonus()->joue_le_bonus(partie.getActuel(), this);
                     refreshJoueurs();
                     partie.changement_joueur();
                 } else {
@@ -457,11 +539,11 @@ void VuePlateau::victoire() {
     int pointsJoueur1 = joueur1->getPointsVictoire();
     int pointsJoueur2 = joueur2->getPointsVictoire();
 
-    if (pointsJoueur1 > pointsJoueur2 && plateau->getAge() == AGE::FIN) {
+    if (pointsJoueur1 > pointsJoueur2 && plateau->getAge() == AGE::AGE3) {
         VueVictoireNormale* victoireNormale = new VueVictoireNormale(joueur1);
         connect(victoireNormale, &VueVictoireNormale::quitterPartie, this, &VuePlateau::restartGame);
         victoireNormale->exec();
-    } else if (pointsJoueur2 > pointsJoueur1 && plateau->getAge() == AGE::FIN) {
+    } else if (pointsJoueur2 > pointsJoueur1 && plateau->getAge() == AGE::AGE3) {
         VueVictoireNormale* victoireNormale = new VueVictoireNormale(joueur2);
         connect(victoireNormale, &VueVictoireNormale::quitterPartie, this, &VuePlateau::restartGame);
         victoireNormale->exec();

@@ -45,9 +45,9 @@ public:
     std::string getNom() const { return nom; }
     int getPointsVictoire() const { return pointsVictoire; }
     // getRessource n'est pas const car on doit pouvoir appeler la methode de ressource qui la modifie
-    Ressource* getRessources() const { return ressource; }
+    Ressource* getRessources() { return ressource; }
     int getPiece() const { return piece; }
-    Joueur* getAdversaire() const { return adversaire; }
+    Joueur* getAdversaire() { return adversaire; }
     const std::vector<Carte*>& getCartes() const { return cartes; }
     const std::vector<Chainage>& getChainage() const { return chainage; }
     const std::vector<Symbol_Scientifique>& getSymbolScientifique() const { return symbol_scientifique; }

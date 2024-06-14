@@ -9,6 +9,7 @@
 // Déclaration avancé pour eviter les inclusion circulaire
 class Joueur;
 class Ressource;
+class VuePlateau;
 
 using namespace std;
 
@@ -59,10 +60,10 @@ public:
 // Methodes de la classe
 private:
 
-    void offre_jeton_progres(Joueur* j);
+    void offre_jeton_progres(Joueur* j, VuePlateau* vp);
 
 public:
-    void joue_le_bonus(Joueur* j);
+    void joue_le_bonus(Joueur* j, VuePlateau* vp);
 };
 
 

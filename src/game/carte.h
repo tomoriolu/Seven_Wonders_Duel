@@ -44,6 +44,7 @@ public:
     Ressource* getCoutConstruction() const;
     int getCoutPiece() const;
     bool getDetenu() const;
+    virtual Ressource* getRessource_offerte(){};
 
     virtual string details() const {
         stringstream ss;
@@ -176,7 +177,7 @@ protected:
     virtual bool jouer_carte(Joueur* joueur_qui_joue_carte) = 0;
 
 public:
-    Ressource* getRessource_offerte() const;
+    Ressource* getRessource_offerte() override;
 
     string details() const override;
 
