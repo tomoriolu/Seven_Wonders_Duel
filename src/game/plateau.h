@@ -45,8 +45,10 @@ private:
     std::vector<Carte*> cartes_age_I;
     std::vector<Carte*> cartes_age_II;
     std::vector<Carte*> cartes_age_III;
+    Carte* carte_invisible;
 
     std::vector<Merveille*> liste_merveilles;
+
 
     // Méthode pour initialiser les cartes
     void initialiserCartes();
@@ -113,5 +115,7 @@ public:
     void retirer_carte(AGE age, Carte* carte);
 
     void ajouter_carte_defausse(Carte* c);
+
+    void retirerJetonProgres(Jeton_Progres* jeton);
 
 };

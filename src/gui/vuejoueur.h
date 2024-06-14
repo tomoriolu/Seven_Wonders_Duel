@@ -38,10 +38,12 @@ private:
     QLCDNumber* nbpiece;
     QLabel* ressourcesLabel;
     QLCDNumber* argileLCD;
+    QLCDNumber* pierreLCD;
     QLCDNumber* boisLCD;
     QLCDNumber* verreLCD;
     QLCDNumber* papyrusLCD;
     QLabel* argileLabel;
+    QLabel* pierreLabel;
     QLabel* boisLabel;
     QLabel* verreLabel;
     QLabel* papyrusLabel;

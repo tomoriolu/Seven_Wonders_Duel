@@ -1,10 +1,12 @@
 #include "vueplateau.h"
 #include "partie.h"
 #include "vuejoueur.h"
+#include "vuepartie.h"
 #include <QPixmap>
 #include <QDebug>
 #include <qmessagebox.h>
 #include <QStackedLayout>
+#include "vuevictoire.h"
 
 CustomSlider::CustomSlider(QWidget *parent)
     : QSlider(parent)
@@ -82,10 +84,37 @@ VuePlateau::VuePlateau(Plateau* plateau, QWidget *parent)
     layoutCartes = new QGridLayout;
     joueursLayout->addLayout(layoutCartes);
 
-    // Bouton pour ouvrir la défausse
     QPushButton *button = new QPushButton("Voir la défausse", this);
     connect(button, &QPushButton::clicked, this, &VuePlateau::ouvrirDefausse);
     joueursLayout->addWidget(button);
+
+    vuedefausse = new QDialog(this);
+    vuedefausse->setWindowTitle("Defausse");
+
+    // Créez une QScrollArea
+    QScrollArea* scrollArea = new QScrollArea(vuedefausse);
+    scrollArea->setWidgetResizable(true);
+
+    // Créez un widget de contenu pour la zone de défilement
+    QWidget* contenu = new QWidget();
+    contenu->setMinimumSize(contenu->sizeHint()); // Ajuste la taille minimale du contenu
+    defausseLayout = new QVBoxLayout(contenu);
+
+    // Ajoutez le layout au widget de contenu
+    contenu->setLayout(defausseLayout);
+
+    // Définissez le widget de contenu comme le widget de la zone de défilement
+    scrollArea->setWidget(contenu);
+
+    // Créez un layout principal pour le QDialog et ajoutez la QScrollArea
+    QVBoxLayout* layoutPrincipal = new QVBoxLayout(vuedefausse);
+    layoutPrincipal->addWidget(scrollArea);
+
+    vuedefausse->setLayout(layoutPrincipal);
+
+    // Mise à jour automatique de la vue des cartes
+    updateDefausse();
+
 
     // Création du layout pour les vues des joueurs
     QVBoxLayout* playerLayout = new QVBoxLayout;
@@ -123,26 +152,42 @@ void CustomSlider::paintEvent(QPaintEvent *event)
 }
 
 void VuePlateau::afficherJetonsProgres() {
-    layoutJetonsProgres->addWidget(new QLabel("Jetons de progrès:", this));
-    std::vector<Jeton_Progres*> jetons = plateau->getJetonsProgresTotal();
+    // Nettoyer les widgets précédents
+    QLayoutItem* item;
+    while ((item = layoutJetonsProgres->takeAt(0)) != nullptr) {
+        delete item->widget();
+        delete item;
+    }
+
+    layoutJetonsProgres->addWidget(new QLabel("Jetons progrès:", this));
+    std::vector<Jeton_Progres*> jetons = plateau->getJetonsProgresEnJeu();
     for (Jeton_Progres* jeton : jetons) {
-        QLabel* label = new QLabel(QString::fromStdString(jeton->getNom()), this);
+        QLabel* label = new QLabel(this);
+
+        QPixmap pixmap(QString::fromStdString(jeton->getCheminImage()));
+        if (pixmap.isNull()) {
+            qDebug() << "Erreur : Impossible de charger l'image pour le jeton de progrès : " << QString::fromStdString(jeton->getCheminImage());
+            label->setText(QString::fromStdString(jeton->getNom())); // Afficher le nom si l'image ne peut pas être chargée
+        } else {
+            label->setPixmap(pixmap.scaled(100, 100, Qt::KeepAspectRatio)); // Redimensionner l'image si nécessaire
+            label->setScaledContents(true); // Assure que le QLabel redimensionne l'image pour remplir le label
+        }
+
         layoutJetonsProgres->addWidget(label);
     }
 }
 
-void VuePlateau::afficherJetons(Plateau* plateau){
-    this->plateau = plateau;
-    std::vector<Jeton_Progres*> jetons = plateau->getJetonsProgresTotal();
-    for (Jeton_Progres* jeton : jetons) {
-        QString nomJeton = QString::fromStdString(jeton->getNom());
-        QLabel* label = new QLabel(nomJeton, this);
-        layoutJetons->addWidget(label);
-    }
-}
 
 void VuePlateau::updateJetons(){
-    afficherJetons(plateau);
+    // Suppression des widgets existants dans layoutJetonsProgres
+    QLayoutItem* child;
+    while ((child = layoutJetonsProgres->takeAt(0)) != nullptr) {
+        delete child->widget(); // Supprime le widget associé
+        delete child; // Supprime l'élément de layout
+    }
+
+    // Appel de la méthode pour afficher les nouveaux jetons
+    afficherJetonsProgres();
 }
 
 void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
@@ -164,40 +209,57 @@ void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
         cartes = plateau->getCartesAgeIII();
     }
 
-    // Display the cards in the grid layout
-    int row = 0, col = 0;
-    for (Carte* carte : cartes) {
-        if (!carte->getDetenu()) {  // Vérifiez si la carte n'est pas détenue
-            ClickableLabel* label = new ClickableLabel(this);
-            QPixmap pixmap(QString::fromStdString(carte->getCheminImage()));
-            if (pixmap.isNull()) {
-                qDebug() << "Erreur : Impossible de charger l'image pour la carte : " << QString::fromStdString(carte->getCheminImage());
-            } else {
-                label->setPixmap(pixmap.scaled(100, 150)); // Redimensionnez l'image si nécessaire
-            }
-            connect(label, &ClickableLabel::clicked, [this, carte]() {
-                handleCarteCliquee(carte);
-            });
-            layoutCartes->addWidget(label, row, col);
-            col++;
-            if (col == 4) { // 4 cards per row
-                col = 0;
-                row++;
-            }
+    // Define positions for each age
+    std::vector<std::pair<int, int>> positions;
+    if (age == AGE::AGE1) {
+        positions = {{0, 5}, {0, 7}, {1, 4}, {1, 6}, {1, 8}, {2, 3}, {2, 5}, {2, 7}, {2, 9}, {3, 2}, {3, 4}, {3, 6}, {3, 8}, {3, 10}, {4, 1}, {4, 3}, {4, 5}, {4, 7}, {4, 9}, {4, 11}};
+    } else if (age == AGE::AGE2) {
+        positions = {{4, 11}, {4, 9}, {4, 7}, {4, 5}, {4, 3}, {4, 1}, {3, 10}, {3, 8}, {3, 6}, {3, 4}, {3, 2}, {2, 9}, {2, 7}, {2, 5}, {2, 3}, {1, 8}, {1, 6}, {1, 4}, {0, 7}, {0, 5}};
+    } else if (age == AGE::AGE3) {
+        positions = {{0, 5}, {0, 7}, {1, 4}, {1, 6}, {1, 8}, {2, 3}, {2, 5}, {2, 7}, {2, 9}, {3, 4}, {3, 8}, {4, 3}, {4, 5}, {4, 7}, {4, 9}, {5, 4}, {5, 6}, {5, 8}, {6, 5}, {6, 7}};
+    }
+
+    // Display the cards in the predefined positions
+    for (size_t i = 0; i < cartes.size(); ++i) {
+        Carte* carte = cartes[i];
+        ClickableLabel* label = new ClickableLabel(this);
+
+        QPixmap pixmap;
+        if (age == AGE::AGE1) {
+            pixmap = QPixmap(carte->estCachee() && !carte->estJouable() ? "/Users/eliot24/lo21-td2-groupe1/src/ressources/dos_age_un.png" : QString::fromStdString(carte->getCheminImage()));
+        } else if (age == AGE::AGE2) {
+            pixmap = QPixmap(carte->estCachee() && !carte->estJouable() ? "/Users/eliot24/lo21-td2-groupe1/src/ressources/dos_age_deux.png" : QString::fromStdString(carte->getCheminImage()));
+        } else if (age == AGE::AGE3) {
+            pixmap = QPixmap(carte->estCachee() && !carte->estJouable() ? "/Users/eliot24/lo21-td2-groupe1/src/ressources/dos_age_trois.png" : QString::fromStdString(carte->getCheminImage()));
         }
+
+        if (pixmap.isNull()) {
+            qDebug() << "Erreur : Impossible de charger l'image pour la carte : " << QString::fromStdString(carte->getCheminImage());
+        } else {
+            label->setPixmap(pixmap.scaled(75, 100)); // Redimensionnez l'image si nécessaire
+        }
+        connect(label, &ClickableLabel::clicked, [this, carte]() {
+            handleCarteCliquee(carte);
+        });
+        layoutCartes->addWidget(label, positions[i].first, positions[i].second);
     }
 }
+
 
 void VuePlateau::refreshCartes() {
     afficherCartesAge(plateau, plateau->getAge());
 }
 
 void VuePlateau::handleCarteCliquee(Carte* carte) {
-    ChoixDialogue* dialogue = new ChoixDialogue(carte, this);
-    connect(dialogue, &ChoixDialogue::defausserCarte, this, &VuePlateau::handleDefausser);
-    connect(dialogue, &ChoixDialogue::construireBatiment, this, &VuePlateau::handleConstruireBatiment);
-    connect(dialogue, &ChoixDialogue::construireMerveille, this, &VuePlateau::handleConstruireMerveille);
-    dialogue->exec();
+
+    if(carte->estJouable()){
+        ChoixDialogue* dialogue = new ChoixDialogue(carte, this);
+        connect(dialogue, &ChoixDialogue::defausserCarte, this, &VuePlateau::handleDefausser);
+        connect(dialogue, &ChoixDialogue::construireBatiment, this, &VuePlateau::handleConstruireBatiment);
+        connect(dialogue, &ChoixDialogue::construireMerveille, this, &VuePlateau::handleConstruireMerveille);
+        dialogue->exec();}
+    else{QMessageBox::warning(this, "Échec", "Carte non jouable !");}
+
 }
 
 void VuePlateau::handleDefausser(Carte* carte) {
@@ -211,10 +273,12 @@ void VuePlateau::handleDefausser(Carte* carte) {
     refreshJoueurs();
     partie.changement_joueur();
     refreshCartes();
+    victoire();
 }
 
 void VuePlateau::handleConstruireBatiment(Carte* carte) {
     Partie& partie = Partie::getInstance();
+
     bool test = carte->jouer_carte(partie.getActuel());
     if (test) {
         cout << "Carte Construite !" << endl;
@@ -229,7 +293,9 @@ void VuePlateau::handleConstruireBatiment(Carte* carte) {
     }
     refreshCartes();
     updatePlateauMilitaire();
-    //updateJetons(); ça bug le machin
+    updateJetons();
+    victoire();
+
 }
 
 void VuePlateau::handleConstruireMerveille(Carte* carte) {
@@ -269,6 +335,7 @@ void VuePlateau::handleConstruireMerveille(Carte* carte) {
     dialog->exec();
     refreshCartes();
     updatePlateauMilitaire();
+    victoire();
 }
 
 void VuePlateau::paintEvent(QPaintEvent *event) {
@@ -280,9 +347,51 @@ void VuePlateau::paintEvent(QPaintEvent *event) {
 
 void VuePlateau::ouvrirDefausse() {
     if (!vuedefausse) {
-        vuedefausse = new VueDefausse(this);
+        vuedefausse = new QDialog(this);
+        vuedefausse->setWindowTitle("Mes Cartes");
     }
     vuedefausse->exec();
+}
+
+void VuePlateau::updateDefausse() {
+    if (!defausseLayout) {
+        qWarning() << "defausseLayout is null";
+        return;
+    }
+
+    // Clear previous cards
+    QLayoutItem* item;
+    while ((item = defausseLayout->takeAt(0)) != nullptr) {
+        if (item->widget()) {
+            delete item->widget();
+        }
+        delete item;
+    }
+
+    // Add current cards
+    const std::vector<Carte*>& defausse = plateau->getDefausse();
+    afficherDefausse(defausse);
+}
+
+void VuePlateau::afficherDefausse(const std::vector<Carte*>& cartes) {
+    for (Carte* carte : cartes) {
+        if (!carte) {
+            qWarning() << "carte is null";
+            continue;
+        }
+
+        // Créez un QLabel pour afficher l'illustration de la carte
+        QLabel* label = new QLabel(this);
+        QPixmap pixmap(QString::fromStdString(carte->getCheminImage()));
+        if (pixmap.isNull()) {
+            qDebug() << "Erreur : Impossible de charger l'image pour la carte : " << QString::fromStdString(carte->getCheminImage());
+        } else {
+            label->setPixmap(pixmap.scaled(100, 150)); // Redimensionnez l'image si nécessaire
+        }
+
+        // Ajoutez le QLabel au layout
+        defausseLayout->addWidget(label);
+    }
 }
 
 void VuePlateau::refreshJoueurs() {
@@ -305,5 +414,58 @@ void VuePlateau::tour_joueur_debut_age() {
         /* Permettre au joueur 2 de choisir le prochain joueur (comme au-dessus) */
     } else {
         // Le dernier joueur commence le prochain tour donc on ne change pas le joueur actuel
+    }
+}
+
+void VuePlateau::restartGame() {
+    this->hide();
+    Partie& partie = Partie::getInstance();
+    partie.resetInstance();
+    VuePartie* nouvelleVuePartie = new VuePartie(partie);
+    nouvelleVuePartie->show();
+}
+
+void VuePlateau::victoire() {
+    Partie& partie = Partie::getInstance();
+    Joueur* joueur1 = partie.getJ1();
+    Joueur* joueur2 = partie.getJ2();
+
+    // Vérifier la victoire militaire
+    if (partie.getPlateau()->getPlateauMilitaire()->getPosition() >= 2) {
+        VueVictoireMilitaire* victoireMilitaire = new VueVictoireMilitaire(joueur1);
+        connect(victoireMilitaire, &VueVictoireMilitaire::quitterPartie, this, &VuePlateau::restartGame);
+        victoireMilitaire->exec();
+    } else if (partie.getPlateau()->getPlateauMilitaire()->getPosition() <= -2) {
+        VueVictoireMilitaire* victoireMilitaire = new VueVictoireMilitaire(joueur2);
+        connect(victoireMilitaire, &VueVictoireMilitaire::quitterPartie, this, &VuePlateau::restartGame);
+        victoireMilitaire->exec();
+    }
+
+    // Vérifier la victoire scientifique
+    const int requiredJetonsScientifiques = 2;
+    if (joueur1->getSymbolScientifique().size() >= requiredJetonsScientifiques) {
+        VueVictoireScientifique* victoireScientifique = new VueVictoireScientifique(joueur1);
+        connect(victoireScientifique, &VueVictoireScientifique::quitterPartie, this, &VuePlateau::restartGame);
+        victoireScientifique->exec();
+    } else if (joueur2->getSymbolScientifique().size() >= requiredJetonsScientifiques) {
+        VueVictoireScientifique* victoireScientifique = new VueVictoireScientifique(joueur2);
+        connect(victoireScientifique, &VueVictoireScientifique::quitterPartie, this, &VuePlateau::restartGame);
+        victoireScientifique->exec();
+    }
+
+    // Vérifier la victoire normale (par points de victoire)
+    int pointsJoueur1 = joueur1->getPointsVictoire();
+    int pointsJoueur2 = joueur2->getPointsVictoire();
+
+    if (pointsJoueur1 > pointsJoueur2 && plateau->getAge() == AGE::FIN) {
+        VueVictoireNormale* victoireNormale = new VueVictoireNormale(joueur1);
+        connect(victoireNormale, &VueVictoireNormale::quitterPartie, this, &VuePlateau::restartGame);
+        victoireNormale->exec();
+    } else if (pointsJoueur2 > pointsJoueur1 && plateau->getAge() == AGE::FIN) {
+        VueVictoireNormale* victoireNormale = new VueVictoireNormale(joueur2);
+        connect(victoireNormale, &VueVictoireNormale::quitterPartie, this, &VuePlateau::restartGame);
+        victoireNormale->exec();
+    } else {
+        // En cas d'égalité, il faut gérer ici selon les règles du jeu
     }
 }

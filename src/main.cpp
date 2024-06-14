@@ -91,7 +91,7 @@ int main(int argc, char *argv[])
     QApplication app(argc, argv);
 
     // Créer une instance de Partie
-    Partie& partie = Partie::getInstance(); // Utiliser l'instance unique
+    Partie &partie = Partie::getInstance(); // Utiliser l'instance unique
 
     // Créer une instance de VuePartie
     VuePartie vuePartie(partie);
@@ -101,4 +101,3 @@ int main(int argc, char *argv[])
     // Démarrer la boucle d'événements
     return app.exec();
 }
-

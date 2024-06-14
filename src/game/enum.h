@@ -1,13 +1,6 @@
 #pragma once
 #include <iostream>
 #include <string>
-//Eliot :
-//Je pense que c'est bien de faire une classe avec tous les enums
-
-// Enums.h
-
-// Bastien : J'ai ajouté une valeur null pour les enums car il n'y a pas de valeur null par default dans les enums de chainage
-//           On est obligé de donner une valeur lors de la construction
 
 // Symboles scientifiques pour les cartes scientifiques
 enum class Symbol_Scientifique {
@@ -72,12 +65,10 @@ enum class Couleur {
 enum class AGE {
     AGE1,
     AGE2,
-    AGE3
+    AGE3,
+    FIN
 };
 
-
-
-// Bastien : je l'ai fais pour les test mais, est-ce vraiment necessaire de pouvoir les afficher dans cout ? Pour l'affichage j'ai du les utiliser
 // Surcharge des operateur << pour les enums
 
 

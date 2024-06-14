@@ -6,6 +6,7 @@
 #include <random>
 #include <algorithm>
 
+
 using namespace std;
 
 Partie::Partie() {
@@ -22,8 +23,6 @@ Partie::Partie() {
     // Initialisation du plateau
     plateau = new Plateau();
 
-
-    // Vous pouvez ajouter d'autres initialisations ici si nécessaire
 }
 
 Partie::~Partie() {
@@ -35,6 +34,10 @@ Partie::~Partie() {
 Partie& Partie::getInstance() {
     static Partie instance;
     return instance;
+}
+
+void Partie::resetInstance() {
+
 }
 
 void Partie::nouvelle_partie(Partie* p){
@@ -52,7 +55,7 @@ void Partie::nouvelle_partie(Partie* p){
 }
 
 void Partie::fin_de_partie(Partie* p){
-    // ---- A definir !!! -----
+    //fais dans vue plateau et vue victoire
 }
 
 int Partie::calcul_point_victoire_militaire(const Joueur* j) const { // a revoir
@@ -235,6 +238,7 @@ void Partie::boucle_partie() {
     std::cout << "Points de " << j2->getNom() << ": " << points_j2 << std::endl;
     if (getVictoireMilitaire()){
         std::cout << actuel->getNom() << " a gagné la partie par victoire militaire!" << std::endl;
+
     }
     else if (getVictoireScientifique()){
         std::cout << actuel->getNom() << " a gagné la partie par victoire scientifique!" << std::endl;

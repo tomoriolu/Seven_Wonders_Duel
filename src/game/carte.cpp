@@ -2,6 +2,7 @@
 #include "carte.h"
 #include <algorithm> // Pour std::find
 #include "ressources.h"
+#include "choixjetondialogue.h"
 // -- Carte --
 //test QT
 
@@ -35,7 +36,13 @@ void Carte::setDetenu(bool estDetenu) {
 
 // Accesseurs
 std::string Carte::getCheminImage() const {
-    return R"(C:\Users\basti\OneDrive\Documents\lo21-td2-groupe1\src\ressources\)" + nom + ".png";
+
+<<<<<<< HEAD
+    return R"(C:\Users\melou\Documents\lo21-td2-groupe1\src\ressources\)" + nom + ".png";
+=======
+    return R"(/Users/eliot24/lo21-td2-groupe1/src/ressources/)" + nom + ".png";
+>>>>>>> 83e82bf (c'est un banger)
+
 }
 
 std::string Carte::getNom() const { return nom; }
@@ -313,6 +320,8 @@ Type_Carte Carte_civil::getTypeCarte()const { return Type_Carte::CIVIL; }
 
 //--Carte Scientifique (Eliot) à finir
 
+
+
 bool Carte_scientifique::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {
         joueur_qui_joue_carte->ajouter_piece(-cout(joueur_qui_joue_carte, this));
@@ -325,55 +334,44 @@ bool Carte_scientifique::jouer_carte(Joueur* joueur_qui_joue_carte) {
             joueur_qui_joue_carte->ajouterChainage(getChainageScientifiqueOffert());
         }
         if (joueur_qui_joue_carte->possede_symbole_scientifique(symbol_scientifique)) {
-            std::cout << "Choisissez un jeton progres (entrez son numero) :\n";
-            int i = 1;
-            int choix;
             std::vector<Jeton_Progres*> jetons = Partie::getInstance().getPlateau()->getJetonsProgresEnJeu();
-            for (Jeton_Progres* jeton : jetons) {
-                std::cout << i << "." << jeton->getNom() << "\n";
-            }
-            std::cin >> choix;
-            if (choix > 0 && choix < jetons.size()) {
-                Jeton_Progres* jeton_choisi = jetons[choix - 1];
-                joueur_qui_joue_carte->ajouter_jeton_progres(jeton_choisi);
-                jetons.erase(std::remove(jetons.begin(), jetons.end(), jeton_choisi), jetons.end());
-                if (jeton_choisi->getNom() == "Loi") {
-                    joueur_qui_joue_carte->ajouterSymbolScientifique(Symbol_Scientifique::BALANCE);
-                }
-                else if (jeton_choisi->getNom() == "Philosophie") {
-                    joueur_qui_joue_carte->ajouter_points_victoires(7);
-                }
-                else if (jeton_choisi->getNom() == "Agriculture") {
-                    joueur_qui_joue_carte->ajouter_piece(6);
-                    joueur_qui_joue_carte->ajouter_points_victoires(4);
-                }
-                else if (jeton_choisi->getNom() == "Urbanisme") {
-                    joueur_qui_joue_carte->ajouter_piece(6);
-                }
-                else if (jeton_choisi->getNom() == "Theologie") {
-                    std::vector<Merveille*> merveilles = joueur_qui_joue_carte->getMerveillesPossede();
-                    for (Merveille* m : merveilles) {
-                        m->getBonus()->setRejouerTour(true);
+            ChoixJetonDialogue choixDialogue(jetons);
+            if (choixDialogue.exec() == QDialog::Accepted) {
+                Jeton_Progres* jeton_choisi = choixDialogue.getJetonChoisi();
+                if (jeton_choisi) {
+                    joueur_qui_joue_carte->ajouter_jeton_progres(jeton_choisi);
+                    Partie::getInstance().getPlateau()->retirerJetonProgres(jeton_choisi);
+
+                    if (jeton_choisi->getNom() == "Loi") {
+                        joueur_qui_joue_carte->ajouterSymbolScientifique(Symbol_Scientifique::BALANCE);
+                    } else if (jeton_choisi->getNom() == "Philosophie") {
+                        joueur_qui_joue_carte->ajouter_points_victoires(7);
+                    } else if (jeton_choisi->getNom() == "Agriculture") {
+                        joueur_qui_joue_carte->ajouter_piece(6);
+                        joueur_qui_joue_carte->ajouter_points_victoires(4);
+                    } else if (jeton_choisi->getNom() == "Urbanisme") {
+                        joueur_qui_joue_carte->ajouter_piece(6);
+                    } else if (jeton_choisi->getNom() == "Theologie") {
+                        std::vector<Merveille*> merveilles = joueur_qui_joue_carte->getMerveillesPossede();
+                        for (Merveille* m : merveilles) {
+                            m->getBonus()->setRejouerTour(true);
+                        }
                     }
                 }
             }
-            else {
-                std::cout << "Choix invalide";
-            }
-
-        }
-        else {
+        } else {
             joueur_qui_joue_carte->ajouterSymbolScientifique(symbol_scientifique);
         }
         if (joueur_qui_joue_carte->getSymbolScientifique().size() >= 6) {
-            //victoire scientifique
+            // Victoire scientifique
         }
         return true;
-    }
-    else{
+    } else {
         return false;
     }
 }
+
+
 
 //Accesseurs
 Chainage Carte_scientifique::getChainageScientifiqueOffert() const {

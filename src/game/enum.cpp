@@ -110,6 +110,7 @@ std::ostream& operator<<(std::ostream& os, const AGE& age) {
         case AGE::AGE1: os << "AGE1"; break;
         case AGE::AGE2: os << "AGE2"; break;
         case AGE::AGE3: os << "AGE3"; break;
+        case AGE::FIN: os << "FIN"; break;
             // Add more cases if there are more AGE values
         default: os << "Unknown AGE"; break;
     }

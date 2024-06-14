@@ -44,6 +44,7 @@ void Plateau::initialiserCartes() {
     cartes_age_I = initialiserCartesAgeI();
     cartes_age_II = initialiserCartesAgeII();
     cartes_age_III = initialiserCartesAgeIII();
+    carte_invisible = initcarte_invisible();
 }
 
 void Plateau::initialiserJetons() {
@@ -195,25 +196,49 @@ bool Plateau::end_age(AGE age) {
     return false;
 }
 
-void Plateau::retirer_carte(AGE age, Carte *carte) {
+void Plateau::retirer_carte(AGE age, Carte* carte) {
+    auto replace_with_lambda = [this](std::vector<Carte*>& cartes, Carte* carte) {
+        auto it = std::find(cartes.begin(), cartes.end(), carte);
+        if (it != cartes.end()) {
+            *it = carte_invisible;
+        }
+    };
+
+    auto all_elements_are_lambda = [this](const std::vector<Carte*>& cartes) {
+        return std::all_of(cartes.begin(), cartes.end(), [this](Carte* carte) { return carte == carte_invisible; });
+    };
+
     if (age == AGE::AGE1) {
-        cartes_age_I.erase(std::remove(cartes_age_I.begin(), cartes_age_I.end(), carte), cartes_age_I.end());
-        //si carte_age_I est vide, on passe à l'age suivant
-        if (cartes_age_I.empty()) {
+        replace_with_lambda(cartes_age_I, carte);
+        // Si toutes les cartes sont des cartes lambda, on passe à l'âge suivant
+        if (all_elements_are_lambda(cartes_age_I)) {
             this->age = AGE::AGE2;
         }
     } else if (age == AGE::AGE2) {
-        cartes_age_II.erase(std::remove(cartes_age_II.begin(), cartes_age_II.end(), carte), cartes_age_II.end());
-        //si carte_age_II est vide, on passe à l'age suivant
-        if (cartes_age_II.empty()) {
+        replace_with_lambda(cartes_age_II, carte);
+        // Si toutes les cartes sont des cartes lambda, on passe à l'âge suivant
+        if (all_elements_are_lambda(cartes_age_II)) {
             this->age = AGE::AGE3;
         }
     } else if (age == AGE::AGE3) {
-        cartes_age_III.erase(std::remove(cartes_age_III.begin(), cartes_age_III.end(), carte), cartes_age_III.end());
+        replace_with_lambda(cartes_age_III, carte);
+        if (all_elements_are_lambda(cartes_age_III)) {
+            this->age = AGE::FIN;
+        }
     }
-
 }
 
 void Plateau::ajouter_carte_defausse(Carte* c){
     defausse.push_back(c);
 }
+
+void Plateau::retirerJetonProgres(Jeton_Progres* jeton) {
+    auto it = std::remove(jeton_prog_en_jeu.begin(), jeton_prog_en_jeu.end(), jeton);
+
+    if (it != jeton_prog_en_jeu.end()) {
+         Partie::getInstance().getActuel()->ajouter_jeton_progres(jeton);
+
+        jeton_prog_en_jeu.erase(it, jeton_prog_en_jeu.end());
+    }
+}
+

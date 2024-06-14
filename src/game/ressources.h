@@ -11,21 +11,20 @@ public:
     Ressource(const Ressource& r) = default;
     Ressource& operator=(const Ressource& r) = default;
 
-    // Accessor methods
+    // méthode pour accéder à chaque ressource
     inline int getBois() const { return bois; }
     inline int getFer() const { return fer; }
     inline int getArgile() const { return argile; }
     inline int getVerre() const { return verre; }
     inline int getPapyrus() const { return papyrus; }
 
-    // Setter methods
+    // Méthode pour associer une valeur à chaque ressources
     inline void setBois(int b) { bois = b; }
     inline void setFer(int f) { fer = f; }
     inline void setArgile(int a) { argile = a; }
     inline void setVerre(int v) { verre = v; }
     inline void setPapyrus(int p) { papyrus = p; }
 
-    // Utility methods
     void ajouterRessources(const Ressource& gain);
     void retirerRessources(const Ressource& perte);
         // Cette methode doit etre appele sur l'objet ressource du joueur qui veut acheter la carte ou la merveille

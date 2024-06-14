@@ -28,11 +28,14 @@ VueJoueur::VueJoueur(Joueur* joueur, QWidget *parent)
 
     // Création des QLCDNumber et des QLabel pour les descriptions
     argileLCD = new QLCDNumber(this);
+    pierreLCD = new QLCDNumber(this);
     boisLCD = new QLCDNumber(this);
     verreLCD = new QLCDNumber(this);
     papyrusLCD = new QLCDNumber(this);
 
+
     argileLabel = new QLabel("Argile", this);
+    pierreLabel = new QLabel("Pierre", this);
     boisLabel = new QLabel("Bois", this);
     verreLabel = new QLabel("Verre", this);
     papyrusLabel = new QLabel("Papyrus", this);
@@ -41,6 +44,10 @@ VueJoueur::VueJoueur(Joueur* joueur, QWidget *parent)
     QHBoxLayout *argileLayout = new QHBoxLayout;
     argileLayout->addWidget(argileLabel);
     argileLayout->addWidget(argileLCD);
+
+    QHBoxLayout *pierreLayout = new QHBoxLayout;
+    pierreLayout->addWidget(pierreLabel);
+    pierreLayout->addWidget(pierreLCD);
 
     QHBoxLayout *boisLayout = new QHBoxLayout;
     boisLayout->addWidget(boisLabel);
@@ -61,6 +68,7 @@ VueJoueur::VueJoueur(Joueur* joueur, QWidget *parent)
     layout->addWidget(button);
     layout->addWidget(ressourcesLabel);
     layout->addLayout(argileLayout);
+    layout->addLayout(pierreLayout);
     layout->addLayout(boisLayout);
     layout->addLayout(verreLayout);
     layout->addLayout(papyrusLayout);
@@ -101,20 +109,30 @@ void VueJoueur::ouvrirVueMesMerveilles() {
     QDialog* dialog = new QDialog(this);
     dialog->setWindowTitle("Mes Merveilles");
 
-    QVBoxLayout* layoutMerveilles = new QVBoxLayout(dialog);
+    QHBoxLayout* layoutMerveilles = new QHBoxLayout(dialog);
 
-    // Afficher les noms des merveilles possédées non construites
+    // Afficher les noms des merveilles possédées non construites avec images
     for (Merveille* merveille : joueur->getMerveillesPossede()) {
         if (!joueur->estConstruite(merveille)) {
-            QLabel* merveilleLabel = new QLabel(QString::fromStdString(merveille->getNom()), dialog);
-            layoutMerveilles->addWidget(merveilleLabel);
+            QLabel* label = new QLabel(dialog);
+            label->setText(QString::fromStdString(merveille->getNom()));
+            layoutMerveilles->addWidget(label);
+            QPixmap pixmap(QString::fromStdString(merveille->getCheminImage()));
+            if (pixmap.isNull()) {
+                qDebug() << "Erreur : Impossible de charger l'image pour la merveille : " << QString::fromStdString(merveille->getCheminImage());
+            } else {
+                QLabel* imageLabel = new QLabel(dialog);
+                imageLabel->setPixmap(pixmap.scaled(400, 250)); // Redimensionner l'image si nécessaire
+                layoutMerveilles->addWidget(imageLabel);
+            }
+
+
         }
     }
 
     dialog->setLayout(layoutMerveilles);
     dialog->exec();
 }
-
 void VueJoueur::ouvrirVueMesCartes() {
     if (!vuemescartes) {
         vuemescartes = new QDialog(this);
@@ -185,10 +203,10 @@ void VueJoueur::refresh() {
     // Mettre à jour les ressources
     Ressource* ressources = joueur->getRessources();
     argileLCD->display(ressources->getArgile());
+    pierreLCD->display(ressources->getFer());
     boisLCD->display(ressources->getBois());
     verreLCD->display(ressources->getVerre());
     papyrusLCD->display(ressources->getPapyrus());
-
     setActif(joueur == partie.getActuel());
     updateVueMesCartes();
 }

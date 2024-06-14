@@ -3,7 +3,6 @@
 #include "joueur.h"
 #include "carte.h"
 
-// M�thodes utilitaires
 void Ressource::ajouterRessources(const Ressource& gain) {
     int n_bois = getBois() + gain.getBois();
     setBois(n_bois);
@@ -39,7 +38,6 @@ void Ressource::retirerRessources(const Ressource& perte) {
     else { setPapyrus(0); }
 }
 
-// --- A faire une fois la classe joueur cr��  ---
 int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, Joueur& j, Carte* c) const {
     // On regarde le cout en ressource de la carte/merveille
 
@@ -87,7 +85,7 @@ int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, Joueur& j, Carte
         ressource_joueur->getPapyrus()-cout_a_payer.getPapyrus() < 0 ||
         ressource_joueur->getVerre()-cout_a_payer.getVerre() < 0){
 
-    // si il reste des ressource à payer, on cree un objet ressource temporaire qui correspond au reste de ce qu'il
+    // s'il reste des ressource à payer, on cree un objet ressource temporaire qui correspond au reste de ce qu'il
     // Faut payer (evidement les ressource ne peuvent etre negatives)
         int reste_bois = cout_a_payer.getBois()-ressource_joueur->getBois();
         if (reste_bois < 0){ reste_bois = 0; }
@@ -102,7 +100,7 @@ int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, Joueur& j, Carte
 
         Ressource* tmp_reste_a_payer = new Ressource(reste_bois, reste_fer, reste_argile, reste_papyrus, reste_verre);
 
-        // si il reste des ressource on cree egalement un objet ressource où les valeurs correspondent au pri 
+        // si il reste des ressource on cree egalement un objet ressource où les valeurs correspondent au prix
         // individuelle de chaque ressource pour le joueur en question (on prend en compte ses cartes commercialles
         // et le nombre de carte de la ressource en question du joueur adverse)
 
