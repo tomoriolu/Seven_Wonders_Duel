@@ -12,7 +12,7 @@ VuePartie::VuePartie(Partie& partie, QWidget *parent)
     : QWidget(parent), partie(partie)
 {
     // Initialisation de l'image de fond
-    backgroundPixmap = QPixmap("C:/Users/basti/OneDrive/Documents/lo21-td2-groupe1/src/ressources/demarrage.png");
+    backgroundPixmap = QPixmap("../../ressources/demarrage.png");
     if (backgroundPixmap.isNull()) {
         qDebug() << "Erreur : Impossible de charger l'image de fond";
     }
