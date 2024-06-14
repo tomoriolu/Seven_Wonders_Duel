@@ -169,7 +169,7 @@ void Partie::jouer_tour() {
     if (choix2 == 1) {
         actuel->piece_de_defausse(cartesJouables[choix]); 
         getPlateau()->ajouter_carte_defausse(cartesJouables[choix]);
-        cout << "Carte Construite !" << endl;
+        cout << "Carte Defaussee !" << endl;
         //On retire la carte du plateau, elle ne sera plus jamais jouable (c'est plus simple comme ça) et on dit qu'elle est detenu
         // On la set detenu pour verifier que la carte du dessus est jouable
         cartesJouables[choix]->setDetenu(true);

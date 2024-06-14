@@ -357,9 +357,6 @@ bool Carte_scientifique::jouer_carte(Joueur* joueur_qui_joue_carte) {
         } else {
             joueur_qui_joue_carte->ajouterSymbolScientifique(symbol_scientifique);
         }
-        if (joueur_qui_joue_carte->getSymbolScientifique().size() >= 6) {
-            // Victoire scientifique
-        }
         return true;
     } else {
         return false;
