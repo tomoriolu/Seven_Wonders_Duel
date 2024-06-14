@@ -40,10 +40,14 @@ public:
     explicit VuePlateau(Plateau* plateau, QWidget *parent = nullptr);
     void afficherCartesAge(Plateau* plateau, AGE age);
     void afficherJetons(Plateau* plateau);
+    void victoire();
+
 
     VueJoueur* getvueJoueur1(){return vueJoueur1;}
     VueJoueur* getvueJoueur2(){return vueJoueur1;}
     void afficherDefausse(const std::vector<Carte*>& cartes);
+public slots:
+    void restartGame();
 protected:
     void paintEvent(QPaintEvent *event) override;
 

@@ -45,8 +45,10 @@ private:
     std::vector<Carte*> cartes_age_I;
     std::vector<Carte*> cartes_age_II;
     std::vector<Carte*> cartes_age_III;
+    Carte* carte_invisible;
 
     std::vector<Merveille*> liste_merveilles;
+
 
     // Méthode pour initialiser les cartes
     void initialiserCartes();

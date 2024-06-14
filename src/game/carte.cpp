@@ -36,8 +36,7 @@ void Carte::setDetenu(bool estDetenu) {
 
 // Accesseurs
 std::string Carte::getCheminImage() const {
-
-    return R"(C:\Users\melou\Documents\lo21-td2-groupe1\src\ressources\)" + nom + ".png";
+       return R"(../../ressources/)" + nom + ".png";
 
 }
 
@@ -357,9 +356,6 @@ bool Carte_scientifique::jouer_carte(Joueur* joueur_qui_joue_carte) {
             }
         } else {
             joueur_qui_joue_carte->ajouterSymbolScientifique(symbol_scientifique);
-        }
-        if (joueur_qui_joue_carte->getSymbolScientifique().size() >= 6) {
-            // Victoire scientifique
         }
         return true;
     } else {

@@ -31,6 +31,7 @@ public:
     Partie& operator=(const Partie& p) = delete;
 	[[nodiscard]] Plateau* getPlateau() const {return plateau;}
 	static Partie& getInstance();
+    static void resetInstance();
 	void nouvelle_partie(Partie* p);
 	void fin_de_partie(Partie* p);
 	int calculer_point(const Joueur& j) const;

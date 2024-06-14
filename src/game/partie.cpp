@@ -38,6 +38,10 @@ Partie& Partie::getInstance() {
     return instance;
 }
 
+void Partie::resetInstance() {
+
+}
+
 void Partie::nouvelle_partie(Partie* p){
     /*
     Algo :
@@ -53,7 +57,7 @@ void Partie::nouvelle_partie(Partie* p){
 }
 
 void Partie::fin_de_partie(Partie* p){
-    // ---- A definir !!! -----
+    //fais dans vue plateau et vue victoire
 }
 
 int Partie::calcul_point_victoire_militaire(const Joueur* j) const { // a revoir
@@ -167,7 +171,7 @@ void Partie::jouer_tour() {
     if (choix2 == 1) {
         actuel->piece_de_defausse(cartesJouables[choix]);
         getPlateau()->ajouter_carte_defausse(cartesJouables[choix]);
-        cout << "Carte Defaussee!" << endl;
+        cout << "Carte Defaussee !" << endl;
         //On retire la carte du plateau, elle ne sera plus jamais jouable (c'est plus simple comme ça) et on dit qu'elle est detenu
         // On la set detenu pour verifier que la carte du dessus est jouable
         cartesJouables[choix]->setDetenu(true);
