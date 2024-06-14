@@ -79,11 +79,12 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
 
     // Malus piece
     if (malus_piece > 0){
-        int nb_piece_joueur = j->getPiece() - malus_piece;
+        Joueur* adverseaire = j->getAdversaire();
+        int nb_piece_joueur = adverseaire->getPiece() - malus_piece;
         if (nb_piece_joueur < 0){
             nb_piece_joueur = 0;
         }
-        j->setPiece(nb_piece_joueur);
+        adverseaire->setPiece(nb_piece_joueur);
     }
 
     // Points de victoire
@@ -237,5 +238,5 @@ std::ostream& operator<<(std::ostream& os, const Merveille& merveille) {
     }
 
 std::string Merveille::getCheminImage() const {
-    return R"(C:\Users\Augustin\OneDrive\Documents\lo21-td2-groupe1\src\ressources\)" + nom + ".png"; // Génère le chemin de l'image en fonction du nom
+    return R"(C:\Users\basti\OneDrive\Documents\lo21-td2-groupe1\src\ressources\)" + nom + ".png"; // Génère le chemin de l'image en fonction du nom
 }
