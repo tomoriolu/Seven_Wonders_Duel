@@ -78,10 +78,10 @@ std::vector<Carte*> initialiserCartesAgeI() {
     Carte* c19 = new Carte_scientifique("Apothicaire", 0, 0, 0, 0, 1, 0, Symbol_Scientifique::ROUE, 1, Chainage::AUCUN, Chainage::AUCUN, getCheminImage("Apoticaire"));
 
     // Cartes commerciales
-    Carte* c20 = new Carte_commerciales_piece("Taverne", 4, Chainage::AMPHORE, Chainage::AUCUN, 0, 0, 0, 0, 0, 0, 0, getCheminImage("Taverne"));
-    Carte* c21 = new Carte_commerciales_prix("Depot_de_pierre", new Ressource(0, 1, 0, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 3, 0, 0, 0, 0, 0, 0, getCheminImage("Dépôt de pierre"));
-    Carte* c22 = new Carte_commerciales_prix("Depot_de_bois", new Ressource(1, 0, 0, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 3, 0, 0, 0, 0, 0, 0, getCheminImage("Dépôt de bois"));
-    Carte* c23 = new Carte_commerciales_prix("Depot_argile", new Ressource(0, 0, 1, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 3, 0, 0, 0, 0, 0, 0, getCheminImage("Dépôt d'argile"));
+    Carte* c20 = new Carte_commerciales_piece("Taverne", 4, Chainage::AMPHORE, Chainage::AUCUN, getCheminImage("Taverne"));
+    Carte* c21 = new Carte_commerciales_prix("Depot_de_pierre", new Ressource(0, 1, 0, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 3, getCheminImage("Dépôt de pierre"));
+    Carte* c22 = new Carte_commerciales_prix("Depot_de_bois", new Ressource(1, 0, 0, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 3, getCheminImage("Dépôt de bois"));
+    Carte* c23 = new Carte_commerciales_prix("Depot_argile", new Ressource(0, 0, 1, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 3, getCheminImage("Dépôt d'argile"));
 
     // Ajouter les cartes au vecteur
     cartes.push_back(c1);
@@ -190,10 +190,11 @@ std::vector<Carte*> initialiserCartesAgeII() {
     Carte* c18 = new Carte_scientifique("Laboratoire", 0, 1, 0, 0, 2, 0, Symbol_Scientifique::COMPAS, 0, Chainage::LAMPE, Chainage::AUCUN, getCheminImage("Laboratoire"));
     Carte* c19 = new Carte_scientifique("Bibliotheque", 0, 1, 1, 0, 1, 0, Symbol_Scientifique::PLUME, 2, Chainage::AUCUN, Chainage::LIVRE, getCheminImage("Bibliothèque"));
 
-    //Carte* c20 = new Carte_commerciales_piece("Brasserie", 0, Chainage::TAMBOUR, Chainage::AUCUN, getCheminImage("Brasserie"));
+
+    Carte* c20 = new Carte_commerciales_piece("Brasserie", 0, Chainage::TAMBOUR, Chainage::AUCUN, getCheminImage("Brasserie"));
     Carte* c21 = new Carte_commerciales_ressources("Caravanserail", new Ressource(1, 1, 1, 0, 0), Chainage::AUCUN, Chainage::AUCUN, 2, 0, 0, 0, 1, 1, 0, getCheminImage("Caravansérail"));
     Carte* c22 = new Carte_commerciales_ressources("Forum", new Ressource(0, 0, 0, 1, 1), Chainage::AUCUN, Chainage::AUCUN, 3, 0, 0, 1, 0, 0, 0, getCheminImage("Forum"));
-    //Carte* c23 = new Carte_commerciales_prix("Douane", new Ressource(0, 0, 0, 1, 1), Chainage::AUCUN, Chainage::AUCUN, 4, getCheminImage("Douane"));
+    Carte* c23 = new Carte_commerciales_prix("Douane", new Ressource(0, 0, 0, 1, 1), Chainage::AUCUN, Chainage::AUCUN, 4, getCheminImage("Douane"));
 
 
 

@@ -348,7 +348,7 @@ void VuePlateau::handleDefausser(Carte* carte) {
     Partie& partie = Partie::getInstance();
     partie.getActuel()->piece_de_defausse(carte);
     partie.getPlateau()->ajouter_carte_defausse(carte);
-    cout << "Carte Défaussée !" << endl;
+    cout << "Carte Defaussee !" << endl;
     // On retire la carte du plateau, comme dans la défausse
     carte->setDetenu(true);
     plateau->retirer_carte(plateau->getAge(), carte);
@@ -539,11 +539,11 @@ void VuePlateau::victoire() {
     int pointsJoueur1 = joueur1->getPointsVictoire();
     int pointsJoueur2 = joueur2->getPointsVictoire();
 
-    if (pointsJoueur1 > pointsJoueur2 && plateau->getAge() == AGE::AGE3) {
+    if (pointsJoueur1 > pointsJoueur2 && plateau->getAge() == AGE::FIN) {
         VueVictoireNormale* victoireNormale = new VueVictoireNormale(joueur1);
         connect(victoireNormale, &VueVictoireNormale::quitterPartie, this, &VuePlateau::restartGame);
         victoireNormale->exec();
-    } else if (pointsJoueur2 > pointsJoueur1 && plateau->getAge() == AGE::AGE3) {
+    } else if (pointsJoueur2 >= pointsJoueur1 && plateau->getAge() == AGE::FIN) {
         VueVictoireNormale* victoireNormale = new VueVictoireNormale(joueur2);
         connect(victoireNormale, &VueVictoireNormale::quitterPartie, this, &VuePlateau::restartGame);
         victoireNormale->exec();
