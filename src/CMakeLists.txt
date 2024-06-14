@@ -131,14 +131,9 @@ add_executable(SevenWondersDuel ${SOURCES} tests/gametests.cpp
         gui/clickablelabel.cpp
 
         ressources/demarrage.png
-<<<<<<< HEAD
         gui/choixjetondialogue.h
         gui/choixjetondialogue.cpp
-
-=======
         gui/vuevictoire.h
->>>>>>> 83e82bf (c'est un banger)
-
     )
 # If you have any other directories with header files, include them as well
 # target_include_directories(SevenWondersDuel PRIVATE some/other/directory)

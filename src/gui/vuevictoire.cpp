@@ -13,6 +13,7 @@ VueVictoireScientifique::VueVictoireScientifique(Joueur* joueur, QWidget *parent
     // Utiliser un layout pour organiser les widgets
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->addWidget(messageVictoire);
+    layout->addWidget(relancer);
     layout->addWidget(fermer);
 
     // Appliquer le layout à la boîte de dialogue
@@ -31,6 +32,7 @@ VueVictoireMilitaire::VueVictoireMilitaire(Joueur* joueur, QWidget *parent)
     // Utiliser un layout pour organiser les widgets
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->addWidget(messageVictoire);
+    layout->addWidget(relancer);
     layout->addWidget(fermer);
 
     // Appliquer le layout à la boîte de dialogue
@@ -49,6 +51,7 @@ VueVictoireNormale::VueVictoireNormale(Joueur* joueur, QWidget *parent)
     // Utiliser un layout pour organiser les widgets
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->addWidget(messageVictoire);
+    layout->addWidget(relancer);
     layout->addWidget(fermer);
 
     // Appliquer le layout à la boîte de dialogue
