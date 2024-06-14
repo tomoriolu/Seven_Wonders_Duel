@@ -226,11 +226,11 @@ void VuePlateau::afficherCartesAge(Plateau* plateau, AGE age) {
 
         QPixmap pixmap;
         if (age == AGE::AGE1) {
-            pixmap = QPixmap(carte->estCachee() && !carte->estJouable() ? "/Users/eliot24/lo21-td2-groupe1/src/ressources/dos_age_un.png" : QString::fromStdString(carte->getCheminImage()));
+            pixmap = QPixmap(carte->estCachee() && !carte->estJouable() ? "../../ressources/dos_age_un.png" : QString::fromStdString(carte->getCheminImage()));
         } else if (age == AGE::AGE2) {
-            pixmap = QPixmap(carte->estCachee() && !carte->estJouable() ? "/Users/eliot24/lo21-td2-groupe1/src/ressources/dos_age_deux.png" : QString::fromStdString(carte->getCheminImage()));
+            pixmap = QPixmap(carte->estCachee() && !carte->estJouable() ? "../../ressources/dos_age_deux.png" : QString::fromStdString(carte->getCheminImage()));
         } else if (age == AGE::AGE3) {
-            pixmap = QPixmap(carte->estCachee() && !carte->estJouable() ? "/Users/eliot24/lo21-td2-groupe1/src/ressources/dos_age_trois.png" : QString::fromStdString(carte->getCheminImage()));
+            pixmap = QPixmap(carte->estCachee() && !carte->estJouable() ? "../../ressources/dos_age_trois.png" : QString::fromStdString(carte->getCheminImage()));
         }
 
         if (pixmap.isNull()) {

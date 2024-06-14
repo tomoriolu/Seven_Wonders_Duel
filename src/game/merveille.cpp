@@ -237,5 +237,5 @@ std::ostream& operator<<(std::ostream& os, const Merveille& merveille) {
     }
 
 std::string Merveille::getCheminImage() const {
-    return R"(C:\Users\Augustin\OneDrive\Documents\lo21-td2-groupe1\src\ressources\)" + nom + ".png"; // Génère le chemin de l'image en fonction du nom
+    return R"(../../ressources/)" + nom + ".png"; // Génère le chemin de l'image en fonction du nom
 }
