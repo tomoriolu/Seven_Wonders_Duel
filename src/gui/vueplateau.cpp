@@ -461,7 +461,7 @@ void VuePlateau::victoire() {
         VueVictoireNormale* victoireNormale = new VueVictoireNormale(joueur1);
         connect(victoireNormale, &VueVictoireNormale::quitterPartie, this, &VuePlateau::restartGame);
         victoireNormale->exec();
-    } else if (pointsJoueur2 > pointsJoueur1 && plateau->getAge() == AGE::FIN) {
+    } else if (pointsJoueur2 >= pointsJoueur1 && plateau->getAge() == AGE::FIN) {
         VueVictoireNormale* victoireNormale = new VueVictoireNormale(joueur2);
         connect(victoireNormale, &VueVictoireNormale::quitterPartie, this, &VuePlateau::restartGame);
         victoireNormale->exec();
