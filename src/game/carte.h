@@ -35,10 +35,10 @@ public:
 
     // Accesseurs
     string getCheminImage() const;
-    string getNom() const;
-    Ressource* getCoutConstruction() const;
-    int getCoutPiece() const;
-    bool getDetenu() const;
+    std::string getNom() const { return nom; }
+    Ressource* getCoutConstruction() const { return cout_construction; }
+    int getCoutPiece() const { return cout_piece; }
+    bool getDetenu() const { return detenu; }
     virtual Ressource* getRessource_offerte(){ return nullptr; };
 
     // affichage d'une carte dans la console
@@ -78,7 +78,7 @@ public:
     void ajouterFils(Carte* carte);
     void retirerFils(Carte* carte);
     void setCachee(bool estCachee);
-    void setDetenu(bool estDetenu);
+    void setDetenu(bool estDetenu) { this->detenu = estDetenu; }
     bool estCachee() const;
     bool estJouable() const;
 

@@ -4,7 +4,6 @@
 #include "ressources.h"
 #include "choixjetondialogue.h"
 // -- Carte --
-//test QT
 
 // Constructeur classique
 Carte::Carte(std::string n, int piece, int bois, int fer, int argile, int verre, int papyrus, string png)
@@ -29,30 +28,17 @@ Carte::~Carte() {
     delete cout_construction; //Pas sur pour le & dans le delete // effctivement, pas besoin 
 }
 
-//Setters
-void Carte::setDetenu(bool estDetenu) {
-    this->detenu = estDetenu;
-}
-
 // Accesseurs
 std::string Carte::getCheminImage() const {
        return R"(../../ressources/)" + nom + ".png";
 
 }
 
-std::string Carte::getNom() const { return nom; }
-Ressource* Carte::getCoutConstruction() const {
-    return cout_construction; // Retourne un pointeur vers Ressource
-}
-int Carte::getCoutPiece() const { return cout_piece; }
-
-
 //methode verification du cout de construction
 //les return sont temporaire il faut finir cout_construction
 int Carte::cout(Joueur* j, Carte* c) {
     return j->getRessources()->calculerCoutTotal(*c->getCoutConstruction(), *j, c);
 }
-
 
 void Carte::afficherFils() const {
     for (const auto& carte : fils) {
