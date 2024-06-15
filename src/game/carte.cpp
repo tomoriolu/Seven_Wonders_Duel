@@ -262,10 +262,13 @@ Type_Carte Carte_commerciales_bonus::getTypeCarte() const{
 // -- Carte civil --
 
 bool Carte_civil::jouer_carte(Joueur* joueur_qui_joue_carte) {
-    Ressource* rTemp = nullptr;
-    if (joueur_qui_joue_carte->possede_jeton_progres("Maconerie")) {
-        Ressource* rTemp = new Ressource(1, 1, 1, 1, 1);
-        joueur_qui_joue_carte->ajouter_ressources_partielles(rTemp);
+    Ressource* rTemp1 = nullptr;
+    Ressource* rTemp2 = nullptr;
+    if (joueur_qui_joue_carte->possede_jeton_progres("Maconnerie")) {
+        Ressource* rTemp1 = new Ressource(1, 1, 1, 1, 1);
+        Ressource* rTemp2 = new Ressource(1, 1, 1, 1, 1);
+        joueur_qui_joue_carte->ajouter_ressources_partielles(rTemp1);
+        joueur_qui_joue_carte->ajouter_ressources_partielles(rTemp2);
 
     }
     int prix=cout(joueur_qui_joue_carte, this);
@@ -279,9 +282,11 @@ bool Carte_civil::jouer_carte(Joueur* joueur_qui_joue_carte) {
             joueur_qui_joue_carte->ajouterChainage(getChainageCivOffert());
         }
         joueur_qui_joue_carte->ajouter_points_victoires(points_victoire);
-        if (rTemp) {
+        if (joueur_qui_joue_carte->possede_jeton_progres("Maconnerie")) {
             joueur_qui_joue_carte->getRessourcesPartielles().pop_back();
-            delete rTemp;
+            joueur_qui_joue_carte->getRessourcesPartielles().pop_back();
+            delete rTemp1;
+            delete rTemp2;
         }
         return true;
     }
@@ -374,15 +379,7 @@ bool Carte_guilde::jouer_carte(Joueur* joueur_qui_joue_carte) {
             }
             joueur_qui_joue_carte->ajouterCarte(this);
 
-        if(type==Type_Carte::AUCUN){
-            if(joueur_qui_joue_carte->getPiece()>joueur_qui_joue_carte->getAdversaire()->getPiece()){
-            joueur_qui_joue_carte->ajouter_piece(joueur_qui_joue_carte->getPiece());
-            }
-            else{
-                joueur_qui_joue_carte->ajouter_piece(joueur_qui_joue_carte->getAdversaire()->getPiece());
-            }
-        }
-        else{
+            if(type!=Type_Carte::AUCUN && type!=Type_Carte::MERVEILLE){
             if(joueur_qui_joue_carte->nbCarteType(type)>joueur_qui_joue_carte->getAdversaire()->nbCarteType(type)){
             joueur_qui_joue_carte->ajouter_piece(joueur_qui_joue_carte->nbCarteType(type));
             }

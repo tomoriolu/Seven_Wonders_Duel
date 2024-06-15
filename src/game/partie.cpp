@@ -129,6 +129,13 @@ int Partie::calculer_point(Joueur& j) const{ // Augustin :a finir, ce serait pte
         }else{
             j.ajouter_points_victoires(nb2);
         }
+        if (carte->getNom()=="guilde_des_batisseurs"){
+            if(j.getMerveillesConstruites().size()>j.getAdversaire()->getMerveillesConstruites().size())
+                j.ajouter_points_victoires(j.getMerveillesConstruites().size());
+            else{
+                j.ajouter_points_victoires(j.getAdversaire()->getMerveillesConstruites().size());
+            }
+        }
     }
 
     //on vérifie le jeton mathématique
