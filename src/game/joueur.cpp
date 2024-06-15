@@ -134,11 +134,13 @@ int Joueur::nbCarteType(Type_Carte type)const{
             break;
 
         case Type_Carte::MERVEILLE:
-            count=1;
-            //count ==le nombre de merveilles construites ? checker les regles
-        }
-        break;
+            count=merveilles_construites.size();
+            break;
 
+        case Type_Carte::AUCUN:
+            count=piece/3;
+            break;
+        }
     }
     return count;
 }
@@ -215,15 +217,20 @@ bool Joueur::construire_merveille_gui(Merveille* merveille_choisie){
         if(getMerveillesConstruites().size() < 4){
             // Appeler la methode de construction sur la merveille choisis, et on renvoie le resultat de la methode
             // Si il a bien pu la constuire la verif est a true, sinon false
-            Ressource* rTemp = nullptr;
+            Ressource* rTemp1 = nullptr;
+            Ressource* rTemp2 = nullptr;
             if (possede_jeton_progres("Architecture")){
-                Ressource* rTemp = new Ressource(1, 1, 1, 1, 1);
-                this->ajouter_ressources_partielles(rTemp);
+                Ressource* rTemp1 = new Ressource(1, 1, 1, 1, 1);
+                Ressource* rTemp2 = new Ressource(1, 1, 1, 1, 1);
+                this->ajouter_ressources_partielles(rTemp1);
+                this->ajouter_ressources_partielles(rTemp2);
             }
             bool verif_construction = merveille_choisie->construireMerveille(this);
-            if (rTemp) {
+            if (possede_jeton_progres("Architecture")) {
                 ressources_partielles.pop_back();
-                delete rTemp;
+                ressources_partielles.pop_back();
+                delete rTemp1;
+                delete rTemp2;
             }
             //cout << "verif_construction : " << verif_construction << endl;
             return verif_construction;
