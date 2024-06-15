@@ -459,9 +459,15 @@ std::vector<Merveille*> initialiserMerveillesData(){
      new Ressource(2, 0, 0, 1, 1),
       new Bonus_merveille(nullptr, 6, 0, 3, Couleur::AUCUN, false, 0, true)));
 
+
+    // La grande bibliothèque est en commentaire car la fenêtre Qt qui doit afficher les jeton progrès à choisir
+    // Fait crash l'application
+
+    /*
     listeMerveilles.push_back(new Merveille("La Grande Bibliotheque",
      new Ressource(3, 0, 0, 1, 1),
       new Bonus_merveille(nullptr, 0, 0, 4, Couleur::AUCUN, true, 0, false)));
+    */
 
     listeMerveilles.push_back(new Merveille("Le Mausolée",
      new Ressource(0, 0, 2, 2, 1),

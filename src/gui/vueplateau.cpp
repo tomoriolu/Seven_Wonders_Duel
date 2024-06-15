@@ -241,12 +241,9 @@ Jeton_Progres* VuePlateau::afficherChoixJeton(std::vector<Jeton_Progres *> jeton
         connect(label, &ClickableLabel::clicked, [=]() {
             handleChoixJeton(jeton);
         });
-        std::cout<< "checkpoint 5 : " << jeton->getNom()<<std::endl;
         layoutChoixJetons->addWidget(label);
     }
-    std::cout<< "checkpoint 6" << std::endl;
     jetonSelectionnee = nullptr;  // Réinitialiser le jeton sélectionné
-    std::cout<< "checkpoint 7" << std::endl;
     vueChoixJetons->exec();
     return jetonSelectionnee;
 }
@@ -373,6 +370,7 @@ void VuePlateau::handleCarteCliquee(Carte* carte) {
 
 void VuePlateau::handleDefausser(Carte* carte) {
     Partie& partie = Partie::getInstance();
+    partie.getActuel()->setPeutRejouer(false);
     partie.getActuel()->piece_de_defausse(carte);
     partie.getPlateau()->ajouter_carte_defausse(carte);
     const std::vector<Carte*>& defausse = partie.getPlateau()->defausse;
@@ -607,8 +605,8 @@ void VuePlateau::victoire() {
     }
 
     // Vérifier la victoire normale (par points de victoire)
-    int pointsJoueur1 = joueur1->getPointsVictoire();
-    int pointsJoueur2 = joueur2->getPointsVictoire();
+    int pointsJoueur1 = partie.calculer_point(partie.getJ1());
+    int pointsJoueur2 = partie.calculer_point(partie.getJ2());
 
     if (pointsJoueur1 > pointsJoueur2 && plateau->getAge() == AGE::FIN) {
         VueVictoireNormale* victoireNormale = new VueVictoireNormale(joueur1);

@@ -112,40 +112,43 @@ int Partie::calcul_point_victoire_militaire(const Joueur* j) const { // a revoir
     return 0;// Retourne 0 si aucun joueur n'a atteint une victoire militaire
 }
 
-int Partie::calculer_point(Joueur& j) const{ // Augustin :a finir, ce serait ptetre mieux de passer un seul joueur en argument t de l'appeler pour chaque joueur
+int Partie::calculer_point(Joueur* j) const{ // Augustin :a finir, ce serait ptetre mieux de passer un seul joueur en argument t de l'appeler pour chaque joueur
 
     //on compte les points de vicoire des cartes guildes
     std::vector<Carte*> cartesGuilde;
-    for (Carte* carte : j.getCartes()) {
+    for (Carte* carte : j->getCartes()) {
         if (carte->getTypeCarte()==Type_Carte::GUILDE) {
             cartesGuilde.push_back(carte);
         }
     }
     for(Carte* carte : cartesGuilde){
-        int nb1=j.nbCarteType(carte->getTypeCarte());
-        int nb2=j.getAdversaire()->nbCarteType(carte->getTypeCarte());
+        int nb1=j->nbCarteType(carte->getTypeCarte());
+        int nb2=j->getAdversaire()->nbCarteType(carte->getTypeCarte());
         if(nb1>nb2){
-            j.ajouter_points_victoires(nb1);
+            j->ajouter_points_victoires(nb1);
         }else{
-            j.ajouter_points_victoires(nb2);
+            j->ajouter_points_victoires(nb2);
         }
         if (carte->getNom()=="guilde_des_batisseurs"){
-            if(j.getMerveillesConstruites().size()>j.getAdversaire()->getMerveillesConstruites().size())
-                j.ajouter_points_victoires(j.getMerveillesConstruites().size());
+            if(j->getMerveillesConstruites().size()>j->getAdversaire()->getMerveillesConstruites().size())
+                j->ajouter_points_victoires(j->getMerveillesConstruites().size());
             else{
-                j.ajouter_points_victoires(j.getAdversaire()->getMerveillesConstruites().size());
+                j->ajouter_points_victoires(j->getAdversaire()->getMerveillesConstruites().size());
             }
         }
     }
 
     //on vérifie le jeton mathématique
-    for (Jeton_Progres* jeton : j.getJetonsAcqui()){
+    for (Jeton_Progres* jeton : j->getJetonsAcqui()){
         if(jeton->getNom()=="Mathematique"){
-            j.ajouter_points_victoires(j.getJetonsAcqui().size()*3);
+            j->ajouter_points_victoires(j->getJetonsAcqui().size()*3);
+        }
+        if(jeton->getNom()=="Philosophie"){
+            j->ajouter_points_victoires(7);
         }
     }
 
-    int total_Joueur = calcul_point_victoire_militaire(&j) + j.getPointsVictoire() + (j.getPiece() / 3);
+    int total_Joueur = calcul_point_victoire_militaire(j) + j->getPointsVictoire() + (j->getPiece() / 3);
     return total_Joueur;
 }
 
@@ -286,14 +289,13 @@ void Partie::boucle_partie() {
     }
 
     // Calculer les points à la fin de l'âge
-    int points_j1 = calculer_point(*j1);
-    int points_j2 = calculer_point(*j2);
+    int points_j1 = calculer_point(j1);
+    int points_j2 = calculer_point(j2);
     // Afficher les points de chaque joueur
     std::cout << "Points de " << j1->getNom() << ": " << points_j1 << std::endl;
     std::cout << "Points de " << j2->getNom() << ": " << points_j2 << std::endl;
     if (getVictoireMilitaire()){
         std::cout << actuel->getNom() << " a gagné la partie par victoire militaire!" << std::endl;
-
     }
     else if (getVictoireScientifique()){
         std::cout << actuel->getNom() << " a gagné la partie par victoire scientifique!" << std::endl;
