@@ -172,6 +172,7 @@ void VuePlateau::afficherJetonsProgres() {
         } else {
             label->setPixmap(pixmap.scaled(100, 100, Qt::KeepAspectRatio)); // Redimensionner l'image si nécessaire
             label->setScaledContents(true); // Assure que le QLabel redimensionne l'image pour remplir le label
+            label->setMaximumSize(150, 150);
         }
 
         layoutJetonsProgres->addWidget(label);
@@ -252,7 +253,6 @@ void VuePlateau::handleChoixJeton(Jeton_Progres* jeton){
 }
 
 Joueur* VuePlateau::afficherChoixJoueur(Joueur* joueur) {
-    std::cout<< "Fenetre!!!!!!! "<< std::endl;
     vueChoixJoueur = new QDialog(this);
     vueChoixJoueur->setWindowTitle("choix joueur");
 
@@ -386,7 +386,7 @@ void VuePlateau::handleDefausser(Carte* carte) {
     AGE age_avant_tour = plateau->getAge();
     plateau->retirer_carte(plateau->getAge(), carte);
     updateDefausse();
-    if(age_avant_tour != plateau->getAge()){
+    if(age_avant_tour != plateau->getAge() && plateau->getAge() != AGE::FIN){
         tour_joueur_debut_age();
     }
     else{
@@ -408,7 +408,7 @@ void VuePlateau::handleConstruireBatiment(Carte* carte) {
         // On check l'age avant de jouer pour pouvoir choisir qui commence au prochain tour si l'age se finit
         AGE age_avant_tour = plateau->getAge();
         plateau->retirer_carte(plateau->getAge(), carte);
-        if(age_avant_tour != plateau->getAge()){
+        if(age_avant_tour != plateau->getAge() && plateau->getAge() != AGE::FIN){
             tour_joueur_debut_age();
         }
         else{
@@ -450,7 +450,7 @@ void VuePlateau::handleConstruireMerveille(Carte* carte) {
                     AGE age_avant_tour = plateau->getAge();
                     plateau->retirer_carte(plateau->getAge(), carte);
                     merveille->getBonus()->joue_le_bonus(partie.getActuel(), this);
-                    if(age_avant_tour != plateau->getAge()){
+                    if(age_avant_tour != plateau->getAge() && plateau->getAge() != AGE::FIN){
                         tour_joueur_debut_age();
                     }
                     else{
@@ -617,7 +617,44 @@ void VuePlateau::victoire() {
         connect(victoireNormale, &VueVictoireNormale::quitterPartie, qApp, &QApplication::quit);
         connect(victoireNormale, &VueVictoireNormale::relancerPartie, this, &VuePlateau::restartGame);
         victoireNormale->exec();
-    } else {
+    } else if (plateau->getAge() == AGE::FIN) {
         // En cas d'égalité, il faut gérer ici selon les règles du jeu
+        int compteur_j1 = 0;
+        int compteur_j2 = 0;
+        std::vector<Carte*> carte_j1 = partie.getJ1()->getCartes();
+        std::vector<Carte*> carte_j2 = partie.getJ2()->getCartes();
+
+        // on ajoute
+        for (Carte* carte : carte_j1) {
+            if (carte->getTypeCarte() == Type_Carte::CIVIL) {
+                Carte_civil* carteCivil = dynamic_cast<Carte_civil*>(carte);
+                if (carteCivil) {
+                    compteur_j1 = compteur_j1 + carteCivil->getPointVictoire();
+                }
+            }
+        }
+
+        for (Carte* carte : carte_j2) {
+            if (carte->getTypeCarte() == Type_Carte::CIVIL) {
+                Carte_civil* carteCivil = dynamic_cast<Carte_civil*>(carte);
+                if (carteCivil) {
+                    compteur_j2 = compteur_j2 + carteCivil->getPointVictoire();
+                }
+            }
+
+        }
+        VueVictoireNormale* victoireNormale = nullptr;
+        if (compteur_j1 >= compteur_j2){
+            victoireNormale = new VueVictoireNormale(joueur1);
+        }
+        else {
+            victoireNormale = new VueVictoireNormale(joueur2);
+        }
+        connect(victoireNormale, &VueVictoireNormale::quitterPartie, qApp, &QApplication::quit);
+        connect(victoireNormale, &VueVictoireNormale::relancerPartie, this, &VuePlateau::restartGame);
+        victoireNormale->exec();
+
+
+
     }
 }

@@ -27,16 +27,8 @@ void Joueur::ajouter_points_victoires(int points){
     pointsVictoire+= points;
 }
 
-
 void Joueur::ajouterCarte(Carte* carte) {
-    if (carte->getCoutConstruction() != nullptr) {
-        ressource->retirerRessources(*carte->getCoutConstruction());
-        cartes.push_back(carte);
-    }
-    else {
-        cout << "Le joueur ne peut pas acheter la carte." << endl;
-    }
-
+    cartes.push_back(carte);
 }
 
 void Joueur::ajouterSymbolScientifique(Symbol_Scientifique symbol) {
