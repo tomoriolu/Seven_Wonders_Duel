@@ -6,6 +6,7 @@
 #include <QDebug>
 #include <qmessagebox.h>
 #include <QStackedLayout>
+#include <QApplication>
 #include "vuevictoire.h"
 
 CustomSlider::CustomSlider(QWidget *parent)
@@ -348,13 +349,20 @@ void VuePlateau::handleDefausser(Carte* carte) {
     Partie& partie = Partie::getInstance();
     partie.getActuel()->piece_de_defausse(carte);
     partie.getPlateau()->ajouter_carte_defausse(carte);
+    const std::vector<Carte*>& defausse = partie.getPlateau()->defausse;
+
+    std::cout << "Cartes dans la défausse :" << std::endl;
+    for (const Carte* carte : defausse) {
+        std::cout << " - " << carte->getNom() << std::endl;
+    }
+
     cout << "Carte Defaussee !" << endl;
     // On retire la carte du plateau, comme dans la défausse
     carte->setDetenu(true);
     plateau->retirer_carte(plateau->getAge(), carte);
     updateDefausse();
-    refreshJoueurs();
     partie.changement_joueur();
+    refreshJoueurs();
     refreshCartes();
     victoire();
 }
@@ -368,8 +376,8 @@ void VuePlateau::handleConstruireBatiment(Carte* carte) {
         // On retire la carte du plateau, comme dans la défausse
         carte->setDetenu(true);
         plateau->retirer_carte(plateau->getAge(), carte);
-        refreshJoueurs();
         partie.changement_joueur();
+        refreshJoueurs();
     } else {
         partie.getActuel()->setPeutRejouer(true);
         std::cout << "Pas assez de ressources/pièces pour la construire, veuillez rejouer." << std::endl;
@@ -427,12 +435,16 @@ void VuePlateau::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
     // Ajoutez ici le code pour dessiner des éléments supplémentaires sur le plateau
 }
-
 void VuePlateau::ouvrirDefausse() {
+    Partie& partie = Partie::getInstance();
     if (!vuedefausse) {
         vuedefausse = new QDialog(this);
-        vuedefausse->setWindowTitle("Mes Cartes");
+        vuedefausse->setWindowTitle("Défausse");
+        defausseLayout = new QVBoxLayout(vuedefausse);
+        vuedefausse->setLayout(defausseLayout);
     }
+
+    updateDefausse();
     vuedefausse->exec();
 }
 
@@ -505,7 +517,7 @@ void VuePlateau::restartGame() {
     Partie& partie = Partie::getInstance();
     partie.resetInstance();
     VuePartie* nouvelleVuePartie = new VuePartie(partie);
-    nouvelleVuePartie->show();
+    nouvelleVuePartie->showMaximized();
 }
 
 void VuePlateau::victoire() {
@@ -516,11 +528,13 @@ void VuePlateau::victoire() {
     // Vérifier la victoire militaire
     if (partie.getPlateau()->getPlateauMilitaire()->getPosition() >= 9) {
         VueVictoireMilitaire* victoireMilitaire = new VueVictoireMilitaire(joueur1);
-        connect(victoireMilitaire, &VueVictoireMilitaire::quitterPartie, this, &VuePlateau::restartGame);
+        connect(victoireMilitaire, &VueVictoireMilitaire::quitterPartie, qApp, &QApplication::quit);
+        connect(victoireMilitaire, &VueVictoireMilitaire::relancerPartie, this, &VuePlateau::restartGame);
         victoireMilitaire->exec();
     } else if (partie.getPlateau()->getPlateauMilitaire()->getPosition() <= -2) {
         VueVictoireMilitaire* victoireMilitaire = new VueVictoireMilitaire(joueur2);
-        connect(victoireMilitaire, &VueVictoireMilitaire::quitterPartie, this, &VuePlateau::restartGame);
+        connect(victoireMilitaire, &VueVictoireMilitaire::quitterPartie, qApp, &QApplication::quit);
+        connect(victoireMilitaire, &VueVictoireMilitaire::relancerPartie, this, &VuePlateau::restartGame);
         victoireMilitaire->exec();
     }
 
@@ -528,11 +542,13 @@ void VuePlateau::victoire() {
     const int requiredJetonsScientifiques = 6;
     if (joueur1->getSymbolScientifique().size() >= requiredJetonsScientifiques) {
         VueVictoireScientifique* victoireScientifique = new VueVictoireScientifique(joueur1);
-        connect(victoireScientifique, &VueVictoireScientifique::quitterPartie, this, &VuePlateau::restartGame);
+        connect(victoireScientifique, &VueVictoireScientifique::quitterPartie, qApp, &QApplication::quit);
+        connect(victoireScientifique, &VueVictoireScientifique::relancerPartie, this, &VuePlateau::restartGame);
         victoireScientifique->exec();
     } else if (joueur2->getSymbolScientifique().size() >= requiredJetonsScientifiques) {
         VueVictoireScientifique* victoireScientifique = new VueVictoireScientifique(joueur2);
-        connect(victoireScientifique, &VueVictoireScientifique::quitterPartie, this, &VuePlateau::restartGame);
+        connect(victoireScientifique, &VueVictoireScientifique::quitterPartie, qApp, &QApplication::quit);
+        connect(victoireScientifique, &VueVictoireScientifique::relancerPartie, this, &VuePlateau::restartGame);
         victoireScientifique->exec();
     }
 
@@ -542,11 +558,13 @@ void VuePlateau::victoire() {
 
     if (pointsJoueur1 > pointsJoueur2 && plateau->getAge() == AGE::FIN) {
         VueVictoireNormale* victoireNormale = new VueVictoireNormale(joueur1);
-        connect(victoireNormale, &VueVictoireNormale::quitterPartie, this, &VuePlateau::restartGame);
+        connect(victoireNormale, &VueVictoireNormale::quitterPartie, qApp, &QApplication::quit);
+        connect(victoireNormale, &VueVictoireNormale::relancerPartie, this, &VuePlateau::restartGame);
         victoireNormale->exec();
-    } else if (pointsJoueur2 >= pointsJoueur1 && plateau->getAge() == AGE::FIN) {
+    } else if (pointsJoueur2 > pointsJoueur1 && plateau->getAge() == AGE::FIN) {
         VueVictoireNormale* victoireNormale = new VueVictoireNormale(joueur2);
-        connect(victoireNormale, &VueVictoireNormale::quitterPartie, this, &VuePlateau::restartGame);
+        connect(victoireNormale, &VueVictoireNormale::quitterPartie, qApp, &QApplication::quit);
+        connect(victoireNormale, &VueVictoireNormale::relancerPartie, this, &VuePlateau::restartGame);
         victoireNormale->exec();
     } else {
         // En cas d'égalité, il faut gérer ici selon les règles du jeu

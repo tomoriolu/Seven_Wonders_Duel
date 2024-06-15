@@ -23,6 +23,7 @@ private:
     Plateau* plateau; // Composition entre plateau et partie
     bool victoire_militaire;
     bool victoire_scientifique;
+    void reset();
 
 public:
     Partie();

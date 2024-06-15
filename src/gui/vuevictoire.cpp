@@ -2,13 +2,14 @@
 #include <QApplication>
 
 VueVictoireScientifique::VueVictoireScientifique(Joueur* joueur, QWidget *parent)
-    : QDialog(parent), message("Le joueur " + joueur->getNom() + " a gagné par victoire scientifique !")
+    : QDialog(parent), message(QString::fromStdString("Le joueur " + joueur->getNom() + " a gagné par victoire scientifique !"))
 {
-    messageVictoire = new QLabel(QString::fromStdString(message), this);
+    messageVictoire = new QLabel(message, this);
     fermer = new QPushButton("Quitter", this);
     relancer = new QPushButton("Relancer", this);
 
     connect(fermer, &QPushButton::clicked, this, &VueVictoireScientifique::quitterPartie);
+    connect(relancer, &QPushButton::clicked, this, &VueVictoireScientifique::relancerPartie);
 
     // Utiliser un layout pour organiser les widgets
     QVBoxLayout *layout = new QVBoxLayout(this);
@@ -21,13 +22,14 @@ VueVictoireScientifique::VueVictoireScientifique(Joueur* joueur, QWidget *parent
 }
 
 VueVictoireMilitaire::VueVictoireMilitaire(Joueur* joueur, QWidget *parent)
-    : QDialog(parent), message("Le joueur " + joueur->getNom() + " a gagné par victoire Militaire !")
+    : QDialog(parent), message(QString::fromStdString("Le joueur " + joueur->getNom() + " a gagné par victoire Militaire !"))
 {
-    messageVictoire = new QLabel(QString::fromStdString(message), this);
+    messageVictoire = new QLabel(message, this);
     fermer = new QPushButton("Quitter", this);
     relancer = new QPushButton("Relancer", this);
 
     connect(fermer, &QPushButton::clicked, this, &VueVictoireMilitaire::quitterPartie);
+    connect(relancer, &QPushButton::clicked, this, &VueVictoireMilitaire::relancerPartie);
 
     // Utiliser un layout pour organiser les widgets
     QVBoxLayout *layout = new QVBoxLayout(this);
@@ -40,13 +42,14 @@ VueVictoireMilitaire::VueVictoireMilitaire(Joueur* joueur, QWidget *parent)
 }
 
 VueVictoireNormale::VueVictoireNormale(Joueur* joueur, QWidget *parent)
-    : QDialog(parent), message("Le joueur " + joueur->getNom() + " a gagné par points de victoire !")
+    : QDialog(parent), message(QString::fromStdString("Le joueur " + joueur->getNom() + " a gagné par points de victoire !"))
 {
-    messageVictoire = new QLabel(QString::fromStdString(message), this);
+    messageVictoire = new QLabel(message, this);
     fermer = new QPushButton("Quitter", this);
     relancer = new QPushButton("Relancer", this);
 
     connect(fermer, &QPushButton::clicked, this, &VueVictoireNormale::quitterPartie);
+    connect(relancer, &QPushButton::clicked, this, &VueVictoireNormale::relancerPartie);
 
     // Utiliser un layout pour organiser les widgets
     QVBoxLayout *layout = new QVBoxLayout(this);
@@ -57,4 +60,3 @@ VueVictoireNormale::VueVictoireNormale(Joueur* joueur, QWidget *parent)
     // Appliquer le layout à la boîte de dialogue
     setLayout(layout);
 }
-

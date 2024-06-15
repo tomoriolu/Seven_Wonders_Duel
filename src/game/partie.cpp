@@ -39,7 +39,29 @@ Partie& Partie::getInstance() {
 }
 
 void Partie::resetInstance() {
+    Partie& instance = getInstance();
+    instance.reset();
+}
 
+void Partie::reset() {
+    // Supprimez les anciens objets
+    delete j1;
+    delete j2;
+    delete plateau;
+
+    // Réinitialisez les attributs de l'instance
+    j1 = new Joueur(1, "id1");
+    j2 = new Joueur(2, "id2");
+    j1->setAdversaire(j2);
+    j2->setAdversaire(j1);
+    std::vector<Joueur*> joueurs = { j1, j2 };
+    std::random_device rd;
+    std::mt19937 g(rd());
+    std::shuffle(joueurs.begin(), joueurs.end(), g);
+    actuel = joueurs[0];
+
+    // Réinitialisation du plateau
+    plateau = new Plateau();
 }
 
 void Partie::nouvelle_partie(Partie* p){
