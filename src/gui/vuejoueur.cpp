@@ -192,7 +192,7 @@ std::string VueJoueur::getnomJoueur() const {
 }
 
 void VueJoueur::setActif(bool actif) {
-    if (!actif) {
+    if (actif) {
         setStyleSheet("background-color: lightgreen;");
     } else {
         setStyleSheet("");

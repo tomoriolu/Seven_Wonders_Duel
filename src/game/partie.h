@@ -23,6 +23,7 @@ private:
     Plateau* plateau; // Composition entre plateau et partie
     bool victoire_militaire;
     bool victoire_scientifique;
+    void reset();
 
 public:
     Partie();
@@ -44,8 +45,8 @@ public:
     void boucle_partie();
 
     Joueur*& getActuel() {return actuel;}
-    Joueur* getJ1() const {return j1;}
-    Joueur* getJ2() const {return j2;}
+    Joueur* getJ1() {return j1;}
+    Joueur* getJ2() {return j2;}
     bool getVictoireScientifique() const { return victoire_scientifique; }
     bool getVictoireMilitaire() const { return victoire_militaire; }
 
