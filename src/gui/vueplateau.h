@@ -43,12 +43,15 @@ public:
     void victoire();
     QHBoxLayout* layoutChoixCartes = nullptr;
     QHBoxLayout* layoutChoixJetons = nullptr;
+    QHBoxLayout* layoutChoixJoueur = nullptr;
     QDialog* vueChoixCartes = nullptr;
     QDialog* vueChoixJetons = nullptr;
+    QDialog* vueChoixJoueur = nullptr;
     VueJoueur* getvueJoueur1(){return vueJoueur1;}
     VueJoueur* getvueJoueur2(){return vueJoueur1;}
     void afficherDefausse(const std::vector<Carte*>& cartes);
     Carte* afficherChoixCartes(std::vector<Carte *> cartes);
+    Joueur* afficherChoixJoueur(Joueur* joueur);
     Jeton_Progres* afficherChoixJeton(std::vector<Jeton_Progres *> jetons);
 public slots:
     void restartGame();
@@ -60,11 +63,12 @@ private slots:
     void handleDefausser(Carte* carte);
     void handleConstruireBatiment(Carte* carte);
     void handleConstruireMerveille(Carte* carte);
+    void handleChoixCarte(Carte* carte);
     void handleChoixJeton(Jeton_Progres* jeton);
+    void handleChoixJoueur(Joueur* joueur);
     void ouvrirDefausse();
     void refreshCartes();
     void updateDefausse();
-    void handleChoixCarte(Carte* carte);
 
 
 private:
@@ -79,6 +83,7 @@ private:
     QHBoxLayout* layoutJetonsProgres = nullptr;
     Carte* carteSelectionnee = nullptr;
     Jeton_Progres* jetonSelectionnee = nullptr;
+    Joueur* joueurSelectionnee = nullptr;
     void refreshJoueurs();
     void updateJetons();
     void updatePlateauMilitaire();

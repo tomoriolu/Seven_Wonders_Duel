@@ -178,7 +178,7 @@ void VuePlateau::afficherJetonsProgres() {
 }
 Carte* VuePlateau::afficherChoixCartes(std::vector<Carte *> cartes) {
     vueChoixCartes = new QDialog(this);
-    vueChoixCartes->setWindowTitle("Defausse");
+    vueChoixCartes->setWindowTitle("Choix carte");
 
     layoutChoixCartes = new QHBoxLayout(vueChoixCartes);
     layoutChoixCartes->addWidget(new QLabel("Choississez une carte :", vueChoixCartes));
@@ -216,7 +216,7 @@ void VuePlateau::handleChoixCarte(Carte* carte){
 
 Jeton_Progres* VuePlateau::afficherChoixJeton(std::vector<Jeton_Progres *> jetons) {
     vueChoixJetons = new QDialog(this);
-    vueChoixJetons->setWindowTitle("Defausse");
+    vueChoixJetons->setWindowTitle("Choix Jeton");
 
     layoutChoixJetons = new QHBoxLayout(vueChoixJetons);
     layoutChoixJetons->addWidget(new QLabel("Choisissez un jeton :", vueChoixJetons));
@@ -249,17 +249,40 @@ void VuePlateau::handleChoixJeton(Jeton_Progres* jeton){
     jetonSelectionnee = jeton;
     vueChoixJetons->accept();
 }
-/*
-void ConstructionMerveilleDialogue::handleConstruireMerveille(Merveille* merveille) {
-    Partie& partie = Partie::getInstance();
-    if (merveille->construireMerveille(partie.getActuel())) {
-        QMessageBox::information(this, "Succès", "La merveille a été construite !");
-        joueur->retirerMerveille(merveille); // Retirer la merveille construite de la liste des merveilles possédées
-    } else {
-        QMessageBox::warning(this, "Échec", "Vous n'avez pas assez de ressources pour construire cette merveille.");
-    }
-    accept(); // Fermer le dialogue après tentative de construction
-}*/
+
+Joueur* VuePlateau::afficherChoixJoueur(Joueur* joueur) {
+    std::cout<< "Fenetre!!!!!!! "<< std::endl;
+    vueChoixJoueur = new QDialog(this);
+    vueChoixJoueur->setWindowTitle("choix joueur");
+
+    layoutChoixJoueur = new QHBoxLayout(vueChoixJoueur);
+    QString message = "Le joueur " + QString::fromStdString(joueur->getNom()) + " doit choisir qui commence le prochain âge :";
+
+    layoutChoixJoueur->addWidget(new QLabel(message));
+
+    ClickableLabel* labeljoueur1 = new ClickableLabel(vueChoixJoueur);
+    labeljoueur1->setText(QString::fromStdString(joueur->getNom()));
+    connect(labeljoueur1, &ClickableLabel::clicked, [=]() {
+        handleChoixJoueur(joueur);
+    });
+    labeljoueur1->setMinimumSize(50,150);
+    ClickableLabel* labeljoueur2 = new ClickableLabel(vueChoixJoueur);
+    labeljoueur2->setText(QString::fromStdString(joueur->getAdversaire()->getNom()));
+    connect(labeljoueur2, &ClickableLabel::clicked, [=]() {
+        handleChoixJoueur(joueur->getAdversaire());
+    });
+    labeljoueur2->setMinimumSize(50,150);
+    layoutChoixJoueur->addWidget(labeljoueur1);
+    layoutChoixJoueur->addWidget(labeljoueur2);
+    joueurSelectionnee = nullptr;  // Réinitialiser le jeton sélectionné
+    vueChoixJoueur->exec();
+
+    return joueurSelectionnee;
+}
+void VuePlateau::handleChoixJoueur(Joueur* joueur){
+    joueurSelectionnee = joueur;
+    vueChoixJoueur->accept();
+}
 void VuePlateau::updateJetons(){
     // Suppression des widgets existants dans layoutJetonsProgres
     QLayoutItem* child;
@@ -351,10 +374,17 @@ void VuePlateau::handleDefausser(Carte* carte) {
     cout << "Carte Defaussee !" << endl;
     // On retire la carte du plateau, comme dans la défausse
     carte->setDetenu(true);
+    // On check l'age avant de jouer pour pouvoir choisir qui commence au prochain tour si l'age se finit
+    AGE age_avant_tour = plateau->getAge();
     plateau->retirer_carte(plateau->getAge(), carte);
     updateDefausse();
     refreshJoueurs();
-    partie.changement_joueur();
+    if(age_avant_tour != plateau->getAge()){
+        tour_joueur_debut_age();
+    }
+    else{
+        partie.changement_joueur();
+    }
     refreshCartes();
     victoire();
 }
@@ -367,9 +397,16 @@ void VuePlateau::handleConstruireBatiment(Carte* carte) {
         cout << "Carte Construite !" << endl;
         // On retire la carte du plateau, comme dans la défausse
         carte->setDetenu(true);
+        // On check l'age avant de jouer pour pouvoir choisir qui commence au prochain tour si l'age se finit
+        AGE age_avant_tour = plateau->getAge();
         plateau->retirer_carte(plateau->getAge(), carte);
         refreshJoueurs();
-        partie.changement_joueur();
+        if(age_avant_tour != plateau->getAge()){
+            tour_joueur_debut_age();
+        }
+        else{
+            partie.changement_joueur();
+        }
     } else {
         partie.getActuel()->setPeutRejouer(true);
         std::cout << "Pas assez de ressources/pièces pour la construire, veuillez rejouer." << std::endl;
@@ -401,10 +438,17 @@ void VuePlateau::handleConstruireMerveille(Carte* carte) {
                 if (partie.getActuel()->construire_merveille_gui(merveille)) {
                     QMessageBox::information(this, "Succès", "La merveille a été construite !");
                     carte->setDetenu(true);
+                    // On check l'age avant de jouer pour pouvoir choisir qui commence au prochain tour si l'age se finit
+                    AGE age_avant_tour = plateau->getAge();
                     plateau->retirer_carte(plateau->getAge(), carte);
                     merveille->getBonus()->joue_le_bonus(partie.getActuel(), this);
                     refreshJoueurs();
-                    partie.changement_joueur();
+                    if(age_avant_tour != plateau->getAge()){
+                        tour_joueur_debut_age();
+                    }
+                    else{
+                        partie.changement_joueur();
+                    }
                 } else {
                     QMessageBox::warning(this, "Échec", "Vous n'avez pas assez de ressources pour construire cette merveille.");
                 }
@@ -490,14 +534,21 @@ void VuePlateau::updatePlateauMilitaire() {
 void VuePlateau::tour_joueur_debut_age() {
     Partie& partie = Partie::getInstance();
     int position_militaire = partie.getPlateau()->getPlateauMilitaire()->getPosition();
+    partie.getJ1()->setPeutRejouer(false);
+    partie.getJ2()->setPeutRejouer(false);
+    Joueur* joueur_choisi_pour_commencer;
     // Si le joueur 1 est mené militairement, alors il doit choisir qui commence le prochain tour
     if (position_militaire < 0) {
         /* Permettre au joueur 1 de choisir qui commence le prochain tour, donc mettre joueur actuel au choix du joueur en question */
+        joueur_choisi_pour_commencer = afficherChoixJoueur(partie.getJ1());
     } else if (position_militaire > 0) {
         /* Permettre au joueur 2 de choisir le prochain joueur (comme au-dessus) */
+        joueur_choisi_pour_commencer = afficherChoixJoueur(partie.getJ2());
     } else {
         // Le dernier joueur commence le prochain tour donc on ne change pas le joueur actuel
+        joueur_choisi_pour_commencer = afficherChoixJoueur(partie.getActuel());
     }
+    partie.setActuel(joueur_choisi_pour_commencer);
 }
 
 void VuePlateau::restartGame() {
@@ -514,11 +565,11 @@ void VuePlateau::victoire() {
     Joueur* joueur2 = partie.getJ2();
 
     // Vérifier la victoire militaire
-    if (partie.getPlateau()->getPlateauMilitaire()->getPosition() >= 2) {
+    if (partie.getPlateau()->getPlateauMilitaire()->getPosition() >= 9) {
         VueVictoireMilitaire* victoireMilitaire = new VueVictoireMilitaire(joueur1);
         connect(victoireMilitaire, &VueVictoireMilitaire::quitterPartie, this, &VuePlateau::restartGame);
         victoireMilitaire->exec();
-    } else if (partie.getPlateau()->getPlateauMilitaire()->getPosition() <= -2) {
+    } else if (partie.getPlateau()->getPlateauMilitaire()->getPosition() <= -9) {
         VueVictoireMilitaire* victoireMilitaire = new VueVictoireMilitaire(joueur2);
         connect(victoireMilitaire, &VueVictoireMilitaire::quitterPartie, this, &VuePlateau::restartGame);
         victoireMilitaire->exec();
