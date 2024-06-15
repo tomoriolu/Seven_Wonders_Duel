@@ -297,6 +297,7 @@ bool Carte_civil::jouer_carte(Joueur* joueur_qui_joue_carte) {
         }
         joueur_qui_joue_carte->ajouter_points_victoires(points_victoire);
         if (rTemp) {
+            joueur_qui_joue_carte->getRessourcesPartielles().pop_back();
             delete rTemp;
         }
         return true;

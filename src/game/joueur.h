@@ -53,7 +53,7 @@ public:
     const std::vector<Symbol_Scientifique>& getSymbolScientifique() const { return symbol_scientifique; }
     const std::vector<Merveille*>& getMerveillesConstruites() const { return merveilles_construites; }
     const std::vector<Merveille*>& getMerveillesPossede() const { return merveilles_possede; }
-    const std::vector<Ressource*>& getRessourcesPartielles() const { return ressources_partielles; }
+    std::vector<Ressource*>& getRessourcesPartielles() { return ressources_partielles; }
     const bool getPeutRejouer() const { return peut_rejouer; }
     const std::vector<Jeton_Progres*>& getJetonsAcqui() {return jetons_progres_acquis;}
 
