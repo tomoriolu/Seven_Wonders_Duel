@@ -172,6 +172,7 @@ void VuePlateau::afficherJetonsProgres() {
         } else {
             label->setPixmap(pixmap.scaled(100, 100, Qt::KeepAspectRatio)); // Redimensionner l'image si nécessaire
             label->setScaledContents(true); // Assure que le QLabel redimensionne l'image pour remplir le label
+            label->setMaximumSize(150, 150);
         }
 
         layoutJetonsProgres->addWidget(label);
