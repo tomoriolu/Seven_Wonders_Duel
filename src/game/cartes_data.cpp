@@ -227,10 +227,10 @@ std::vector<Carte*> initialiserCartesAgeII() {
     cartes.push_back(c17);
     cartes.push_back(c18);
     cartes.push_back(c19);
-    //cartes.push_back(c20);
+    cartes.push_back(c20);
     cartes.push_back(c21);
     cartes.push_back(c22);
-    //cartes.push_back(c23);
+    cartes.push_back(c23);
 
 
     // Mélanger les cartes
