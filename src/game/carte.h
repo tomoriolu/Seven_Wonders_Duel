@@ -26,9 +26,6 @@ protected:
     std::vector<Carte*> fils; //Si fils vide alors la carte est jouable
     bool detenu = false;
 
-
-    // Méthode jouer_carte virtuel pure il faudra surcharger cette méthode dans les classes dérivées
-    bool peut_construire(Joueur* j, Carte* c);
     int cout(Joueur* j, Carte* c);
 
 public:
@@ -44,7 +41,7 @@ public:
     Ressource* getCoutConstruction() const;
     int getCoutPiece() const;
     bool getDetenu() const;
-    virtual Ressource* getRessource_offerte(){};
+    virtual Ressource* getRessource_offerte(){ return nullptr; };
 
     virtual string details() const {
         stringstream ss;

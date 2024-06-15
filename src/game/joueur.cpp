@@ -215,7 +215,16 @@ bool Joueur::construire_merveille_gui(Merveille* merveille_choisie){
         if(getMerveillesConstruites().size() < 4){
             // Appeler la methode de construction sur la merveille choisis, et on renvoie le resultat de la methode
             // Si il a bien pu la constuire la verif est a true, sinon false
+            Ressource* rTemp = nullptr;
+            if (possede_jeton_progres("Architecture")){
+                Ressource* rTemp = new Ressource(1, 1, 1, 1, 1);
+                this->ajouter_ressources_partielles(rTemp);
+            }
             bool verif_construction = merveille_choisie->construireMerveille(this);
+            if (rTemp) {
+                ressources_partielles.pop_back();
+                delete rTemp;
+            }
             //cout << "verif_construction : " << verif_construction << endl;
             return verif_construction;
         }

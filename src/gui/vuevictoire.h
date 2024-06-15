@@ -11,48 +11,52 @@ class VueVictoireScientifique : public QDialog {
     Q_OBJECT
 
 public:
-    VueVictoireScientifique(Joueur* joueur, QWidget *parent = nullptr);
+    explicit VueVictoireScientifique(Joueur* joueur, QWidget *parent = nullptr);
 
 signals:
     void quitterPartie();
+    void relancerPartie();
 
 private:
+    QString message;
     QLabel* messageVictoire;
     QPushButton* fermer;
     QPushButton* relancer;
-    std::string message;
 };
 
 class VueVictoireMilitaire : public QDialog {
     Q_OBJECT
 
 public:
-    VueVictoireMilitaire(Joueur* joueur, QWidget *parent = nullptr);
+    explicit VueVictoireMilitaire(Joueur* joueur, QWidget *parent = nullptr);
 
 signals:
     void quitterPartie();
+    void relancerPartie();
 
 private:
+    QString message;
     QLabel* messageVictoire;
     QPushButton* fermer;
     QPushButton* relancer;
-    std::string message;
 };
+
 
 class VueVictoireNormale : public QDialog {
     Q_OBJECT
 
 public:
-    VueVictoireNormale(Joueur* joueur, QWidget *parent = nullptr);
+    explicit VueVictoireNormale(Joueur* joueur, QWidget *parent = nullptr);
 
 signals:
     void quitterPartie();
+    void relancerPartie();
 
 private:
+    QString message;
     QLabel* messageVictoire;
     QPushButton* fermer;
     QPushButton* relancer;
-    std::string message;
 };
 
 #endif // VUEVICTOIRE_H
