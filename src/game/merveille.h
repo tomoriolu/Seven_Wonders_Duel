@@ -27,7 +27,7 @@ private:
     bool choisis_defausse;
 
 public:
-// Constructeur/destructeur 
+// Constructeur/destructeur
     Bonus_merveille(Ressource* o_r = nullptr, int b_p = 0, int m_p = 0, int p_v = 0, Couleur c = Couleur::AUCUN, bool o_j = false, int p_m = 0, bool r_t = false, bool c_p = false)
         : offre_ressource(o_r), bonus_piece(b_p), malus_piece(m_p),
         point_de_victoire(p_v), supprime_carte(c), offre_jeton(o_j),

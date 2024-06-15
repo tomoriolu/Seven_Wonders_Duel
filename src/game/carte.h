@@ -373,5 +373,6 @@ public:
         type(t){}
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
+    Type_Carte getType()const;
     Type_Carte getTypeCarte()const override;
 };

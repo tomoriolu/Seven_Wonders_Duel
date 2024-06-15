@@ -79,7 +79,7 @@ public:
     bool possede_jeton_progres(string nomJeton) const;
     // S'occupe uniquement de donner les piece lors de la defausse
     void piece_de_defausse(Carte* c);
-    int nbCarteType(Type_Carte type);
+    int nbCarteType(Type_Carte type)const;
     // Permet au joueur qui appelle la methode de choisir un merveille parmi celles qu'il n'a pas 
     // construite, pour la construire si il a les ressources
     bool construire_merveille_console();

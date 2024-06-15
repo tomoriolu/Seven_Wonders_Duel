@@ -34,7 +34,7 @@ public:
     static void resetInstance();
 	void nouvelle_partie(Partie* p);
 	void fin_de_partie(Partie* p);
-	int calculer_point(const Joueur& j) const;
+    int calculer_point( Joueur& j) const;
 	// Calcule les points de victoire militaire en fin de partie
 	int calcul_point_victoire_militaire(const Joueur* j) const;
 
