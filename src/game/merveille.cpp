@@ -11,6 +11,8 @@
 #include "jeton.h"
 #include "carte.h"
 #include "enum.h"
+#include "vueplateau.h"
+
 
 Bonus_merveille::~Bonus_merveille() {
         delete offre_ressource;
@@ -22,7 +24,7 @@ void Bonus_merveille::setOffreRessource(int bois, int fer, int argile, int verre
     }
 
 // Permet de d&clancher le bonus pour attribuer un jeton de la défausse au joueur
-void Bonus_merveille::offre_jeton_progres(Joueur* j) {
+void Bonus_merveille::offre_jeton_progres(Joueur* j, VuePlateau* vp) {
 	// parcourir les jeton non choisis
     Plateau *plateau = Partie::getInstance().getPlateau();
 
@@ -39,11 +41,13 @@ void Bonus_merveille::offre_jeton_progres(Joueur* j) {
     std::vector<Jeton_Progres*> jeton_tirer_au_sort(jetons_defausee.begin(), jetons_defausee.begin() + 3);
 
     // On affiche les jeton au joueur et on lui demande d'en choisir un
+    /*
     std::cout << "Choisissez un jeton de progrès parmi les suivants :" << std::endl;
     for (size_t i = 0; i < jeton_tirer_au_sort.size(); ++i) {
         // ----- Methode getnom a definir !!! -----
         std::cout << i + 1 << ". " << jeton_tirer_au_sort[i]->getNom() << std::endl; 
     }
+
 
     int choix;
     std::cin >> choix;
@@ -53,8 +57,9 @@ void Bonus_merveille::offre_jeton_progres(Joueur* j) {
         std::cout << "Choix invalide." << std::endl;
         return;
     }
+*/
 
-    Jeton_Progres* jeton_choisis = jetons_defausee[choix - 1];
+    Jeton_Progres* jeton_choisis = vp->afficherChoixJeton(jeton_tirer_au_sort);//[choix - 1];
     j->ajouter_jeton_progres(jeton_choisis);
 
 
@@ -64,7 +69,7 @@ void Bonus_merveille::offre_jeton_progres(Joueur* j) {
 
 
 // Permet de jouer le bonus de la merveille
-void Bonus_merveille::joue_le_bonus(Joueur* j){
+void Bonus_merveille::joue_le_bonus(Joueur* j, VuePlateau* vp){
     // vérifie chaque attribut du bonus et les donnes au joueur qui appelle la fonction
     
     //      Offre_ressource : (on attend de modeliser le un parmi plusieur)
@@ -121,7 +126,7 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
         }
         // On verifie qu'il y a bien des cartes a supprimer puis on propose au joueur d'en choisir une
         if (cartes_supprimable.size() != 0){
-            std::cout << "Choisissez une carte parmi les suivantes : " << std::endl;
+           /* std::cout << "Choisissez une carte parmi les suivantes : " << std::endl;
             // tant que l'utilisateur de ne choisi pas de carte valide on lui demande de choisir une carte
             bool verif = false;
             int choix;
@@ -138,10 +143,12 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
                 else {
                     verif = true;
                 }
-            }
-            Carte* carte_choisi = cartes_supprimable[choix-1];
+            }*/
+            Carte* carte_choisi = vp->afficherChoixCartes(cartes_supprimable);//cartes_supprimable[choix-1];
             // ----- Faire la methode retirerCarte dans joueur !!! -----
             // La méthode doit placer la carte dans la défausse
+            Ressource* ressource = carte_choisi->getRessource_offerte();
+            j->getAdversaire()->getRessources()->retirerRessources(*ressource);
             j->getAdversaire()->retirer_carte(carte_choisi);
         }
         else {
@@ -151,7 +158,7 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
 
     // Offre jeton :
     if (offre_jeton == true){
-        offre_jeton_progres(j);
+        offre_jeton_progres(j, vp);
     }
 
     // Permet de rejouer le tour
@@ -162,7 +169,7 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
     // Permet au joueur de choisir une carte de la defausse et de la construire
     if (choisis_defausse == true) {
         std::vector<Carte*> defausse = Partie::getInstance().getPlateau()->getDefausse();
-        std::cout << "Cartes disponibles dans la defausse : " << std::endl;
+        /*std::cout << "Cartes disponibles dans la defausse : " << std::endl;
         for (size_t i = 0; i < defausse.size(); ++i) {
             std::cout << i + 1 << ". \n" << *defausse[i] << std::endl;
         }
@@ -174,10 +181,10 @@ void Bonus_merveille::joue_le_bonus(Joueur* j){
         while (choix < 1 || choix > 4 ) {
             std::cout << "Choix invalide. Veuillez choisir une carte disponible (1-"<< defausse.size() <<"): ";
             std::cin >> choix;
-        }
+        }*/
         // On ajoute la carte au joueur sans regarder son cout
         // Pour ce faire on lui ajoute 10 de chaques ressources pour qu'il puisse la construire puis on lui enleve
-        Carte* carte_choisie = defausse[choix - 1];
+        Carte* carte_choisie = vp->afficherChoixCartes(defausse);//defausse[choix - 1];
         Ressource* permet_acheter = new Ressource(10, 10, 10, 10, 10);
         j->getRessources()->ajouterRessources(*permet_acheter);
         carte_choisie->jouer_carte(j);

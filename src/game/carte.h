@@ -44,6 +44,7 @@ public:
     Ressource* getCoutConstruction() const;
     int getCoutPiece() const;
     bool getDetenu() const;
+    virtual Ressource* getRessource_offerte(){};
 
     virtual string details() const {
         stringstream ss;
@@ -176,7 +177,7 @@ protected:
     virtual bool jouer_carte(Joueur* joueur_qui_joue_carte) = 0;
 
 public:
-    Ressource* getRessource_offerte() const;
+    Ressource* getRessource_offerte() override;
 
     string details() const override;
 
@@ -298,8 +299,8 @@ public:
 class Carte_commerciales_piece : public Carte_commerciales {
 private:
     int pieces;
-public:     
-    Carte_commerciales_piece(string n, int piece_offertes, Chainage offert, Chainage cout, int piece = 0, int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0, string png="") :
+public:
+    Carte_commerciales_piece(string n, int piece_offertes, Chainage offert, Chainage cout, string png="", int piece = 0, int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0) :
         Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus,pt_victoire,offert,cout, png),
         pieces(piece_offertes) {}
 
@@ -315,7 +316,7 @@ class Carte_commerciales_prix : public Carte_commerciales {
 private:
     Ressource* discount;
 public:
-    Carte_commerciales_prix(string n,Ressource* ressource_discount, Chainage offert, Chainage cout, int piece, int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0,string png="") :
+    Carte_commerciales_prix(string n,Ressource* ressource_discount, Chainage offert, Chainage cout, int piece,string png="", int bois = 0, int fer = 0, int argile = 0, int verre = 0, int papyrus = 0, int pt_victoire = 0) :
         Carte_commerciales(n, piece, bois, fer, argile, verre, papyrus, pt_victoire,offert, cout, png),
         discount(ressource_discount){}
 

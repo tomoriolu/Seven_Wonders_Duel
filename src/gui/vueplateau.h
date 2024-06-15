@@ -41,11 +41,15 @@ public:
     void afficherCartesAge(Plateau* plateau, AGE age);
     void afficherJetons(Plateau* plateau);
     void victoire();
-
-
+    QHBoxLayout* layoutChoixCartes = nullptr;
+    QHBoxLayout* layoutChoixJetons = nullptr;
+    QDialog* vueChoixCartes = nullptr;
+    QDialog* vueChoixJetons = nullptr;
     VueJoueur* getvueJoueur1(){return vueJoueur1;}
     VueJoueur* getvueJoueur2(){return vueJoueur1;}
     void afficherDefausse(const std::vector<Carte*>& cartes);
+    Carte* afficherChoixCartes(std::vector<Carte *> cartes);
+    Jeton_Progres* afficherChoixJeton(std::vector<Jeton_Progres *> jetons);
 public slots:
     void restartGame();
 protected:
@@ -56,9 +60,12 @@ private slots:
     void handleDefausser(Carte* carte);
     void handleConstruireBatiment(Carte* carte);
     void handleConstruireMerveille(Carte* carte);
+    void handleChoixJeton(Jeton_Progres* jeton);
     void ouvrirDefausse();
     void refreshCartes();
     void updateDefausse();
+    void handleChoixCarte(Carte* carte);
+
 
 private:
     VueJoueur* vueJoueur1;
@@ -70,6 +77,8 @@ private:
     Plateau* plateau;
     CustomSlider *plateauMilitaire;
     QHBoxLayout* layoutJetonsProgres = nullptr;
+    Carte* carteSelectionnee = nullptr;
+    Jeton_Progres* jetonSelectionnee = nullptr;
     void refreshJoueurs();
     void updateJetons();
     void updatePlateauMilitaire();
