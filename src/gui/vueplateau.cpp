@@ -253,7 +253,6 @@ void VuePlateau::handleChoixJeton(Jeton_Progres* jeton){
 }
 
 Joueur* VuePlateau::afficherChoixJoueur(Joueur* joueur) {
-    std::cout<< "Fenetre!!!!!!! "<< std::endl;
     vueChoixJoueur = new QDialog(this);
     vueChoixJoueur->setWindowTitle("choix joueur");
 
@@ -387,7 +386,7 @@ void VuePlateau::handleDefausser(Carte* carte) {
     AGE age_avant_tour = plateau->getAge();
     plateau->retirer_carte(plateau->getAge(), carte);
     updateDefausse();
-    if(age_avant_tour != plateau->getAge()){
+    if(age_avant_tour != plateau->getAge() && plateau->getAge() != AGE::FIN){
         tour_joueur_debut_age();
     }
     else{
@@ -409,7 +408,7 @@ void VuePlateau::handleConstruireBatiment(Carte* carte) {
         // On check l'age avant de jouer pour pouvoir choisir qui commence au prochain tour si l'age se finit
         AGE age_avant_tour = plateau->getAge();
         plateau->retirer_carte(plateau->getAge(), carte);
-        if(age_avant_tour != plateau->getAge()){
+        if(age_avant_tour != plateau->getAge() && plateau->getAge() != AGE::FIN){
             tour_joueur_debut_age();
         }
         else{
@@ -451,7 +450,7 @@ void VuePlateau::handleConstruireMerveille(Carte* carte) {
                     AGE age_avant_tour = plateau->getAge();
                     plateau->retirer_carte(plateau->getAge(), carte);
                     merveille->getBonus()->joue_le_bonus(partie.getActuel(), this);
-                    if(age_avant_tour != plateau->getAge()){
+                    if(age_avant_tour != plateau->getAge() && plateau->getAge() != AGE::FIN){
                         tour_joueur_debut_age();
                     }
                     else{
