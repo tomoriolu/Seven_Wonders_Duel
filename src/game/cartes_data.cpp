@@ -20,7 +20,7 @@ std::vector<Jeton_Progres*> initialiserJetonProgres() {
     Jeton_Progres* j5 = new Jeton_Progres("Agriculture");
     Jeton_Progres* j6 = new Jeton_Progres("Strategie");
     Jeton_Progres* j7 = new Jeton_Progres("Theologie");
-    Jeton_Progres* j8 = new Jeton_Progres("Economie");
+    Jeton_Progres* j8 = new Jeton_Progres("economie");
     Jeton_Progres* j9 = new Jeton_Progres("Loi");
     Jeton_Progres* j10 = new Jeton_Progres("Architecture");
 
