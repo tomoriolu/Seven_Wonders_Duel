@@ -41,7 +41,7 @@ public:
     Ressource* getCoutConstruction() const;
     int getCoutPiece() const;
     bool getDetenu() const;
-    virtual Ressource* getRessource_offerte(){};
+    virtual Ressource* getRessource_offerte(){ return nullptr; };
 
     virtual string details() const {
         stringstream ss;

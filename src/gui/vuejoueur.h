@@ -36,6 +36,8 @@ private:
     Joueur* joueur;
     QLabel* pieces;
     QLCDNumber* nbpiece;
+    QLabel* ptvictoire;
+    QLCDNumber* nbptvictoire;
     QLabel* ressourcesLabel;
     QLCDNumber* argileLCD;
     QLCDNumber* pierreLCD;

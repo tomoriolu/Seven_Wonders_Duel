@@ -352,6 +352,7 @@ void VuePlateau::handleDefausser(Carte* carte) {
     // On retire la carte du plateau, comme dans la défausse
     carte->setDetenu(true);
     plateau->retirer_carte(plateau->getAge(), carte);
+    updateDefausse();
     refreshJoueurs();
     partie.changement_joueur();
     refreshCartes();

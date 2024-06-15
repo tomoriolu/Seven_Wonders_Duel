@@ -20,7 +20,7 @@ std::vector<Jeton_Progres*> initialiserJetonProgres() {
     Jeton_Progres* j5 = new Jeton_Progres("Agriculture");
     Jeton_Progres* j6 = new Jeton_Progres("Strategie");
     Jeton_Progres* j7 = new Jeton_Progres("Theologie");
-    Jeton_Progres* j8 = new Jeton_Progres("Economie");
+    Jeton_Progres* j8 = new Jeton_Progres("economie");
     Jeton_Progres* j9 = new Jeton_Progres("Loi");
     Jeton_Progres* j10 = new Jeton_Progres("Architecture");
 
@@ -147,9 +147,18 @@ std::vector<Carte*> initialiserCartesAgeI() {
     cartes[13]->ajouterFils(cartes[19]);
 
     //On cache les cartes cachées lors du début de l'âge1:
+
+    cartes[0]->setCachee(false);
+    cartes[1]->setCachee(false);
+
     cartes[2]->setCachee(true);
     cartes[3]->setCachee(true);
     cartes[4]->setCachee(true);
+
+    cartes[5]->setCachee(false);
+    cartes[6]->setCachee(false);
+    cartes[7]->setCachee(false);
+    cartes[8]->setCachee(false);
 
     cartes[9]->setCachee(true);
     cartes[10]->setCachee(true);
@@ -263,11 +272,23 @@ std::vector<Carte*> initialiserCartesAgeII() {
     cartes[17]->ajouterFils(cartes[19]);
 
     //On cache les cartes cachées lors du début de l'âge1:
+    cartes[0]->setCachee(false);
+    cartes[1]->setCachee(false);
+    cartes[2]->setCachee(false);
+    cartes[3]->setCachee(false);
+    cartes[4]->setCachee(false);
+    cartes[5]->setCachee(false);
+
     cartes[6]->setCachee(true);
     cartes[7]->setCachee(true);
     cartes[8]->setCachee(true);
     cartes[9]->setCachee(true);
     cartes[10]->setCachee(true);
+
+    cartes[11]->setCachee(false);
+    cartes[12]->setCachee(false);
+    cartes[13]->setCachee(false);
+    cartes[14]->setCachee(false);
 
     cartes[15]->setCachee(true);
     cartes[16]->setCachee(true);
@@ -393,12 +414,25 @@ std::vector<Carte*> initialiserCartesAgeIII() {
     cartes[17]->ajouterFils(cartes[19]);
 
     //On cache les cartes cachées lors du début de l'âge1:
+    cartes[0]->setCachee(false);
+    cartes[1]->setCachee(false);
+
     cartes[2]->setCachee(true);
     cartes[3]->setCachee(true);
     cartes[4]->setCachee(true);
 
+    cartes[5]->setCachee(false);
+    cartes[6]->setCachee(false);
+    cartes[7]->setCachee(false);
+    cartes[8]->setCachee(false);
+
     cartes[9]->setCachee(true);
     cartes[10]->setCachee(true);
+
+    cartes[11]->setCachee(false);
+    cartes[12]->setCachee(false);
+    cartes[13]->setCachee(false);
+    cartes[14]->setCachee(false);
 
     cartes[15]->setCachee(true);
     cartes[16]->setCachee(true);

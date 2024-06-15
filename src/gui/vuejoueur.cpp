@@ -22,6 +22,11 @@ VueJoueur::VueJoueur(Joueur* joueur, QWidget *parent)
     nbpiece = new QLCDNumber(this);
     nbpiece->display(joueur->getPiece());
 
+    ptvictoire = new QLabel("Points victoire", this);
+    nbptvictoire = new QLCDNumber(this);
+    QHBoxLayout* victoireLayout = new QHBoxLayout;
+    victoireLayout->addWidget(ptvictoire);
+    victoireLayout->addWidget(nbptvictoire);
     // Création du QLabel pour le titre "Ressources"
     ressourcesLabel = new QLabel("Ressources", this);
     ressourcesLabel->setAlignment(Qt::AlignCenter);
@@ -74,7 +79,7 @@ VueJoueur::VueJoueur(Joueur* joueur, QWidget *parent)
     layout->addLayout(papyrusLayout);
     layout->addWidget(pieces);
     layout->addWidget(nbpiece);
-
+    layout->addLayout(victoireLayout);
     setLayout(layout);
 
     vuemescartes = new QDialog(this);
@@ -207,6 +212,7 @@ void VueJoueur::refresh() {
     boisLCD->display(ressources->getBois());
     verreLCD->display(ressources->getVerre());
     papyrusLCD->display(ressources->getPapyrus());
+    nbptvictoire->display(joueur->getPointsVictoire());
     setActif(joueur == partie.getActuel());
     updateVueMesCartes();
 }
