@@ -3,7 +3,7 @@
 class Exception;
 //-----------------------------------------
 
-Joueur::Joueur(int id, string n) : id_joueur(id), nom(n), pointsVictoire(0), ressource(new Ressource()), piece(70), adversaire(nullptr) {
+Joueur::Joueur(int id, string n) : id_joueur(id), nom(n), pointsVictoire(0), ressource(new Ressource()), piece(7), adversaire(nullptr) {
     // Initialisation des ressources
     ressource->setBois(0);
     ressource->setFer(0);

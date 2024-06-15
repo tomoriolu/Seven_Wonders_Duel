@@ -125,7 +125,7 @@ int Ressource::calculerCoutTotal(const Ressource& cout_a_payer, Joueur& j, Carte
 
         for (Carte* carte : cartes_joueur){
             if(Carte_commerciales_prix* c_commerce = dynamic_cast<Carte_commerciales_prix*>(carte)){
-                cartes_joueur.push_back(c_commerce);
+                carte_commerciale.push_back(c_commerce);
             }
         }
 

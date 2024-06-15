@@ -49,10 +49,6 @@ void Carte::afficherFils() const {
     }
 }
 
-bool Carte::getDetenu() const {
-    return detenu;
-}
-
 
 // -- Carte militaire --
 

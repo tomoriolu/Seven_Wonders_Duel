@@ -217,20 +217,23 @@ void VuePlateau::handleChoixCarte(Carte* carte){
 
 
 Jeton_Progres* VuePlateau::afficherChoixJeton(std::vector<Jeton_Progres *> jetons) {
+    std::cout<< "checkpoint 1" << std::endl;
     vueChoixJetons = new QDialog(this);
     vueChoixJetons->setWindowTitle("Choix Jeton");
 
     layoutChoixJetons = new QHBoxLayout(vueChoixJetons);
     layoutChoixJetons->addWidget(new QLabel("Choisissez un jeton :", vueChoixJetons));
-
+    std::cout<< "chekpoint 2" << std::endl;
     for (Jeton_Progres* jeton : jetons) {
         ClickableLabel* label = new ClickableLabel(vueChoixJetons);
 
         QPixmap pixmap(QString::fromStdString(jeton->getCheminImage()));
         if (pixmap.isNull()) {
+            std::cout<< "checkpoint 3" << std::endl;
             qDebug() << "Erreur : Impossible de charger l'image pour le jeton de progrès : " << QString::fromStdString(jeton->getCheminImage());
             label->setText(QString::fromStdString(jeton->getNom()));
         } else {
+            std::cout<< "checkpoint 4" << std::endl;
             label->setPixmap(pixmap.scaled(150, 150, Qt::KeepAspectRatio));
             label->setScaledContents(true);
         }
@@ -238,13 +241,13 @@ Jeton_Progres* VuePlateau::afficherChoixJeton(std::vector<Jeton_Progres *> jeton
         connect(label, &ClickableLabel::clicked, [=]() {
             handleChoixJeton(jeton);
         });
-
+        std::cout<< "checkpoint 5 : " << jeton->getNom()<<std::endl;
         layoutChoixJetons->addWidget(label);
     }
-
+    std::cout<< "checkpoint 6" << std::endl;
     jetonSelectionnee = nullptr;  // Réinitialiser le jeton sélectionné
+    std::cout<< "checkpoint 7" << std::endl;
     vueChoixJetons->exec();
-
     return jetonSelectionnee;
 }
 void VuePlateau::handleChoixJeton(Jeton_Progres* jeton){

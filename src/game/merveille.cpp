@@ -58,7 +58,6 @@ void Bonus_merveille::offre_jeton_progres(Joueur* j, VuePlateau* vp) {
         return;
     }
 */
-
     Jeton_Progres* jeton_choisis = vp->afficherChoixJeton(jeton_tirer_au_sort);//[choix - 1];
     j->ajouter_jeton_progres(jeton_choisis);
 
