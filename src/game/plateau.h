@@ -17,9 +17,9 @@ class Merveille;
 class Plateau_militaire {
 private:
     int position; // Position du pion sur la piste militaire, initialement à 0
+    bool malus_piece[4] = {false, false, false, false};
 public:
     Plateau_militaire() : position(0) {}
-
     // Méthode pour déplacer le pion sur la piste militaire
     void deplacement(int force);
     void test_victoire_militaire(const Plateau_militaire& p) const;

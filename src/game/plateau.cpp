@@ -38,6 +38,35 @@ void Plateau_militaire::deplacement(int force) {
     else if (position < -9){
         position = -9;
     }
+    std::cout<< "position : "<< position<< "malus piece : " << malus_piece[1]<< std::endl;
+    Joueur* joueur_qui_perd = nullptr;
+    // gestion des malus de pièces via le plateau militaire
+    if (position < -5 && malus_piece[0] == false ){
+        malus_piece[0] = true;
+        joueur_qui_perd = Partie::getInstance().getJ1();
+        joueur_qui_perd -> setPiece(joueur_qui_perd->getPiece() - 5);
+    }
+    else if (position < -2 && malus_piece[1] == false){
+        std::cout<< "Plateau militaire" << std::endl;
+        malus_piece[1] = true;
+        joueur_qui_perd = Partie::getInstance().getJ1();
+        joueur_qui_perd -> setPiece(joueur_qui_perd->getPiece() - 2);
+    }
+    else if (position > 2 && malus_piece[2] == false) {
+        malus_piece[2] = true;
+        joueur_qui_perd = Partie::getInstance().getJ2();
+        joueur_qui_perd -> setPiece(joueur_qui_perd->getPiece() - 2);
+    }
+    else if (position > 5 && malus_piece[3] == false) {
+        malus_piece[3] = true;
+        joueur_qui_perd = Partie::getInstance().getJ2();
+        joueur_qui_perd -> setPiece(joueur_qui_perd->getPiece() - 5);
+    }
+    if (joueur_qui_perd != nullptr){
+        if (joueur_qui_perd->getPiece() < 0){
+            joueur_qui_perd->setPiece(0);
+        }
+    }
 }
 
 void Plateau::initialiserCartes() {
