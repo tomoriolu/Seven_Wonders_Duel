@@ -513,7 +513,7 @@ void VuePlateau::victoire() {
     Joueur* joueur2 = partie.getJ2();
 
     // Vérifier la victoire militaire
-    if (partie.getPlateau()->getPlateauMilitaire()->getPosition() >= 2) {
+    if (partie.getPlateau()->getPlateauMilitaire()->getPosition() >= 9) {
         VueVictoireMilitaire* victoireMilitaire = new VueVictoireMilitaire(joueur1);
         connect(victoireMilitaire, &VueVictoireMilitaire::quitterPartie, this, &VuePlateau::restartGame);
         victoireMilitaire->exec();
