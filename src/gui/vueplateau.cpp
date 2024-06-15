@@ -617,7 +617,44 @@ void VuePlateau::victoire() {
         connect(victoireNormale, &VueVictoireNormale::quitterPartie, qApp, &QApplication::quit);
         connect(victoireNormale, &VueVictoireNormale::relancerPartie, this, &VuePlateau::restartGame);
         victoireNormale->exec();
-    } else {
+    } else if (plateau->getAge() == AGE::FIN) {
         // En cas d'égalité, il faut gérer ici selon les règles du jeu
+        int compteur_j1 = 0;
+        int compteur_j2 = 0;
+        std::vector<Carte*> carte_j1 = partie.getJ1()->getCartes();
+        std::vector<Carte*> carte_j2 = partie.getJ2()->getCartes();
+
+        // on ajoute
+        for (Carte* carte : carte_j1) {
+            if (carte->getTypeCarte() == Type_Carte::CIVIL) {
+                Carte_civil* carteCivil = dynamic_cast<Carte_civil*>(carte);
+                if (carteCivil) {
+                    compteur_j1 = compteur_j1 + carteCivil->getPointVictoire();
+                }
+            }
+        }
+
+        for (Carte* carte : carte_j2) {
+            if (carte->getTypeCarte() == Type_Carte::CIVIL) {
+                Carte_civil* carteCivil = dynamic_cast<Carte_civil*>(carte);
+                if (carteCivil) {
+                    compteur_j2 = compteur_j2 + carteCivil->getPointVictoire();
+                }
+            }
+
+        }
+        VueVictoireNormale* victoireNormale = nullptr;
+        if (compteur_j1 >= compteur_j2){
+            victoireNormale = new VueVictoireNormale(joueur1);
+        }
+        else {
+            victoireNormale = new VueVictoireNormale(joueur2);
+        }
+        connect(victoireNormale, &VueVictoireNormale::quitterPartie, qApp, &QApplication::quit);
+        connect(victoireNormale, &VueVictoireNormale::relancerPartie, this, &VuePlateau::restartGame);
+        victoireNormale->exec();
+
+
+
     }
 }

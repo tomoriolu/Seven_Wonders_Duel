@@ -142,6 +142,7 @@ public:
 
     Chainage getChainageCivOffert() const;
     Chainage getChainageCivCout() const;
+    int getPointVictoire() { return points_victoire; }
 
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
     Type_Carte getTypeCarte() const override;
