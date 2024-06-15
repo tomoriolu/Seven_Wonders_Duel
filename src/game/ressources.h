@@ -46,3 +46,4 @@ private:
     int bois, fer, argile, verre, papyrus;
 };
 
+

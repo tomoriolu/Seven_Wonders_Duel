@@ -1,16 +1,13 @@
 #pragma once
-
-#include "ressources.h"
 #include "enum.h"
-#include "joueur.h"
 #include <iostream>
 #include <sstream>
-#include <iomanip> // Pour std::setw et std::setfill
-
-using namespace std;
+#include <vector>
 
 class Ressource;
 class Joueur;
+
+using namespace std;
 
 //CLASSE MERE : CARTE 
 class Carte {
@@ -21,11 +18,12 @@ protected:
     Ressource* cout_construction;
     int cout_piece;
 
-    //Disposition pour le plateau (Eliot)
+    //Disposition pour le plateau
     bool cachee;
     std::vector<Carte*> fils; //Si fils vide alors la carte est jouable
     bool detenu = false;
 
+    // permet de calculer le cout d'une carte pour un joueur
     int cout(Joueur* j, Carte* c);
 
 public:
@@ -43,6 +41,7 @@ public:
     bool getDetenu() const;
     virtual Ressource* getRessource_offerte(){ return nullptr; };
 
+    // affichage d'une carte dans la console
     virtual string details() const {
         stringstream ss;
         if (cout_construction) {
@@ -119,12 +118,10 @@ public:
         ss <<"/ " << "C_C: " << chainage_cout << "\n";
         return ss.str();
     }
-
-
 };
 
-// Class carte civil (Bastien)
 
+// Class carte civil
 class Carte_civil : public Carte {
     using Carte::Carte;
 
@@ -156,12 +153,10 @@ public:
         ss << "/ " << "C_C: " << chainage_cout << "\n";
         return ss.str();
     }
-
-
-
 };
 
-// Classe Carte Ressource (classe mère abstraite pour manufacture et matière première) (Bastien)
+
+// Classe Carte Ressource (classe mère abstraite pour manufacture et matière première)
 class Carte_ressource : public Carte {
     using Carte::Carte;
 
@@ -171,18 +166,14 @@ protected:
     // Peut etre pas le bon constructeur
     Carte_ressource(string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
         int bois_offert, int fer_offert, int argile_offert, int verre_offert, int papyrus_offert,string png);
-
-    virtual bool jouer_carte(Joueur* joueur_qui_joue_carte) = 0;
+    virtual bool jouer_carte(Joueur* joueur_qui_joue_carte)override = 0;
 
 public:
     Ressource* getRessource_offerte() override;
-
     string details() const override;
-
 };
 
-// class Carte_manufacture (Bastien)
-
+// class Carte_manufacture
 class Carte_manufacture : public Carte_ressource {
     using Carte_ressource::Carte_ressource;
 
@@ -202,12 +193,10 @@ public:
         // Ajouter des détails supplémentaires si nécessaire, par exemple un bonus spécifique à la manufacture
         return ss.str();
     }
-
 };
 
 
-// class Carte_matiere_premiere (Bastien)
-
+// class Carte_matiere_premiere
 class Carte_matiere_premiere : public Carte_ressource {
     using Carte_ressource::Carte_ressource;
 
@@ -223,15 +212,12 @@ public:
 
 
 //class Carte_Scientifique
-
 class Carte_scientifique : public Carte {
 private:
     Symbol_Scientifique symbol_scientifique;
     int points_victoire;
     Chainage chainage_offert;
     Chainage chainage_cout;
-
-
 
 public:
     Carte_scientifique(std::string n, int piece, int bois, int fer, int argile, int verre, int papyrus,
@@ -256,8 +242,6 @@ public:
         ss << "/ " << "C_C: " << chainage_cout << "\n";
         return ss.str();
     }
-
-
 };
 
 //class mere Carte_commerciales --> classes filles piece/prix/ressource/bonus
@@ -268,7 +252,6 @@ protected:
     Chainage chainage_cout;
 
 public:
-
     Carte_commerciales(string n, int piece, int bois, int fer, int argile, int verre, int papyrus, int pt_victoire, Chainage offert, Chainage cout, string png) :
             Carte(n, piece, bois, fer, argile, verre, papyrus, png),
             chainage_offert(offert),
@@ -293,7 +276,7 @@ public:
     }
 };
 
-
+// Classe pour les cartes commerciales offrante des pieces
 class Carte_commerciales_piece : public Carte_commerciales {
 private:
     int pieces;
@@ -305,11 +288,10 @@ public:
     bool jouer_carte(Joueur* joueur_qui_joue_carte) override;
 
     int getPiece() const;
-
-
 };
 
 
+// Classe pour les cartes commerciales offrant un discount
 class Carte_commerciales_prix : public Carte_commerciales {
 private:
     Ressource* discount;
@@ -329,7 +311,7 @@ public:
 
 };
 
-
+// Classe pour les cartes commerciales offant des ressources
 class Carte_commerciales_ressources : public Carte_commerciales {
 private:
     Ressource* ressource;
@@ -347,7 +329,7 @@ public:
 };
 
 
-
+// Classe pour les cartes commerciales offrant un bonus relatif aux types de cartes
 class Carte_commerciales_bonus : public Carte_commerciales {
 private:
     Type_Carte type;
@@ -361,7 +343,7 @@ public:
 };
 
 
-
+// Classe filles pour les cartes guildes
 class Carte_guilde:public Carte{
 private:
     Type_Carte type;
