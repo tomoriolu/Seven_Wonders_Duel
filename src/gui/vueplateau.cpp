@@ -442,7 +442,7 @@ void VuePlateau::victoire() {
     }
 
     // Vérifier la victoire scientifique
-    const int requiredJetonsScientifiques = 2;
+    const int requiredJetonsScientifiques = 6;
     if (joueur1->getSymbolScientifique().size() >= requiredJetonsScientifiques) {
         VueVictoireScientifique* victoireScientifique = new VueVictoireScientifique(joueur1);
         connect(victoireScientifique, &VueVictoireScientifique::quitterPartie, this, &VuePlateau::restartGame);

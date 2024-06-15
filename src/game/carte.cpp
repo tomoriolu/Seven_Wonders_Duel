@@ -377,8 +377,8 @@ Type_Carte Carte_scientifique::getTypeCarte()const { return Type_Carte::SCIENTIF
 //Cartes guildes
 
 //Acesseurs
-Type_Carte Carte_guilde::getTypeCarte()const{return type;}
-//Type_Carte Carte_guilde::getTypeCarte()const { return Type_Carte::GUILDE; }
+Type_Carte Carte_guilde::getType()const{return type;}
+Type_Carte Carte_guilde::getTypeCarte()const { return Type_Carte::GUILDE; }
 
 bool Carte_guilde::jouer_carte(Joueur* joueur_qui_joue_carte) {
     if (peut_construire(joueur_qui_joue_carte, this)) {

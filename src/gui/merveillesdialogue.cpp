@@ -59,7 +59,7 @@ void MerveillesDialogue::afficherSetMerveilles(const std::vector<Merveille*>& se
         if (pixmap.isNull()) {
             qDebug() << "Erreur : Impossible de charger l'image pour la carte : " << QString::fromStdString(merveille->getCheminImage());
         } else {
-            label->setPixmap(pixmap.scaled(400, 250)); // Redimensionnez l'image si nécessaire
+            label->setPixmap(pixmap.scaled(300, 175)); // Redimensionnez l'image si nécessaire
         }
         connect(label, &ClickableLabel::clicked, [this, merveille, label]() {
             handleChoisirMerveille(merveille, label);

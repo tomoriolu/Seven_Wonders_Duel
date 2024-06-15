@@ -87,7 +87,7 @@ bool Joueur::possede_jeton_progres(string nomJeton) const {
 }
 
 
-int Joueur::nbCarteType(Type_Carte type) {
+int Joueur::nbCarteType(Type_Carte type)const{
     int count = 0;
     for (Carte* carte : cartes) {
         switch (type) {

@@ -90,8 +90,32 @@ int Partie::calcul_point_victoire_militaire(const Joueur* j) const { // a revoir
     return 0;// Retourne 0 si aucun joueur n'a atteint une victoire militaire
 }
 
-int Partie::calculer_point(const Joueur& j) const{ // Augustin :a finir, ce serait ptetre mieux de passer un seul joueur en argument t de l'appeler pour chaque joueur
-    // Joueur 1
+int Partie::calculer_point(Joueur& j) const{ // Augustin :a finir, ce serait ptetre mieux de passer un seul joueur en argument t de l'appeler pour chaque joueur
+
+    //on compte les points de vicoire des cartes guildes
+    std::vector<Carte*> cartesGuilde;
+    for (Carte* carte : j.getCartes()) {
+        if (carte->getTypeCarte()==Type_Carte::GUILDE) {
+            cartesGuilde.push_back(carte);
+        }
+    }
+    for(Carte* carte : cartesGuilde){
+        int nb1=j.nbCarteType(carte->getTypeCarte());
+        int nb2=j.getAdversaire()->nbCarteType(carte->getTypeCarte());
+        if(nb1>nb2){
+            j.ajouter_points_victoires(nb1);
+        }else{
+            j.ajouter_points_victoires(nb2);
+        }
+    }
+
+    //on vérifie le jeton mathématique
+    for (Jeton_Progres* jeton : j.getJetonsAcqui()){
+        if(jeton->getNom()=="Mathematique"){
+            j.ajouter_points_victoires(j.getJetonsAcqui().size()*3);
+        }
+    }
+
     int total_Joueur = calcul_point_victoire_militaire(&j) + j.getPointsVictoire() + (j.getPiece() / 3);
     return total_Joueur;
 }
