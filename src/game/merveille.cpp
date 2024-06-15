@@ -184,12 +184,14 @@ void Bonus_merveille::joue_le_bonus(Joueur* j, VuePlateau* vp){
         }*/
         // On ajoute la carte au joueur sans regarder son cout
         // Pour ce faire on lui ajoute 10 de chaques ressources pour qu'il puisse la construire puis on lui enleve
-        Carte* carte_choisie = vp->afficherChoixCartes(defausse);//defausse[choix - 1];
-        Ressource* permet_acheter = new Ressource(10, 10, 10, 10, 10);
-        j->getRessources()->ajouterRessources(*permet_acheter);
-        carte_choisie->jouer_carte(j);
-        j->getRessources()->retirerRessources(*permet_acheter);
-        delete permet_acheter;
+        if (defausse.size() != 0){
+            Carte* carte_choisie = vp->afficherChoixCartes(defausse);//defausse[choix - 1];
+            Ressource* permet_acheter = new Ressource(10, 10, 10, 10, 10);
+            j->getRessources()->ajouterRessources(*permet_acheter);
+            carte_choisie->jouer_carte(j);
+            j->getRessources()->retirerRessources(*permet_acheter);
+            delete permet_acheter;
+        }
     }
 }
 
